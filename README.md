@@ -1,5 +1,22 @@
 # Radar Terê
+Transparência cidadã independente em Teresópolis-RJ, legislatura 2025–2028.
 
-Projeto independente de transparência cidadã de Teresópolis-RJ. Fase inicial: investigação e validação das fontes oficiais da Câmara, legislatura 2025–2028. Nenhum indicador parlamentar publicado até validação. Inspirado no tutorial de Gabriel Damasceno (Radar PTlândia).
+## Inspiração e diferenças
+Inspirado no [Radar PTlândia](https://radarptlandia.org/), de Gabriel Damasceno, e no seu tutorial de novembro de 2026. O original declara coleta automática do sistema da Câmara de Hortolândia, com busca de bairro, recorrência de pedidos, classificação de proposições, presença, votos e fichas individuais. Radar Terê busca equivalência funcional, não uma cópia da marca.
+Em Teresópolis, ainda não foi confirmado um sistema legislativo estruturado equivalente. A prévia usa cadastro HTML e amostra manual de notícias institucionais, sem pretensão de completude. Diário Oficial, normas, portal contábil e LAI são fontes complementares a investigar. Nenhuma API legislativa validada. Não há contagens de produtividade, presença ou votos nominais verificadas.
 
-Consulte AGENTS.md e docs/METHODOLOGY.md. O protótipo local está em site/; execute `python -m http.server 8000 --directory site`.
+## Documentação
+- [Fontes](docs/SOURCES.md)
+- [APIs e tentativas](docs/APIS.md)
+- [Metodologia](docs/METHODOLOGY.md)
+- [Auditoria e correções](docs/AUDITORIA.md)
+- [Replicação em outras cidades](docs/REPLICACAO.md)
+- [Minuta LAI](docs/PEDIDO_LAI.md)
+- [Estado](docs/STATUS.md)
+
+## Execução
+`python -m http.server 8000 --directory site`
+`python -m unittest discover -s tests -v`
+`python collector/probe.py` (sondagem, não publicação).
+A prévia usa GitHub Pages; CI valida os arquivos antes do deploy. O robô diário de coleta ainda não está implementado.
+Código publicamente visível; licença de código aberto formal ainda pendente. Fotografias e documentos de terceiros não estão automaticamente licenciados pelo projeto.
