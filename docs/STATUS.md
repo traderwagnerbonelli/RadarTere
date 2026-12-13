@@ -1,5 +1,2 @@
-# Estado inicial
-- Repositório público identificado.
-- Fontes candidatas ainda precisam de validação técnica: https://camarateresopolis.com.br/ e suas seções de transparência, diário oficial e biblioteca.
-- Não há API confirmada, nem dados individuais validados.
-- Próximas etapas: inventário de fontes, amostra real, esquema de dados, testes, auditoria, interface e publicação aprovada.
+# Prévia v0.1
+Cadastro de 21 registros e amostra de proposição conferidos manualmente contra páginas oficiais em 13/12/2026. Navegação, busca e painel de cobertura implementados. Testes e publicação por Actions preparados; execução e ativação de Pages ainda precisam ser confirmadas. API e coleta abrangente ainda não validadas. Não divulgar como auditoria completa.
