@@ -1,7 +1,7 @@
 {
   "checked": "2026-12-13",
-  "source": "https://camarateresopolis.com.br/vereadores-2025-2028/",
-  "scope": "Cadastro exibido no portal institucional; não comprova exercício contínuo ou histórico partidário.",
+  "source": "https://camarateresopolis.com.br/vereadores/",
+  "scope": "Listagem vinculada ao menu institucional, consultada em 13/12/2026; não comprova datas de posse ou afastamento.",
   "records": [
     {
       "name": "Luciano Santos",
@@ -13,7 +13,9 @@
       "photo_url": "https://camarateresopolis.com.br/wp-content/uploads/2025/01/luciano-santos.jpg",
       "photo_source": "https://camarateresopolis.com.br/luciano-santos/",
       "photo_check": "image_retrieved",
-      "profile_checked": "2026-12-13"
+      "profile_checked": "2026-12-13",
+      "roster_source": "https://camarateresopolis.com.br/vereadores/",
+      "office": "Presidente"
     },
     {
       "name": "Paulinho Nogueira",
@@ -25,7 +27,9 @@
       "photo_url": "https://camarateresopolis.com.br/wp-content/uploads/2025/01/paulinho-nogueira-1.jpg",
       "photo_source": "https://camarateresopolis.com.br/paulinho-nogueira/",
       "photo_check": "url_identified_binary_unverified",
-      "profile_checked": "2026-12-13"
+      "profile_checked": "2026-12-13",
+      "roster_source": "https://camarateresopolis.com.br/vereadores/",
+      "office": "1º Secretário"
     },
     {
       "name": "Bruninho Almeida",
@@ -37,7 +41,9 @@
       "photo_url": "https://camarateresopolis.com.br/wp-content/uploads/2025/01/bruninho-almeida.jpg",
       "photo_source": "https://camarateresopolis.com.br/bruninho-almeida/",
       "photo_check": "url_identified_binary_unverified",
-      "profile_checked": "2026-12-13"
+      "profile_checked": "2026-12-13",
+      "roster_source": "https://camarateresopolis.com.br/vereadores/",
+      "office": "2º Secretário"
     },
     {
       "name": "Fidel Faria",
@@ -49,7 +55,9 @@
       "photo_url": "https://camarateresopolis.com.br/wp-content/uploads/2025/01/fidel-faria.jpg",
       "photo_source": "https://camarateresopolis.com.br/fidel-faria/",
       "photo_check": "url_identified_binary_unverified",
-      "profile_checked": "2026-12-13"
+      "profile_checked": "2026-12-13",
+      "roster_source": "https://camarateresopolis.com.br/vereadores/",
+      "office": "Vice-Presidente"
     },
     {
       "name": "Professora Amanda",
@@ -61,7 +69,9 @@
       "photo_url": "https://camarateresopolis.com.br/wp-content/uploads/2026/04/PROFESSORA-AMANDA.webp",
       "photo_source": "https://camarateresopolis.com.br/professora-amanda/",
       "photo_check": "image_retrieved",
-      "profile_checked": "2026-12-13"
+      "profile_checked": "2026-12-13",
+      "roster_source": "https://camarateresopolis.com.br/vereadores/",
+      "office": null
     },
     {
       "name": "André do Gás",
@@ -73,7 +83,9 @@
       "photo_url": "https://camarateresopolis.com.br/wp-content/uploads/2025/01/andre-gas.jpg",
       "photo_source": "https://camarateresopolis.com.br/andre-gas/",
       "photo_check": "url_identified_binary_unverified",
-      "profile_checked": "2026-12-13"
+      "profile_checked": "2026-12-13",
+      "roster_source": "https://camarateresopolis.com.br/vereadores/",
+      "office": null
     },
     {
       "name": "Caio Pfister",
@@ -85,7 +97,9 @@
       "photo_url": "https://camarateresopolis.com.br/wp-content/uploads/2024/12/caio-pfister-1.jpg",
       "photo_source": "https://camarateresopolis.com.br/caio-pfister/",
       "photo_check": "url_identified_binary_unverified",
-      "profile_checked": "2026-12-13"
+      "profile_checked": "2026-12-13",
+      "roster_source": "https://camarateresopolis.com.br/vereadores/",
+      "office": null
     },
     {
       "name": "Dudu do Resgate",
@@ -97,7 +111,9 @@
       "photo_url": "https://camarateresopolis.com.br/wp-content/uploads/2021/03/Dudu-do-Resgate-01.jpg",
       "photo_source": "https://camarateresopolis.com.br/dudu-resgate/",
       "photo_check": "url_identified_binary_unverified",
-      "profile_checked": "2026-12-13"
+      "profile_checked": "2026-12-13",
+      "roster_source": "https://camarateresopolis.com.br/vereadores/",
+      "office": null
     },
     {
       "name": "Diego Barbosa",
@@ -109,19 +125,9 @@
       "photo_url": "https://camarateresopolis.com.br/wp-content/uploads/2025/01/diego-barbosa.jpg",
       "photo_source": "https://camarateresopolis.com.br/diego-barbosa/",
       "photo_check": "url_identified_binary_unverified",
-      "profile_checked": "2026-12-13"
-    },
-    {
-      "name": "Totó Online",
-      "party": "PMB",
-      "attendance": null,
-      "votes": null,
-      "proposals": null,
-      "profile_url": "https://camarateresopolis.com.br/vereador-toto-online/",
-      "photo_url": "https://camarateresopolis.com.br/wp-content/uploads/2025/08/toto-online-vereador-1.jpg",
-      "photo_source": "https://camarateresopolis.com.br/vereador-toto-online/",
-      "photo_check": "url_identified_binary_unverified",
-      "profile_checked": "2026-12-13"
+      "profile_checked": "2026-12-13",
+      "roster_source": "https://camarateresopolis.com.br/vereadores/",
+      "office": null
     },
     {
       "name": "Fabinho Filé",
@@ -133,7 +139,9 @@
       "photo_url": "https://camarateresopolis.com.br/wp-content/uploads/2025/01/fabinho-file.jpg",
       "photo_source": "https://camarateresopolis.com.br/fabinho-file/",
       "photo_check": "url_identified_binary_unverified",
-      "profile_checked": "2026-12-13"
+      "profile_checked": "2026-12-13",
+      "roster_source": "https://camarateresopolis.com.br/vereadores/",
+      "office": null
     },
     {
       "name": "Hygor Faraco",
@@ -145,7 +153,9 @@
       "photo_url": "https://camarateresopolis.com.br/wp-content/uploads/2025/01/hygor-faraco.jpg",
       "photo_source": "https://camarateresopolis.com.br/hygor-faraco/",
       "photo_check": "image_retrieved",
-      "profile_checked": "2026-12-13"
+      "profile_checked": "2026-12-13",
+      "roster_source": "https://camarateresopolis.com.br/vereadores/",
+      "office": null
     },
     {
       "name": "João Miguel",
@@ -157,7 +167,9 @@
       "photo_url": "https://camarateresopolis.com.br/wp-content/uploads/2025/01/joao-miguel.jpg",
       "photo_source": "https://camarateresopolis.com.br/joao-miguel/",
       "photo_check": "url_identified_binary_unverified",
-      "profile_checked": "2026-12-13"
+      "profile_checked": "2026-12-13",
+      "roster_source": "https://camarateresopolis.com.br/vereadores/",
+      "office": null
     },
     {
       "name": "Cacau Repórter",
@@ -169,7 +181,9 @@
       "photo_url": "https://camarateresopolis.com.br/wp-content/uploads/2025/01/cacau-reporter.jpg",
       "photo_source": "https://camarateresopolis.com.br/cacau-reporter/",
       "photo_check": "image_retrieved",
-      "profile_checked": "2026-12-13"
+      "profile_checked": "2026-12-13",
+      "roster_source": "https://camarateresopolis.com.br/vereadores/",
+      "office": null
     },
     {
       "name": "Márcia Valentim",
@@ -181,7 +195,9 @@
       "photo_url": "https://camarateresopolis.com.br/wp-content/uploads/2025/01/marcia-valentim.jpg",
       "photo_source": "https://camarateresopolis.com.br/marcia-valentim/",
       "photo_check": "url_identified_binary_unverified",
-      "profile_checked": "2026-12-13"
+      "profile_checked": "2026-12-13",
+      "roster_source": "https://camarateresopolis.com.br/vereadores/",
+      "office": null
     },
     {
       "name": "Rangel",
@@ -193,7 +209,9 @@
       "photo_url": "https://camarateresopolis.com.br/wp-content/uploads/2025/01/rangel.jpg",
       "photo_source": "https://camarateresopolis.com.br/marcos-rangel/",
       "photo_check": "url_identified_binary_unverified",
-      "profile_checked": "2026-12-13"
+      "profile_checked": "2026-12-13",
+      "roster_source": "https://camarateresopolis.com.br/vereadores/",
+      "office": null
     },
     {
       "name": "Mauricio Lopes",
@@ -205,7 +223,9 @@
       "photo_url": "https://camarateresopolis.com.br/wp-content/uploads/2025/01/mauricio-lopes.jpg",
       "photo_source": "https://camarateresopolis.com.br/mauricio-lopes/",
       "photo_check": "url_identified_binary_unverified",
-      "profile_checked": "2026-12-13"
+      "profile_checked": "2026-12-13",
+      "roster_source": "https://camarateresopolis.com.br/vereadores/",
+      "office": null
     },
     {
       "name": "Calé",
@@ -217,7 +237,9 @@
       "photo_url": "https://camarateresopolis.com.br/wp-content/uploads/2024/12/cale-dos-bairros.jpg",
       "photo_source": "https://camarateresopolis.com.br/cale-soares/",
       "photo_check": "url_identified_binary_unverified",
-      "profile_checked": "2026-12-13"
+      "profile_checked": "2026-12-13",
+      "roster_source": "https://camarateresopolis.com.br/vereadores/",
+      "office": null
     },
     {
       "name": "Dr. Raimundo Amorim",
@@ -229,10 +251,12 @@
       "photo_url": "https://camarateresopolis.com.br/wp-content/uploads/2025/01/dr-amorin.jpg",
       "photo_source": "https://camarateresopolis.com.br/raimundo-amorim/",
       "photo_check": "url_identified_binary_unverified",
-      "profile_checked": "2026-12-13"
+      "profile_checked": "2026-12-13",
+      "roster_source": "https://camarateresopolis.com.br/vereadores/",
+      "office": null
     },
     {
-      "name": "Pr. Sandrinho",
+      "name": "Pastor Sandrinho",
       "party": "PL",
       "attendance": null,
       "votes": null,
@@ -241,7 +265,9 @@
       "photo_url": "https://camarateresopolis.com.br/wp-content/uploads/2025/01/sandrinho.jpg",
       "photo_source": "https://camarateresopolis.com.br/pr-sandrinho/",
       "photo_check": "url_identified_binary_unverified",
-      "profile_checked": "2026-12-13"
+      "profile_checked": "2026-12-13",
+      "roster_source": "https://camarateresopolis.com.br/vereadores/",
+      "office": null
     },
     {
       "name": "Vitinho",
@@ -253,7 +279,31 @@
       "photo_url": "https://camarateresopolis.com.br/wp-content/uploads/2025/01/vitinho.jpg",
       "photo_source": "https://camarateresopolis.com.br/vitinho/",
       "photo_check": "url_identified_binary_unverified",
-      "profile_checked": "2026-12-13"
+      "profile_checked": "2026-12-13",
+      "roster_source": "https://camarateresopolis.com.br/vereadores/",
+      "office": null
+    },
+    {
+      "name": "Erika Marra",
+      "party": "PMB",
+      "attendance": null,
+      "votes": null,
+      "proposals": null,
+      "profile_url": "https://camarateresopolis.com.br/vereador/erika-marra/",
+      "photo_url": null,
+      "photo_check": "pending",
+      "profile_checked": "2026-12-13",
+      "roster_source": "https://camarateresopolis.com.br/vereadores/",
+      "office": null
+    }
+  ],
+  "legacy_source": "https://camarateresopolis.com.br/vereadores-2025-2028/",
+  "discrepancies": [
+    {
+      "legacy": "Totó Online",
+      "current_listing": "Erika Marra",
+      "effective_date": null,
+      "reason": null
     }
   ]
 }
