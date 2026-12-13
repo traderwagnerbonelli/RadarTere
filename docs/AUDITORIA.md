@@ -1,0 +1,4 @@
+# Política de evidências
+Cada afirmação deve apontar para documento oficial específico, com data do fato, data de consulta, tipo de evidência e método de extração. Notícias oficiais são relatos seletivos, não atas integrais. Unanimidade coletiva não implica voto nominal identificado. Pedidos verbais não são automaticamente indicações formais.
+Guardar versões e hashes de documentos quando tecnicamente possível; não publicar hash inventado. Registrar lacunas e discrepâncias; revisão humana para afirmações sensíveis; correções públicas com histórico. Não tratar suspeita como irregularidade comprovada. Dados de pessoas públicas limitados à atuação institucional. Fotografias somente com associação inequívoca à identidade e verificação de condições de reutilização.
+Estado atual: amostras revisadas manualmente em páginas oficiais; não há cópia integral com hash nem auditoria independente concluída.
