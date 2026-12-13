@@ -1,0 +1,4 @@
+# Minuta — não enviada
+Solicito, em formato eletrônico reutilizável (CSV, XLSX ou JSON, se existente), os registros da legislatura 2025–2028, de 01/01/2025 até a data da resposta: cadastro e histórico de exercício dos mandatos; sessões realizadas e atas; presença individual e justificativas; proposições com identificador, tipo, autoria, ementa, datas e tramitação; resultados de votação e votos nominais quando registrados; indicações e requerimentos com localidade e respostas quando existentes. Solicito também os endereços públicos dos sistemas de consulta e documentação de eventuais APIs ou exportações. Caso algum conjunto não exista, informar quais registros estão disponíveis e como consultá-los. Não solicito dados pessoais privados.
+
+Canal oficial: https://camarateresopolis.com.br/transparencia/ — Fala.BR. A submissão depende de autorização e autenticação do proprietário.
