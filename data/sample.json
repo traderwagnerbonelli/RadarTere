@@ -11,6 +11,78 @@
       "evidence": "notícia institucional",
       "vote": null,
       "attendance": null
+    },
+    {
+      "id": "PLC-007-2026",
+      "author": "Maurício Lopes",
+      "session_date": "2026-04-28",
+      "description": "Revogação da Lei Complementar 351/2025, relativa a empreendimento no Alto.",
+      "source": "https://camarateresopolis.com.br/camara-aprova-por-unanimidade-revogacao-da-lei-dos-20-andares-e-celebra-chegada-da-radioterapia-a-teresopolis/",
+      "type": "projeto de lei complementar",
+      "evidence": "notícia institucional",
+      "vote": null,
+      "attendance": null,
+      "reviewed": "2026-12-13"
+    },
+    {
+      "id": "PL-074-2026",
+      "author": "Luciano Santos",
+      "session_date": "2026-04-28",
+      "description": "Prioridade no agendamento de atendimento de saúde para responsáveis por crianças atípicas.",
+      "source": "https://camarateresopolis.com.br/camara-aprova-por-unanimidade-revogacao-da-lei-dos-20-andares-e-celebra-chegada-da-radioterapia-a-teresopolis/",
+      "type": "projeto de lei",
+      "evidence": "notícia institucional",
+      "vote": null,
+      "attendance": null,
+      "reviewed": "2026-12-13"
+    },
+    {
+      "id": "PL-075-2026",
+      "author": "Paulinho Nogueira",
+      "session_date": "2026-04-28",
+      "description": "Inclusão da campanha Abril Verde no calendário municipal.",
+      "source": "https://camarateresopolis.com.br/camara-aprova-por-unanimidade-revogacao-da-lei-dos-20-andares-e-celebra-chegada-da-radioterapia-a-teresopolis/",
+      "type": "projeto de lei",
+      "evidence": "notícia institucional",
+      "vote": null,
+      "attendance": null,
+      "reviewed": "2026-12-13"
+    },
+    {
+      "id": "PL-017-2026",
+      "author": "Professora Amanda",
+      "session_date": "2026-03-03",
+      "description": "Identificação de eventos financiados com recursos públicos por placas informativas.",
+      "source": "https://camarateresopolis.com.br/camara-de-teresopolis-aprova-reajuste-salarial-dos-servidores-e-debate-educacao-saude-e-obras/",
+      "type": "projeto de lei",
+      "evidence": "notícia institucional",
+      "vote": null,
+      "attendance": null,
+      "reviewed": "2026-12-13"
+    },
+    {
+      "id": "PL-018-2026",
+      "author": "Professora Amanda",
+      "session_date": "2026-03-03",
+      "description": "Diagnóstico da remuneração básica dos servidores abaixo do salário mínimo.",
+      "source": "https://camarateresopolis.com.br/camara-de-teresopolis-aprova-reajuste-salarial-dos-servidores-e-debate-educacao-saude-e-obras/",
+      "type": "projeto de lei",
+      "evidence": "notícia institucional",
+      "vote": null,
+      "attendance": null,
+      "reviewed": "2026-12-13"
+    },
+    {
+      "id": "PL-022-2026",
+      "author": "Hygor Faraco",
+      "session_date": "2026-03-03",
+      "description": "Programa de conhecimento do patrimônio municipal pelos moradores.",
+      "source": "https://camarateresopolis.com.br/camara-de-teresopolis-aprova-reajuste-salarial-dos-servidores-e-debate-educacao-saude-e-obras/",
+      "type": "projeto de lei",
+      "evidence": "notícia institucional",
+      "vote": null,
+      "attendance": null,
+      "reviewed": "2026-12-13"
     }
   ]
 }
