@@ -1,0 +1,2 @@
+# Metodologia inicial
+Classificar proposições em melhorias, cobranças, homenagens, leis e outros, com regras documentadas e casos ambíguos revisados. Registrar URL oficial, identificador, data, autoria e texto original. Presença só quando explicitamente documentada; distinguir ausência, presença e desconhecido. Votação nominal somente quando registrada. Pedidos recorrentes não comprovam omissão da Prefeitura. Exibir cobertura e data de atualização. Sem indicadores até validação.
