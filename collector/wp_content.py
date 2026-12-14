@@ -38,11 +38,10 @@ def run():
             parser=PlainText()
             parser.feed(row["content"]["rendered"])
             body=parser.text()
-            if not body: raise ValueError("Empty document")
-            result.append(dict(ids[i],text=body,source_response_sha256=response["sha256"]))
+            result.append(dict(ids[i],text=body or None,content_status="available" if body else "empty_rendered_text",source_response_sha256=response["sha256"]))
         if found!=set(ids): raise ValueError("Missing publication")
         evidence.append({"url":response["url"],"sha256":response["sha256"]})
         time.sleep(3)
-    return {"coverage":index["coverage"],"collected_at":index["collected_at"],"total":len(result),"evidence":evidence,"records":result}
+    return {"coverage":index["coverage"],"collected_at":index["collected_at"],"total":len(result),"text_available":sum(r["text"] is not None for r in result),"text_missing_ids":[r["id"] for r in result if r["text"] is None],"evidence":evidence,"records":result}
 if __name__=="__main__":
     print(json.dumps(run(),ensure_ascii=False,indent=2))
