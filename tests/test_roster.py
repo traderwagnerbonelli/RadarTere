@@ -11,3 +11,5 @@ class RosterTest(unittest.TestCase):
             self.assertTrue(r["party"])
             for k in ("attendance","votes","proposals"):
                 self.assertIsNone(r[k])
+
+            self.assertTrue(r['profile_url'].startswith('https://camarateresopolis.com.br/vereador/'))
