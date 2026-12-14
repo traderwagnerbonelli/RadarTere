@@ -21,9 +21,10 @@ jobs:
       - run: python -m unittest discover -s tests -v
       - run: python -m compileall -q collector
       - run: for script in site/*.js; do node --check "$script" || exit 1; done
+      - run: python collector/stage_site.py _validated_preview
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: _validated_preview
   deploy:
     needs: validate
     runs-on: ubuntu-latest
