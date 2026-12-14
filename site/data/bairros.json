@@ -1,4 +1,109 @@
 {
-  "coverage": "Nenhum registro geográfico revisado incorporado nesta versão",
-  "records": []
+  "coverage": "Amostra de oito registros revisados em três notícias institucionais; não é censo de pedidos nem comprovação de problemas ou providências.",
+  "records": [
+    {
+      "id": "LOC-001",
+      "post_id": 8840,
+      "data": "2025-03-06",
+      "bairro": "Água Quente",
+      "rua": null,
+      "autor": "Fabinho Filé",
+      "tipo": "Requerimento formal",
+      "assunto": "Solicitação de informações e providências sobre infestação de moscas.",
+      "fonte": "https://camarateresopolis.com.br/vereadores-cobram-providencias-sobre-infestacao-de-moscas-em-agua-quente/",
+      "revisado": "2026-12-14",
+      "evidence_run": 49324844954
+    },
+    {
+      "id": "LOC-002",
+      "post_id": 9093,
+      "data": "2025-05-15",
+      "bairro": "Motas e Soledade",
+      "rua": "RJ-130, km 30",
+      "autor": "Rangel e Vitinho",
+      "tipo": "Requerimento conjunto",
+      "assunto": "Criação de recuo ou retorno para melhorar a segurança viária.",
+      "fonte": "https://camarateresopolis.com.br/sessao-da-camara-destaca-projetos-sociais-infraestrutura-e-combate-a-violencia-infantil/",
+      "revisado": "2026-12-14",
+      "evidence_run": 49324844954
+    },
+    {
+      "id": "LOC-003",
+      "post_id": 9093,
+      "data": "2025-05-15",
+      "bairro": "Vivendas Três Marias",
+      "rua": null,
+      "autor": "Cacau Repórter",
+      "tipo": "Cobrança registrada",
+      "assunto": "Melhorias na iluminação, limpeza e circulação de ônibus.",
+      "fonte": "https://camarateresopolis.com.br/sessao-da-camara-destaca-projetos-sociais-infraestrutura-e-combate-a-violencia-infantil/",
+      "revisado": "2026-12-14",
+      "evidence_run": 49324844954
+    },
+    {
+      "id": "LOC-004",
+      "post_id": 9093,
+      "data": "2025-05-15",
+      "bairro": "Pimentel",
+      "rua": null,
+      "autor": "Cacau Repórter",
+      "tipo": "Relato parlamentar",
+      "assunto": "Problemas de esgoto a céu aberto relatados pelo vereador.",
+      "fonte": "https://camarateresopolis.com.br/sessao-da-camara-destaca-projetos-sociais-infraestrutura-e-combate-a-violencia-infantil/",
+      "revisado": "2026-12-14",
+      "evidence_run": 49324844954
+    },
+    {
+      "id": "LOC-005",
+      "post_id": 10411,
+      "data": "2026-10-06",
+      "bairro": "Canoas",
+      "rua": null,
+      "autor": "Rangel",
+      "tipo": "Pedido de informações",
+      "assunto": "Aquisição, estoque e fornecimento de manilhas; relato de compra de material por moradores.",
+      "fonte": "https://camarateresopolis.com.br/camara-debate-aplicacao-das-emendas-parlamentares-e-atendimento-da-saude-e-servicos-publicos/",
+      "revisado": "2026-12-14",
+      "evidence_run": 49324844954
+    },
+    {
+      "id": "LOC-006",
+      "post_id": 10411,
+      "data": "2026-10-06",
+      "bairro": "Bonsucesso",
+      "rua": null,
+      "autor": "Fidel Faria",
+      "tipo": "Pronunciamento",
+      "assunto": "Relato de falta de ambulância e cobrança de soluções.",
+      "fonte": "https://camarateresopolis.com.br/camara-debate-aplicacao-das-emendas-parlamentares-e-atendimento-da-saude-e-servicos-publicos/",
+      "revisado": "2026-12-14",
+      "evidence_run": 49324844954
+    },
+    {
+      "id": "LOC-007",
+      "post_id": 10411,
+      "data": "2026-10-06",
+      "bairro": "Vargem Grande",
+      "rua": null,
+      "autor": "Bruninho Almeida",
+      "tipo": "Pronunciamento",
+      "assunto": "Relato de interrupções no fornecimento de energia.",
+      "fonte": "https://camarateresopolis.com.br/camara-debate-aplicacao-das-emendas-parlamentares-e-atendimento-da-saude-e-servicos-publicos/",
+      "revisado": "2026-12-14",
+      "evidence_run": 49324844954
+    },
+    {
+      "id": "LOC-008",
+      "post_id": 10411,
+      "data": "2026-10-06",
+      "bairro": "Posse",
+      "rua": "Estrada de acesso à Posse",
+      "autor": "Rangel",
+      "tipo": "Cobrança registrada",
+      "assunto": "Fiscalização municipal de intervenções da concessionária de água na estrada de acesso.",
+      "fonte": "https://camarateresopolis.com.br/camara-debate-aplicacao-das-emendas-parlamentares-e-atendimento-da-saude-e-servicos-publicos/",
+      "revisado": "2026-12-14",
+      "evidence_run": 49324844954
+    }
+  ]
 }
