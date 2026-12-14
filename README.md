@@ -7,6 +7,8 @@ Em Teresópolis, ainda não foi confirmado um sistema legislativo estruturado eq
 
 ## Documentação
 - [Fontes](docs/SOURCES.md)
+- [Portal financeiro e folha de pagamento](docs/FINANCEIRO.md)
+- [Perfis atuais e limites dos retratos](docs/PERFIS_ATUAIS.md)
 - [APIs e tentativas](docs/APIS.md)
 - [Metodologia](docs/METHODOLOGY.md)
 - [Auditoria e correções](docs/AUDITORIA.md)
