@@ -1,0 +1,3 @@
+# Registro de incidentes
+## 14/12/2026 — execução 49323798571
+Os 11 testes unitários passaram, e a publicação paralela 49323798569 foi bem-sucedida. A coleta de textos falhou em wp_content.py com ValueError: Empty document. A versão anterior interrompia todo o lote quando uma publicação retornava HTML sem texto. Corrigido para preservar o registro com text=null, content_status=empty_rendered_text e indicar IDs faltantes e quantidade de textos disponíveis. Isso não torna a publicação completa; revisão e eventual fonte alternativa ainda necessárias. O workflow agora tenta preservar artefatos parciais inclusive em falhas e retém o diagnóstico por 30 dias. A nova execução ainda precisa ser conferida.
