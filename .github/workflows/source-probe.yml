@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'collector/profile_probe.py'
+      - 'collector/wp_probe.py'
       - '.github/workflows/source-probe.yml'
 permissions:
   contents: read
@@ -21,6 +22,7 @@ jobs:
           mkdir -p diagnostics
           python collector/profile_probe.py > diagnostics/profiles.json
           python collector/probe.py > diagnostics/endpoints.json
+          python collector/wp_probe.py > diagnostics/wordpress.json
           python -c "import json; x=json.load(open('diagnostics/profiles.json')); print('Perfis acessíveis:',sum('status' in i for i in x),'/',len(x))"
       - uses: actions/upload-artifact@v4
         with:
