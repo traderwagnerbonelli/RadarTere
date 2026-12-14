@@ -1,0 +1,7 @@
+# Fonte financeira: Portal da Transparência da Câmara
+Consulta em 14/12/2026. URL: https://contabilidadeteresopolis.oppcloud.com.br/transparenciacamara/
+Sistema identificado: SCPI 9.0, Fiorilli, versão exibida 1.2026.10.71. O portal consultado informa atualização em 13/12/2026 e oferece seletor de exercício e entidade Câmara Municipal de Teresópolis.
+O menu oficial da Câmara vincula Folha de Pagamento a https://contabilidadeteresopolis.oppcloud.com.br/transparenciacamara/?AcessoIndividual=LnkServidores . A abertura direta dessa rota falhou na ferramenta de consulta; nenhuma remuneração individual foi extraída. O parâmetro é uma rota de interface, não uma API validada.
+Outras seções identificadas: despesas, diárias, pessoal, licitações, contratos, receitas, prestação de contas, patrimônio e dados abertos. A existência de menu não comprova disponibilidade ou completude dos registros.
+## Plano de extração
+Priorizar exportação oficial de dados abertos ou CSV/XLSX, se oferecida. Em seguida investigar requisições públicas do formulário e paginação, respeitando limites e sem contornar controles. Registrar entidade, exercício, competência, filtros, URL, horário, hash do arquivo, versão do coletor, total de linhas e reconciliação com relatório oficial. Separar subsídio bruto, descontos, líquido, verbas indenizatórias e despesas de gabinete; não somar categorias sobrepostas. Não publicar CPF, dados bancários ou descontos pessoais detalhados. Não inferir remuneração a partir do cargo. Valores ausentes permanecem nulos.
