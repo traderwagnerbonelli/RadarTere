@@ -1,5 +1,5 @@
 {
-  "coverage": "amostra documental não exaustiva",
+  "coverage": "amostra documental não exaustiva; proposições com identificador formal explícito na fonte",
   "records": [
     {
       "id": "PL-029-2026",
@@ -83,6 +83,41 @@
       "vote": null,
       "attendance": null,
       "reviewed": "2026-12-13"
+    },
+    {
+      "id": "PL-197-2025",
+      "type": "projeto de lei",
+      "author": "Rangel e Erika Marra",
+      "session_date": "2025-08-14",
+      "description": "Instituição de polos gastronômicos e regras para música ao vivo, funcionamento e fiscalização de bares e restaurantes.",
+      "source": "https://camarateresopolis.com.br/camara-aprova-projeto-que-regulamenta-musica-ao-vivo-e-funcionamento-de-bares-e-restaurantes/",
+      "post_id": 9380,
+      "autores_ids": [
+        "rangel",
+        "erika-marra"
+      ],
+      "evidence": "notícia institucional recuperada pela API WordPress",
+      "evidence_run": 49324844954,
+      "reviewed": "2026-12-14",
+      "vote": null,
+      "attendance": null
+    },
+    {
+      "id": "REQ-APOIO-001-2026",
+      "type": "requerimento de apoio",
+      "author": "Professora Amanda",
+      "session_date": "2026-02-26",
+      "description": "Apoio ao Senado Federal à proposta legislativa de proteção de crianças menores de 14 anos contra violência sexual.",
+      "source": "https://camarateresopolis.com.br/camara-de-teresopolis-debate-aguas-da-imperatriz-catadores-saude-e-seguranca-no-transito-na-3a-sessao-de-2026/",
+      "post_id": 9798,
+      "autores_ids": [
+        "professora-amanda"
+      ],
+      "evidence": "notícia institucional recuperada pela API WordPress",
+      "evidence_run": 49324844954,
+      "reviewed": "2026-12-14",
+      "vote": null,
+      "attendance": null
     }
   ]
 }
