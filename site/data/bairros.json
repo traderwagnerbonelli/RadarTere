@@ -12,7 +12,10 @@
       "assunto": "Solicitação de informações e providências sobre infestação de moscas.",
       "fonte": "https://camarateresopolis.com.br/vereadores-cobram-providencias-sobre-infestacao-de-moscas-em-agua-quente/",
       "revisado": "2026-12-14",
-      "evidence_run": 49324844954
+      "evidence_run": 49324844954,
+      "autores_ids": [
+        "fabinho-file"
+      ]
     },
     {
       "id": "LOC-002",
@@ -25,7 +28,11 @@
       "assunto": "Criação de recuo ou retorno para melhorar a segurança viária.",
       "fonte": "https://camarateresopolis.com.br/sessao-da-camara-destaca-projetos-sociais-infraestrutura-e-combate-a-violencia-infantil/",
       "revisado": "2026-12-14",
-      "evidence_run": 49324844954
+      "evidence_run": 49324844954,
+      "autores_ids": [
+        "rangel",
+        "vitinho"
+      ]
     },
     {
       "id": "LOC-003",
@@ -38,7 +45,10 @@
       "assunto": "Melhorias na iluminação, limpeza e circulação de ônibus.",
       "fonte": "https://camarateresopolis.com.br/sessao-da-camara-destaca-projetos-sociais-infraestrutura-e-combate-a-violencia-infantil/",
       "revisado": "2026-12-14",
-      "evidence_run": 49324844954
+      "evidence_run": 49324844954,
+      "autores_ids": [
+        "cacau-reporter"
+      ]
     },
     {
       "id": "LOC-004",
@@ -51,7 +61,10 @@
       "assunto": "Problemas de esgoto a céu aberto relatados pelo vereador.",
       "fonte": "https://camarateresopolis.com.br/sessao-da-camara-destaca-projetos-sociais-infraestrutura-e-combate-a-violencia-infantil/",
       "revisado": "2026-12-14",
-      "evidence_run": 49324844954
+      "evidence_run": 49324844954,
+      "autores_ids": [
+        "cacau-reporter"
+      ]
     },
     {
       "id": "LOC-005",
@@ -64,7 +77,10 @@
       "assunto": "Aquisição, estoque e fornecimento de manilhas; relato de compra de material por moradores.",
       "fonte": "https://camarateresopolis.com.br/camara-debate-aplicacao-das-emendas-parlamentares-e-atendimento-da-saude-e-servicos-publicos/",
       "revisado": "2026-12-14",
-      "evidence_run": 49324844954
+      "evidence_run": 49324844954,
+      "autores_ids": [
+        "rangel"
+      ]
     },
     {
       "id": "LOC-006",
@@ -77,7 +93,10 @@
       "assunto": "Relato de falta de ambulância e cobrança de soluções.",
       "fonte": "https://camarateresopolis.com.br/camara-debate-aplicacao-das-emendas-parlamentares-e-atendimento-da-saude-e-servicos-publicos/",
       "revisado": "2026-12-14",
-      "evidence_run": 49324844954
+      "evidence_run": 49324844954,
+      "autores_ids": [
+        "fidel-faria"
+      ]
     },
     {
       "id": "LOC-007",
@@ -90,7 +109,10 @@
       "assunto": "Relato de interrupções no fornecimento de energia.",
       "fonte": "https://camarateresopolis.com.br/camara-debate-aplicacao-das-emendas-parlamentares-e-atendimento-da-saude-e-servicos-publicos/",
       "revisado": "2026-12-14",
-      "evidence_run": 49324844954
+      "evidence_run": 49324844954,
+      "autores_ids": [
+        "bruninho-almeida"
+      ]
     },
     {
       "id": "LOC-008",
@@ -103,7 +125,10 @@
       "assunto": "Fiscalização municipal de intervenções da concessionária de água na estrada de acesso.",
       "fonte": "https://camarateresopolis.com.br/camara-debate-aplicacao-das-emendas-parlamentares-e-atendimento-da-saude-e-servicos-publicos/",
       "revisado": "2026-12-14",
-      "evidence_run": 49324844954
+      "evidence_run": 49324844954,
+      "autores_ids": [
+        "rangel"
+      ]
     }
   ]
 }
