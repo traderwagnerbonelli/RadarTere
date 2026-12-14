@@ -118,6 +118,51 @@
       "reviewed": "2026-12-14",
       "vote": null,
       "attendance": null
+    },
+    {
+      "id": "PL-010-2026",
+      "type": "projeto de lei",
+      "author": "Poder Executivo",
+      "session_date": "2026-03-03",
+      "description": "Revisão geral anual da remuneração dos servidores efetivos e comissionados do município.",
+      "source": "https://camarateresopolis.com.br/camara-de-teresopolis-aprova-reajuste-salarial-dos-servidores-e-debate-educacao-saude-e-obras/",
+      "post_id": 9815,
+      "autores_ids": [],
+      "evidence": "notícia institucional recuperada pela API WordPress",
+      "evidence_run": 49324844954,
+      "reviewed": "2026-12-14",
+      "vote": null,
+      "attendance": null
+    },
+    {
+      "id": "PL-076-2026",
+      "type": "projeto de lei",
+      "author": null,
+      "session_date": "2026-04-28",
+      "description": "Inclusão de trecho da Rua Gonçalo de Castro no Polo Gastronômico do Alto e disciplina dos horários dos estabelecimentos.",
+      "source": "https://camarateresopolis.com.br/camara-aprova-por-unanimidade-revogacao-da-lei-dos-20-andares-e-celebra-chegada-da-radioterapia-a-teresopolis/",
+      "post_id": 9984,
+      "autores_ids": [],
+      "evidence": "notícia institucional recuperada pela API WordPress",
+      "evidence_run": 49324844954,
+      "reviewed": "2026-12-14",
+      "vote": null,
+      "attendance": null
+    },
+    {
+      "id": "PLC-009-2024",
+      "type": "projeto de lei complementar",
+      "author": "Poder Executivo",
+      "session_date": null,
+      "description": "Correção de uma para onze vagas com gratificação para secretário geral de escola; leitura noticiada em 21/05/2025.",
+      "source": "https://camarateresopolis.com.br/camara-de-teresopolis-aprova-projetos-nas-areas-de-saude-educacao-e-inclusao-social/",
+      "post_id": 9106,
+      "autores_ids": [],
+      "evidence": "notícia institucional recuperada pela API WordPress",
+      "evidence_run": 49324844954,
+      "reviewed": "2026-12-14",
+      "vote": null,
+      "attendance": null
     }
   ]
 }
