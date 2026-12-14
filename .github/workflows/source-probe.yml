@@ -5,6 +5,8 @@ on:
     paths:
       - 'collector/profile_probe.py'
       - 'collector/wp_probe.py'
+      - 'collector/wp_collect.py'
+      - 'collector/sip_probe.py'
       - '.github/workflows/source-probe.yml'
 permissions:
   contents: read
@@ -23,6 +25,8 @@ jobs:
           python collector/profile_probe.py > diagnostics/profiles.json
           python collector/probe.py > diagnostics/endpoints.json
           python collector/wp_probe.py > diagnostics/wordpress.json
+          python collector/wp_collect.py > diagnostics/publications.json
+          python collector/sip_probe.py > diagnostics/sip-hints.json
           python -c "import json; x=json.load(open('diagnostics/profiles.json')); print('Perfis acessíveis:',sum('status' in i for i in x),'/',len(x))"
       - uses: actions/upload-artifact@v4
         with:
