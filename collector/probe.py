@@ -6,10 +6,12 @@ import urllib.error
 from pathlib import Path
 
 URLS = [
-    "https://camarateresopolis.com.br/vereadores-2025-2028/",
+    "https://camarateresopolis.com.br/vereadores/",
     "https://camarateresopolis.com.br/biblioteca/index.html",
     "https://camarateresopolis.com.br/Categoria/sessoes/",
     "https://camarateresopolis.com.br/wp-json/wp/v2/posts?per_page=1",
+    "https://contabilidadeteresopolis.oppcloud.com.br/transparenciacamara/",
+    "https://contabilidadeteresopolis.oppcloud.com.br/transparenciacamara/?AcessoIndividual=LnkServidores",
 ]
 
 def probe(url):
