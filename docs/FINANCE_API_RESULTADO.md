@@ -22,3 +22,6 @@ https://github.com/traderwagnerbonelli/RadarTere/actions/runs/49603492879: contr
 
 ## Diagnóstico com navegador — 15/12/2026
 https://github.com/traderwagnerbonelli/RadarTere/actions/runs/49617776103: instalação Python Playwright 1.51.0 bem-sucedida; instalação do Chromium falhou por incompatibilidade com Ubuntu 26.04 do runner ubuntu-latest, antes de abrir o portal. Fixado runner ubuntu-24.04, sem alterar permissões ou contornar controles do portal. Nova execução ainda requer conferência. Publicação da prévia independente concluída com sucesso na execução 49617775872.
+
+## Navegador funcional — 15/12/2026
+https://github.com/traderwagnerbonelli/RadarTere/actions/runs/49618370804: Chromium executado com sucesso em Ubuntu 24.04. Página pública carrega iframe /transparenciacamara/Servidores.aspx; controles observados btnPesquisar, btnCadAcesso, btnBuscar, btnBuscarServidor. Página principal apresenta btnCallBackTrocaEntExercicio. Requisição automática POST /transparenciacamara/default.aspx/RecuperarDados observada, sem captura de corpo ou reprodução. Novo diagnóstico identifica filtros visíveis e rótulos, sem submeter formulários. Não há folha recuperada nem código da Câmara confirmado.
