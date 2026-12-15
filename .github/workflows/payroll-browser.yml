@@ -1,0 +1,21 @@
+name: Diagnosticar interface pública da folha
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'collector/payroll_browser_probe.py'
+      - '.github/workflows/payroll-browser.yml'
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python collector/payroll_browser_probe.py
