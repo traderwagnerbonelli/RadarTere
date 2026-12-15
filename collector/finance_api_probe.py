@@ -18,7 +18,7 @@ def schema(value, depth=0):
     if depth >= 5:
         return type(value).__name__
     if isinstance(value, dict):
-        return {k: schema(v, depth+1) for k,v in list(value.items())[:80] if len(k)<100}
+        return {"field_count":len(value),"value_types":sorted({type(v).__name__ for v in value.values()})}
     if isinstance(value, list):
         return {"count":len(value),"sample_schema":schema(value[0],depth+1) if value else None}
     return type(value).__name__
@@ -44,4 +44,12 @@ def probe(url):
 
 if __name__=="__main__":
     query=urlencode({"ConectarExercicio":2026,"Listagem":"Servidores","Empresa":1,"Ano":2026,"MesFinalPeriodo":11})
-    print(json.dumps(probe(BASE+"VersaoJson/Pessoal/?"+query),ensure_ascii=False,indent=2))
+    import time
+    results=[]
+    # Public documented route, only bounded comparison of entity selector.
+    for company in (1,2,3):
+        query=urlencode({"ConectarExercicio":2026,"Listagem":"Servidores","Empresa":company,"Ano":2026,"MesFinalPeriodo":11})
+        results.append(probe(BASE+"VersaoJson/Pessoal/?"+query))
+        time.sleep(5)
+    results.append(probe(BASE+"versaoJson/DadosAbertos/"))
+    print(json.dumps(results,ensure_ascii=False,indent=2))
