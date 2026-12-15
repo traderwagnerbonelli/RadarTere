@@ -19,5 +19,4 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python collector/accounting_probe.py
       - run: python collector/contracts_probe.py
