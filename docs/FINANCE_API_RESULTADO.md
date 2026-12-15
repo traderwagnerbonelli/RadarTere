@@ -19,3 +19,6 @@ https://github.com/traderwagnerbonelli/RadarTere/actions/runs/49602592222: os 40
 
 ## Nona execução — 15/12/2026
 https://github.com/traderwagnerbonelli/RadarTere/actions/runs/49603492879: contratos dos códigos 2 e 3 retornaram HTTP 200 e listas vazias. Nenhum código da Câmara identificado. Encerrados testes arbitrários. A próxima investigação deve reproduzir a consulta pública de servidores com navegador, sem autenticação ou acesso privado, ou usar exportação oficial como referência.
+
+## Diagnóstico com navegador — 15/12/2026
+https://github.com/traderwagnerbonelli/RadarTere/actions/runs/49617776103: instalação Python Playwright 1.51.0 bem-sucedida; instalação do Chromium falhou por incompatibilidade com Ubuntu 26.04 do runner ubuntu-latest, antes de abrir o portal. Fixado runner ubuntu-24.04, sem alterar permissões ou contornar controles do portal. Nova execução ainda requer conferência. Publicação da prévia independente concluída com sucesso na execução 49617775872.
