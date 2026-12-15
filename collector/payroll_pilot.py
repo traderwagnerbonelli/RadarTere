@@ -38,12 +38,15 @@ def main():
             raise ValueError("Query filters changed")
         headers=frame.locator("[id^='gridPessoal_col']").evaluate_all("""els=>els.map(e=>({id:e.id,label:e.innerText.trim().slice(0,100)})).slice(0,40)""")
         print(json.dumps({"entity":entity,"year":year,"month":"Novembro","monthly":True,"headers":headers,"validated":False},ensure_ascii=False))
+        # Discover actual DevExpress header/filter associations without reading body rows.
+        diagnostic=frame.locator("input[id*=DXFREditor], th, td[class*=dxgvHeader]").evaluate_all("""els=>els.map(e=>({id:e.id,tag:e.tagName,label:e.tagName===\'INPUT\'?null:e.innerText.trim().slice(0,100),cellIndex:e.closest(\'td,th\')?.cellIndex??null})).slice(0,80)""")
+        print(json.dumps({"grid_diagnostic":diagnostic},ensure_ascii=False))
         # Match the exact public column label before filtering. No unfiltered download.
         cargo=[h for h in headers if norm(h["label"])=="cargo" and re.fullmatch(r"gridPessoal_col\d+",h["id"])]
         if len(cargo)!=1:
             print("Cargo header not uniquely identified; export skipped")
             browser.close()
-            return
+            raise ValueError("Cannot safely identify cargo column")
         col=cargo[0]["id"].split("col")[-1]
         editor=frame.locator("#gridPessoal_DXFREditorcol"+col+"_I")
         editor.fill("VEREADOR")
