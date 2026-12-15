@@ -36,13 +36,13 @@ def main():
             raise ValueError("Entity or year changed")
         if norm(frame.locator("#cmbMes_I").input_value())!="novembro" or not frame.locator("#rbTipoRefMensal").is_checked() or not frame.locator("#rbListagemServidoresAtivos").is_checked():
             raise ValueError("Query filters changed")
-        headers=frame.locator("[id^='gridPessoal_col']").evaluate_all("""els=>els.map(e=>({id:e.id,label:e.innerText.trim().slice(0,100)})).slice(0,40)""")
+        headers=frame.locator("[id^='gridPessoal_DX-GST-col']").evaluate_all("""els=>els.map(e=>({id:e.id,label:e.innerText.trim().slice(0,100)})).slice(0,40)""")
         print(json.dumps({"entity":entity,"year":year,"month":"Novembro","monthly":True,"headers":headers,"validated":False},ensure_ascii=False))
         # Discover actual DevExpress header/filter associations without reading body rows.
         diagnostic=frame.locator("input[id*=DXFREditor], th, td[class*=dxgvHeader]").evaluate_all("""els=>els.map(e=>({id:e.id,tag:e.tagName,label:e.tagName===\'INPUT\'?null:e.innerText.trim().slice(0,100),cellIndex:e.closest(\'td,th\')?.cellIndex??null})).slice(0,80)""")
         print(json.dumps({"grid_diagnostic":diagnostic},ensure_ascii=False))
         # Match the exact public column label before filtering. No unfiltered download.
-        cargo=[h for h in headers if norm(h["label"])=="cargo" and re.fullmatch(r"gridPessoal_col\d+",h["id"])]
+        cargo=[h for h in headers if norm(h["label"])=="cargo" and re.fullmatch(r"gridPessoal_DX-GST-col\d+",h["id"])]
         if len(cargo)!=1:
             print("Cargo header not uniquely identified; export skipped")
             browser.close()
@@ -54,6 +54,15 @@ def main():
         page.wait_for_timeout(8000)
         if norm(editor.input_value())!="vereador":
             raise ValueError("Filter not retained")
+        # Verify visible grid data matches exact cargo, without logging individual rows.
+        rows=frame.locator("tr[id^='gridPessoal_DXDataRow']").evaluate_all("""els=>els.filter(e=>e.getClientRects().length).map(e=>Array.from(e.cells).map(c=>c.innerText.trim()))""")
+        cargo_index=2
+        if frame.locator("#"+cargo[0]["id"]).evaluate("e=>e.cellIndex")!=cargo_index:
+            raise ValueError("Cargo column moved")
+        if not rows or any(len(row)<=cargo_index or norm(row[cargo_index])!="vereador" for row in rows):
+            print(json.dumps({"visible_rows":len(rows),"cargo_filter_verified":False}))
+            raise ValueError("Visible grid does not confirm exact cargo filter")
+        print(json.dumps({"visible_rows":len(rows),"cargo_filter_verified":True}))
         # Export from the visible public UI; never persist raw bytes in repo/artifacts.
         with page.expect_download(timeout=45000) as event:
             frame.locator("#btnExportarJSON").click()
@@ -62,7 +71,7 @@ def main():
         if path.stat().st_size>12_000_000:
             raise ValueError("Export exceeds diagnostic limit")
         raw=path.read_bytes()
-        data=json.loads(raw)
+        data=json.loads(raw.decode("utf-8-sig"))
         summary={"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest(),"root_type":type(data).__name__,"validated":False}
         if isinstance(data,list):
             summary["rows"]=len(data)
