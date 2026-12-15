@@ -34,3 +34,6 @@ https://github.com/traderwagnerbonelli/RadarTere/actions/runs/49621146626: valor
 
 ## Consulta piloto — 15/12/2026
 https://github.com/traderwagnerbonelli/RadarTere/actions/runs/49622128608: entidade Câmara, exercício 2026, Novembro e folha mensal confirmados após clique Pesquisar. Seletor de cabeçalhos não encontrou resultados (headers=[]); exportação deliberadamente não executada. Não é evidência de folha vazia. Novo diagnóstico examina cabeçalhos da grade DevExpress e editores de filtro, sem linhas pessoais; ausência de associação inequívoca agora encerra teste com erro, evitando sucesso enganoso. Nenhum arquivo exportado ou valor conciliado.
+
+## Identificação do cargo — 15/12/2026
+https://github.com/traderwagnerbonelli/RadarTere/actions/runs/49628357983: diagnóstico confirmou cabeçalho gridPessoal_DX-GST-col6 (Cargo, índice 2) e editor gridPessoal_DXFREditorcol6_I. Colunas observadas: Referência, Nome, Cargo, Divisão, Salario Base, Descontos e Matrícula. A execução falhou intencionalmente por seletor antigo; sem exportação. Corrigidos prefixo e regex; adicionado controle de cargo nas linhas visíveis antes de exportar, sem imprimir linhas individuais. Seletor das linhas e comportamento do filtro ainda requerem teste. Exportação, paginação e conciliação continuam pendentes. Publicação da prévia 49628357795 concluída com sucesso.
