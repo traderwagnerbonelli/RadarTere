@@ -2,6 +2,7 @@
 import hashlib
 import json
 import urllib.request
+import urllib.error
 from urllib.parse import urlencode, urlsplit
 
 BASE = "https://contabilidadeteresopolis.oppcloud.com.br/transparenciacamara/"
@@ -38,6 +39,8 @@ def probe(url):
                 result["format"]="non_json"
             else:
                 result.update(format="json",structure=schema(data))
+    except urllib.error.HTTPError as exc:
+        result.update(error="HTTPError",status=exc.code)
     except (OSError,ValueError) as exc:
         result["error"]=type(exc).__name__
     return result
