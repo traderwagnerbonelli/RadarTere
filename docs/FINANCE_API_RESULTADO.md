@@ -1,0 +1,4 @@
+# Sondagem financeira — 15/12/2026
+Execução oficial do coletor: https://github.com/traderwagnerbonelli/RadarTere/actions/runs/49589755938
+GET rota VersaoJson/Pessoal/ com exercício 2026, Listagem Servidores, Empresa=1, Ano=2026 e MesFinalPeriodo=11: HTTP 200, application/json, dois bytes, array vazio, SHA-256 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945. A rota responde JSON; não há evidência de folha nem de entidade correta. Não interpretar como zero servidores ou zero despesa.
+Sondagem seguinte compara apenas códigos candidatos 1, 2 e 3 (não confirmados) e a página local de documentação, com pausas e sem persistir conteúdo pessoal. Qualquer resposta não vazia ainda requer identificação independente da entidade, competência, tipo de folha, cargo e reconciliação com exportação oficial. Não publicar valores até essa validação.
