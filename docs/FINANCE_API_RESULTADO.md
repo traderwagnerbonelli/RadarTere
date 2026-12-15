@@ -25,3 +25,6 @@ https://github.com/traderwagnerbonelli/RadarTere/actions/runs/49617776103: insta
 
 ## Navegador funcional — 15/12/2026
 https://github.com/traderwagnerbonelli/RadarTere/actions/runs/49618370804: Chromium executado com sucesso em Ubuntu 24.04. Página pública carrega iframe /transparenciacamara/Servidores.aspx; controles observados btnPesquisar, btnCadAcesso, btnBuscar, btnBuscarServidor. Página principal apresenta btnCallBackTrocaEntExercicio. Requisição automática POST /transparenciacamara/default.aspx/RecuperarDados observada, sem captura de corpo ou reprodução. Novo diagnóstico identifica filtros visíveis e rótulos, sem submeter formulários. Não há folha recuperada nem código da Câmara confirmado.
+
+## Mapeamento dos filtros — 15/12/2026
+https://github.com/traderwagnerbonelli/RadarTere/actions/runs/49620766998: confirmados cmbEntidadeContabil_I, cmbExercicio_I, cmbMes_I, rbListagemServidoresAtivos, rbTipoRefMensal, btnPesquisar e btnExportarJSON/CSV/XLS/XML/PDF. Há filtros de rescisão, folhas complementares, férias e 13º. Os editores da grade foram encontrados, mas o campo de cargo ainda não foi associado a uma coluna específica. Novo teste lê valores iniciais e tenta abrir seletores públicos por interação normal; identificadores dos botões de dropdown são candidatos, não confirmados. Sem consulta de folha ou exportação executada nesta etapa.
