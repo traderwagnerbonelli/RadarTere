@@ -44,8 +44,8 @@ def inspect(path):
         parser=PublicDoc()
         parser.feed(raw.decode(response.headers.get_content_charset() or "utf-8",errors="replace"))
         # Report only documentation fragments and public entity/period selectors.
-        relevant=[x[:1000] for x in parser.parts if re.search(r"VersaoJson|Listagem=Servidores|ConectarExercicio|MesFinalPeriodo|Empresa=",x,re.I)]
-        return {"source":response.geturl(),"status":response.status,"selectors":parser.options,"documentation_links":list(dict.fromkeys(parser.links))[:40],"parameter_fragments":relevant[:40] if "DadosAbertos" in path else []}
+        relevant=[x[:1000] for x in parser.parts if re.search(r"/VersaoJson/Pessoal|Listagem=Servidores|servidores ativos|folha de pagamento|SIP|entidade",x,re.I)]
+        return {"source":response.geturl(),"status":response.status,"selectors":parser.options,"documentation_links":list(dict.fromkeys(parser.links))[:40],"parameter_fragments":relevant[:100] if "DadosAbertos" in path else []}
 
 if __name__=="__main__":
     results=[]
