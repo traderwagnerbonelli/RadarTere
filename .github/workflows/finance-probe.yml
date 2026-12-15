@@ -6,6 +6,7 @@ on:
       - 'collector/finance_api_probe.py'
       - 'collector/finance_doc_probe.py'
       - 'collector/accounting_probe.py'
+      - 'collector/contracts_probe.py'
       - '.github/workflows/finance-probe.yml'
 permissions:
   contents: read
@@ -19,3 +20,4 @@ jobs:
         with:
           python-version: '3.12'
       - run: python collector/accounting_probe.py
+      - run: python collector/contracts_probe.py
