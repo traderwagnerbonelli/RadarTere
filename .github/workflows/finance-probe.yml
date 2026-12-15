@@ -5,6 +5,7 @@ on:
     paths:
       - 'collector/finance_api_probe.py'
       - 'collector/finance_doc_probe.py'
+      - 'collector/accounting_probe.py'
       - '.github/workflows/finance-probe.yml'
 permissions:
   contents: read
@@ -17,4 +18,4 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python collector/finance_doc_probe.py
+      - run: python collector/accounting_probe.py
