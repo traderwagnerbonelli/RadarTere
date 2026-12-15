@@ -1,5 +1,7 @@
 """Inspect contract schema and entity identification without logging individual records."""
 import json
+import time
+import urllib.error
 import re
 import unicodedata
 import urllib.request
@@ -23,10 +25,21 @@ def summarize(rows):
     return {"rows":len(rows),"common_fields":keys,"entity_evidence":counts,"validated":False}
 
 if __name__=="__main__":
-    params={"ConectarExercicio":2026,"Listagem":"Contratos","Ano":2026,"Empresa":1,"MostraDadosConsolidado":"False","ContratosApenasPublicados":"True"}
-    url=BASE+"VersaoJson/LicitacoesEContratos/?"+urlencode(params)
-    req=urllib.request.Request(url,headers={"User-Agent":"RadarTere/0.1 civic data research","Accept":"application/json"})
-    with urllib.request.build_opener(SameHost()).open(req,timeout=40) as response:
-        raw=response.read(12_000_001)
-        if len(raw)>12_000_000: raise ValueError("Response too large")
-        print(json.dumps(summarize(json.loads(raw)),ensure_ascii=False,indent=2))
+    # 1 was identified as Prefeitura; compare only previously tested candidates.
+    for company in (2,3):
+        params={"ConectarExercicio":2026,"Listagem":"Contratos","Ano":2026,"Empresa":company,"MostraDadosConsolidado":"False","ContratosApenasPublicados":"True"}
+        url=BASE+"VersaoJson/LicitacoesEContratos/?"+urlencode(params)
+        result={"company_candidate":company,"validated":False}
+        try:
+            req=urllib.request.Request(url,headers={"User-Agent":"RadarTere/0.1 civic data research","Accept":"application/json"})
+            with urllib.request.build_opener(SameHost()).open(req,timeout=40) as response:
+                raw=response.read(12_000_001)
+                if len(raw)>12_000_000: raise ValueError("Response too large")
+                rows=json.loads(raw)
+                result["status"]=response.status
+                if rows==[]: result["rows"]=0
+                else: result.update(summarize(rows))
+        except urllib.error.HTTPError as e: result.update(error="HTTPError",status=e.code)
+        except (OSError,ValueError) as e: result["error"]=type(e).__name__
+        print(json.dumps(result,ensure_ascii=False,indent=2))
+        time.sleep(5)
