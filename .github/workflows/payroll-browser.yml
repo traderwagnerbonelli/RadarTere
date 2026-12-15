@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'collector/payroll_browser_probe.py'
+      - 'collector/payroll_pilot.py'
       - '.github/workflows/payroll-browser.yml'
 permissions:
   contents: read
@@ -18,4 +19,4 @@ jobs:
           python-version: '3.12'
       - run: pip install playwright==1.51.0
       - run: python -m playwright install --with-deps chromium
-      - run: python collector/payroll_browser_probe.py
+      - run: python collector/payroll_pilot.py
