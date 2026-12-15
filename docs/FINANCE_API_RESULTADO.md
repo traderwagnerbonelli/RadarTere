@@ -16,3 +16,6 @@ https://github.com/traderwagnerbonelli/RadarTere/actions/runs/49601177691: contr
 
 ## Sétima execução — 15/12/2026
 https://github.com/traderwagnerbonelli/RadarTere/actions/runs/49602592222: os 401 elementos de contratos Empresa=1 têm campo ENTIDADE com identificação textual da Prefeitura de Teresópolis em todos os registros e nenhuma identificação da Câmara. Excluir integralmente do Radar da Câmara. Campos comuns incluem EMPRESA, ENTIDADE, CODIGO, CONTRATONUM, ANO, OBJETO, VALCON, EMPENHADO, LIQUIDADO; também existem campos pessoais que não devem ser republicados indiscriminadamente. Despesas por órgão: timeout; emendas: HTTP 500. Nova sondagem limitada aos códigos 2 e 3 previamente usados, agora na rota de contratos para verificar entidade, sem publicar dados. Nenhuma folha ou contrato da Câmara validado.
+
+## Nona execução — 15/12/2026
+https://github.com/traderwagnerbonelli/RadarTere/actions/runs/49603492879: contratos dos códigos 2 e 3 retornaram HTTP 200 e listas vazias. Nenhum código da Câmara identificado. Encerrados testes arbitrários. A próxima investigação deve reproduzir a consulta pública de servidores com navegador, sem autenticação ou acesso privado, ou usar exportação oficial como referência.
