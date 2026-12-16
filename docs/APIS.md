@@ -9,3 +9,6 @@ Nenhuma API de dados legislativos está validada ou em uso nesta versão.
 - https://atos.teresopolis.rj.gov.br/ — normas, extração pendente.
 - https://falabr.cgu.gov.br/ — canal para pedidos de informação, sem integração automatizada.
 O acesso direto via curl falhou por resolução DNS no ambiente de execução; isso não comprova indisponibilidade pública. Não confundir a API GitHub de desenvolvimento com API de dados da Câmara.
+
+## Atualização — 16/12/2026
+O índice REST WordPress https://camarateresopolis.com.br/wp-json/ respondeu JSON em leitura web; endpoints de posts e categorias não retornaram conteúdo verificável nessa mesma leitura. Ainda não há API legislativa validada; WordPress não é sistema de tramitação. O link de Diário Oficial alternativo está disponível no próprio site: https://camarateresopolis.com.br/diario-oficial/. Ver [inventário](DIARIO_OFICIAL.md). A API financeira JSON foi mapeada mas folha retornou vazia; exportação CSV oficial funcionou por interface pública, conforme [relatório](FINANCE_API_RESULTADO.md).

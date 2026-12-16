@@ -1,2 +1,10 @@
-# Prévia v0.1
-Cadastro de 21 registros e amostra de proposição conferidos manualmente contra páginas oficiais em 13/12/2026. Navegação, busca e painel de cobertura implementados. Testes e publicação por Actions preparados; execução e ativação de Pages ainda precisam ser confirmadas. API e coleta abrangente ainda não validadas. Não divulgar como auditoria completa.
+# Estado em 16/12/2026 — prévia técnica
+
+- Cadastro institucional: 21 registros exibidos; mudanças de mandato exigem histórico documental.
+- Produção legislativa: amostra de notícia institucional, sem cobertura integral, votos nominais ou frequência validados.
+- Diário Oficial: índice anual de 2025 e 2026 localizado; inventário piloto executado com sucesso: 185 entradas (106 de 2025, 79 de 2026), quatro PDFs com hash; rotina semanal configurada, ainda sem execução agendada comprovada. Não representa uma contagem de proposições.
+- Folha: CSV oficial conciliado para 22 competências (2025 fevereiro–dezembro, 2026 janeiro–novembro); 462 registros exatos de VEREADOR; soma parcial de salário-base R$ 4.164.673,57. Não corresponde a despesa efetivamente paga. Janeiro/2025 não identificado; dezembro/2026 ainda não observado; identidade nominal 2025 pendente.
+- Identidade: 231 registros de 2026 conciliados, 22 pessoas distintas ao longo de 11 meses. Não inferir mandato contínuo.
+- Rotina mensal financeira ativa, próxima execução agendada ainda a confirmar.
+- Divulgação: dados individuais e agregados financeiros novos ainda não incorporados à prévia; não divulgar como auditoria completa.
+- Documentos: [financeiro](FINANCE_API_RESULTADO.md), [DOE](DIARIO_OFICIAL.md), [fontes](SOURCES.md), [minuta LAI](PEDIDO_LAI.md).

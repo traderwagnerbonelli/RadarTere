@@ -1,6 +1,8 @@
 name: Inventário de Diário Oficial (auditoria)
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '35 6 * * 1'
   push:
     paths:
       - collector/doe_index.py
@@ -22,8 +24,12 @@ jobs:
           python-version: '3.12'
       - name: Testes
         run: python -m unittest discover -s tests -v
-      - name: Inventário 2025 e 2026
-        run: python collector/doe_index.py --years 2025 2026 --sample 2
+      - name: Inventário da legislatura
+        run: |
+          final=$(date -u +%Y)
+          if (( final > 2028 )); then final=2028; fi
+          if (( final < 2025 )); then exit 1; fi
+          python collector/doe_index.py --years $(seq 2025 "$final") --sample 2
       - uses: actions/upload-artifact@v4
         with:
           name: doe-index-audit

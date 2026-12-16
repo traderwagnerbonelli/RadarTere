@@ -3,7 +3,7 @@ Transparência cidadã independente em Teresópolis-RJ, legislatura 2025–2028.
 
 ## Inspiração e diferenças
 Inspirado no [Radar PTlândia](https://radarptlandia.org/), de Gabriel Damasceno, e no seu tutorial de novembro de 2026. O original declara coleta automática do sistema da Câmara de Hortolândia, com busca de bairro, recorrência de pedidos, classificação de proposições, presença, votos e fichas individuais. Radar Terê busca equivalência funcional, não uma cópia da marca.
-Em Teresópolis, ainda não foi confirmado um sistema legislativo estruturado equivalente. A prévia usa cadastro HTML e amostra manual de notícias institucionais, sem pretensão de completude. Diário Oficial, normas, portal contábil e LAI são fontes complementares a investigar. Nenhuma API legislativa validada. Não há contagens de produtividade, presença ou votos nominais verificadas.
+Em Teresópolis, ainda não foi confirmado um sistema legislativo estruturado equivalente. A prévia usa cadastro HTML e amostra manual de notícias institucionais, sem pretensão de completude. Diário Oficial, normas, portal contábil e LAI são fontes complementares. O arquivo oficial anual do DOE está identificado; existe coletor de inventário validado em 185 entradas. Nenhuma API legislativa validada. Não há contagens de produtividade, presença ou votos nominais verificadas.
 
 ## Documentação
 - [Fontes](docs/SOURCES.md)
@@ -11,6 +11,8 @@ Em Teresópolis, ainda não foi confirmado um sistema legislativo estruturado eq
 - [Perfis atuais e limites dos retratos](docs/PERFIS_ATUAIS.md)
 - [APIs e tentativas](docs/APIS.md)
 - [Metodologia](docs/METHODOLOGY.md)
+- [Inventário do Diário Oficial](docs/DIARIO_OFICIAL.md)
+- [Resultados da investigação financeira](docs/FINANCE_API_RESULTADO.md)
 - [Auditoria e correções](docs/AUDITORIA.md)
 - [Replicação em outras cidades](docs/REPLICACAO.md)
 - [Minuta LAI](docs/PEDIDO_LAI.md)
@@ -20,5 +22,5 @@ Em Teresópolis, ainda não foi confirmado um sistema legislativo estruturado eq
 `python -m http.server 8000 --directory site`
 `python -m unittest discover -s tests -v`
 `python collector/probe.py` (sondagem, não publicação).
-A prévia usa GitHub Pages; CI valida os arquivos antes do deploy. O robô diário de coleta ainda não está implementado.
+A prévia usa GitHub Pages; CI valida os arquivos antes do deploy. Existe workflow mensal de diagnóstico da folha, agendado para dia 20; não publica valores individuais. Um workflow semanal inventaria o Diário Oficial, também sem publicação automática. A coleta legislativa integral ainda não está implementada.
 Código publicamente visível; licença de código aberto formal ainda pendente. Fotografias e documentos de terceiros não estão automaticamente licenciados pelo projeto.
