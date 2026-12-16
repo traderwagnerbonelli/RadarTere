@@ -42,3 +42,14 @@ class PreviewProjectionTest(unittest.TestCase):
         self.assertEqual({m["id"] for i in s["items"] for m in i["mentions"]},{"rangel","professora-amanda","fidel-faria"})
         self.assertTrue(all("vote" not in i and "attendance" not in i and "authors" not in i for i in s["items"]))
         self.assertIn("não são autoria",s["limit"])
+
+    def test_identity_2025_report(self):
+        from collector.audit_payroll_2025 import verify
+        with self.assertRaises(ValueError):
+            verify(b"arquivo incorreto",{})
+        a=Path(__file__).resolve().parents[1]/"data/payroll-identity-audit-2025.json"
+        d=json.loads(a.read_text(encoding="utf-8"))
+        self.assertEqual(sum(r["exact_candidate_name_matches"] for r in d["monthly_identity_coverage"]),231)
+        self.assertFalse(d["validated_for_publication"])
+        self.assertFalse(d["tenure_audit_complete"])
+        self.assertIn("231 registros conciliados",project()["payroll"]["years"][0]["identity_status"])

@@ -14,3 +14,7 @@
 - Legislação: primeiro dossiê contém minuta vinculada a PL-197-2025, dois nomes de autores e cinco grupos territoriais verificados no PDF; número deriva da notícia, minuta tem campo vazio. API WordPress retornou 41 publicações e dois PDFs, apenas um de teor de proposta.
 - Geografia: 1.917 linhas e 97 rótulos do cadastro postal oficial de 2026; 7 de 13 rótulos contextuais conciliados; inconsistência dos campos CEP e LOCALIDADE, não usados. Entrada CSV pelo navegador interativo confirmada; runner GitHub recebe 403 mesmo pela interface pública. Automação geográfica não validada; último cadastro auditado preservado.
 - [Dossiês](DOCUMENTOS_LEGISLATIVOS.md) e [referência geográfica](REFERENCIA_GEOGRAFICA.md).
+
+## Avanço da prévia v0.8 — 16/12/2026
+- Triagem do primeiro trimestre de 2025: 37 PDFs, 57 páginas, uma página candidata revisada. Pauta de 21/01/2025 com quatro proposições, três do Executivo e uma da Mesa Diretora, cruzada com notícia posterior de aprovação; três manifestações associadas a fichas, não como autorias, frequência ou votos. A triagem do restante do índice foi iniciada.
+- Folha de 2025: CSV recuperado via interface pública, hash idêntico à exportação anterior. Todos os 231 registros de fevereiro a dezembro conciliados nominalmente, sem conflitos/ambiguidades; junto aos 231 conciliados em 2026, são 462 registros pessoa-competência, não pessoas distintas. Publicada somente a cobertura agregada. Auditoria de exercício e pagamento efetivo pendente; sem valores públicos.

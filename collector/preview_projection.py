@@ -123,6 +123,12 @@ def project(root=ROOT):
              "sha256":"9467f3bfabbc93538dda24f1f48bf626c1c94b8c4388d9a98f6c61138cd714b6",
              "run":run_url("https://github.com/traderwagnerbonelli/RadarTere/actions/runs/49828148927"),
              "limit":"O número é indicado pela notícia vinculante; está em branco na minuta. Autoria documental não comprova presença, voto, sanção ou vigência. As localidades são abrangência de uma única proposta, não pedidos."}
+    audit=read(root,"data/payroll-identity-audit-2025.json")
+    if audit["csv_sha256"]!="3560b877996e08c878a282b00f913939260b76ad04e39f75cf247cac9cb0fc81" or audit["tenure_audit_complete"] is not False or audit["validated_for_publication"] is not False:
+        raise ValueError("Auditoria financeira fora do escopo")
+    rows=audit["monthly_identity_coverage"]
+    if [(r["competence"],r["records"],r["exact_candidate_name_matches"],r["unmatched"],r["ambiguous"]) for r in rows]!=[(f"2025-{m:02}",21,21,0,0) for m in range(2,13)]:
+        raise ValueError("Conciliação nominal divergente")
     p=read(root,"data/payroll-preview-coverage.json")
     years=[]
     for y in p["years"]:

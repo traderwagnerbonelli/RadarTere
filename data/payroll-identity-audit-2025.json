@@ -1,0 +1,93 @@
+{
+  "monthly_identity_coverage": [
+    {
+      "competence": "2025-02",
+      "records": 21,
+      "exact_candidate_name_matches": 21,
+      "unmatched": 0,
+      "ambiguous": 0
+    },
+    {
+      "competence": "2025-03",
+      "records": 21,
+      "exact_candidate_name_matches": 21,
+      "unmatched": 0,
+      "ambiguous": 0
+    },
+    {
+      "competence": "2025-04",
+      "records": 21,
+      "exact_candidate_name_matches": 21,
+      "unmatched": 0,
+      "ambiguous": 0
+    },
+    {
+      "competence": "2025-05",
+      "records": 21,
+      "exact_candidate_name_matches": 21,
+      "unmatched": 0,
+      "ambiguous": 0
+    },
+    {
+      "competence": "2025-06",
+      "records": 21,
+      "exact_candidate_name_matches": 21,
+      "unmatched": 0,
+      "ambiguous": 0
+    },
+    {
+      "competence": "2025-07",
+      "records": 21,
+      "exact_candidate_name_matches": 21,
+      "unmatched": 0,
+      "ambiguous": 0
+    },
+    {
+      "competence": "2025-08",
+      "records": 21,
+      "exact_candidate_name_matches": 21,
+      "unmatched": 0,
+      "ambiguous": 0
+    },
+    {
+      "competence": "2025-09",
+      "records": 21,
+      "exact_candidate_name_matches": 21,
+      "unmatched": 0,
+      "ambiguous": 0
+    },
+    {
+      "competence": "2025-10",
+      "records": 21,
+      "exact_candidate_name_matches": 21,
+      "unmatched": 0,
+      "ambiguous": 0
+    },
+    {
+      "competence": "2025-11",
+      "records": 21,
+      "exact_candidate_name_matches": 21,
+      "unmatched": 0,
+      "ambiguous": 0
+    },
+    {
+      "competence": "2025-12",
+      "records": 21,
+      "exact_candidate_name_matches": 21,
+      "unmatched": 0,
+      "ambiguous": 0
+    }
+  ],
+  "matched_distinct_profiles": 22,
+  "registrations_with_name_conflict": 0,
+  "profiles_with_multiple_registrations": 0,
+  "candidate_source": "https://cdn.tse.jus.br/estatistica/sead/odsele/consulta_cand/consulta_cand_2024.zip",
+  "candidate_source_sha256": "c4a17512b3927ce932fe5548d76c986c63fe0fbe1a9a01f7f2f4a1aad0d84a49",
+  "tenure_audit_complete": false,
+  "validated_for_publication": false,
+  "year": 2025,
+  "csv_sha256": "3560b877996e08c878a282b00f913939260b76ad04e39f75cf247cac9cb0fc81",
+  "bytes": 26097,
+  "source_run": "https://github.com/traderwagnerbonelli/RadarTere/actions/runs/49714949181",
+  "scope": "Folha mensal de servidores ativos, cargo exato VEREADOR; fevereiro a dezembro de 2025. Correspondência nominal não comprova exercício contínuo ou pagamento."
+}
