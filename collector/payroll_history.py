@@ -20,7 +20,7 @@ def parse_competence(value):
         raise ValueError("Competência fora do intervalo permitido")
     return value[:4],MONTHS[int(value[-2:])-1]
 
-def audit_csv(raw, competence, visible, pager_count):
+def audit_csv(raw, competence, visible, pager_count, allow_missing=False):
     """Compare CSV with the visible grid and strictly parse the requested monthly subset."""
     _,month=parse_competence(competence)
     try:
@@ -39,14 +39,16 @@ def audit_csv(raw, competence, visible, pager_count):
         raise ValueError("Quantidade ou estrutura CSV não coincide com paginação")
     records=[dict(zip(headers,r)) for r in rows]
     council=[r for r in records if norm(r["cargo"])=="vereador"]
-    key=lambda r:tuple(norm(r[k]) for k in ("referencia","nome","divisao"))
-    expected=Counter(tuple(norm(r[k]) for k in (0,1,3)) for r in visible)
-    actual=Counter(key(r) for r in council)
+    key=lambda r:tuple(norm(r[k]) for k in ("referencia","nome","cargo","divisao"))
+    expected=Counter(tuple(norm(r[k]) for k in (0,1,2,3)) for r in visible)
+    actual=Counter(key(r) for r in records)
     if not expected or expected-actual:
         raise ValueError("Identidades visíveis não conciliadas")
     monthly=[r for r in council if norm(r["referencia"])=="folha mensal - "+norm(month)]
     count=len(monthly)
     if not count:
+        if allow_missing:
+            return {"competence":competence,"status":"sem_referencia_identificada","monthly_records":None,"base_total_cents":None,"validated_for_publication":False}
         raise ValueError("Sem referência mensal identificável; não interpretar como zero")
     total=sum(parse_amount(r["salario base"]) for r in monthly)
     # Importer ensures division, names, unique registration, exact cent values.
@@ -59,6 +61,20 @@ def audit_csv(raw, competence, visible, pager_count):
         "internal_reconciliation":True,"independent_document_audit":False,
         "validated_for_publication":False}
 
+def audit_year(raw, year, visible, pager_count):
+    reports=[]
+    for month in range(1,13):
+        competence=f"{year}-{month:02d}"
+        if competence>date.today().strftime("%Y-%m"):
+            break
+        reports.append(audit_csv(raw,competence,visible,pager_count,allow_missing=True))
+    covered=[r for r in reports if r.get("internal_reconciliation")]
+    return {"year":year,"source":SOURCE,"sha256":hashlib.sha256(raw).hexdigest(),
+        "grid_rows":pager_count,"covered_months":len(covered),
+        "monthly_reports":reports,
+        "partial_base_total_cents":sum(r["base_total_cents"] for r in covered) if covered else None,
+        "independent_document_audit":False,"validated_for_publication":False}
+
 def select_combo(scope, prefix, desired):
     field=scope.locator("#"+prefix+"_I")
     if norm(field.input_value())==norm(desired):
@@ -67,7 +83,8 @@ def select_combo(scope, prefix, desired):
     if trigger.count()!=1 or not trigger.is_visible():
         raise ValueError("Seletor público não localizado: "+prefix)
     trigger.click()
-    options=scope.locator("[id^='"+prefix+"_DDD_L_LBI']:visible")
+    # Visible text cells (T0 suffix), confirmed through interactive portal navigation.
+    options=scope.locator("[id^='"+prefix+"_DDD_L_LBI'][id$='T0']:visible")
     options.first.wait_for(state="visible",timeout=10000)
     # Some dropdowns have hidden template rows before their displayed options.
     labels=[o.inner_text().strip() for o in options.all()]
@@ -122,7 +139,11 @@ def collect(competence):
                 if norm(frame.locator("#cmbMes_I").input_value())!=norm(month) or not frame.locator("#rbTipoRefMensal").is_checked() or not frame.locator("#rbListagemServidoresAtivos").is_checked():
                     raise ValueError("Filtros públicos divergentes")
             verify()
-            print(json.dumps({"competence":competence,"entity_confirmed":True,"period_confirmed":True}))
+            # Monthly radio requests the full year, not a single month.
+            title=frame.get_by_text(re.compile(r"^Servidores Ativos\s*-\s*Folhas Mensais de "+year+r"$",re.I))
+            if title.count()!=1 or not title.is_visible():
+                raise ValueError("Título da consulta anual não confirmado")
+            print(json.dumps({"competence":competence,"entity_confirmed":True,"period_confirmed":True,"yearly_monthly_title_confirmed":True}))
             headers=frame.locator("[id^='gridPessoal_DX-GST-col']").evaluate_all("""els=>els.map(e=>({id:e.id,label:e.innerText.trim(),index:e.cellIndex}))""")
             for name,index in (("referencia",0),("nome",1),("cargo",2),("divisao",3)):
                 if sum(norm(h["label"])==name and h["index"]==index for h in headers)!=1:
@@ -138,8 +159,8 @@ def collect(competence):
             if norm(editor.input_value())!="vereador":
                 raise ValueError("Filtro cargo não retido")
             visible=frame.locator("tr[id^='gridPessoal_DXDataRow']").evaluate_all("""els=>els.filter(e=>e.getClientRects().length).map(e=>Array.from(e.cells).map(c=>c.innerText.trim()))""")
-            if not visible or any(len(r)<4 or norm(r[2])!="vereador" for r in visible):
-                raise ValueError("Cargo não confirmado nas linhas visíveis")
+            if not visible or any(len(r)<4 for r in visible) or not any(norm(r[2])=="vereador" for r in visible):
+                raise ValueError("Cargo exato não identificado na página visível")
             pager=frame.locator("#gridPessoal_DXPagerBottom").inner_text(timeout=5000)
             match=re.search(r"Total de linhas\s*-\s*(\d+)",pager,re.I)
             if not match:
@@ -151,8 +172,8 @@ def collect(competence):
                 path=Path(download.path())
                 if path.stat().st_size>12_000_000:
                     raise ValueError("CSV excede limite")
-                report=audit_csv(path.read_bytes(),competence,visible,int(match.group(1)))
-                print(json.dumps({"monthly_csv_audit":report},ensure_ascii=False))
+                report=audit_year(path.read_bytes(),year,visible,int(match.group(1)))
+                print(json.dumps({"annual_csv_audit":report},ensure_ascii=False))
             finally:
                 download.delete()
         finally:
