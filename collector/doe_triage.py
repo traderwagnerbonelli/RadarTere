@@ -17,7 +17,8 @@ PATTERNS = {
     "ata_de_sessao": r"\bata\s+(?:da|de)\s+sessao\b",
     "votacao_nominal": r"\bvotacao\s+nominal\b",
     "mandato_suplente": r"\b(?:posse|convocacao)\s+(?:do|de|da)\s+suplente\b",
-    "licenca_vereador": r"\blicenca\s+(?:do|de|da)\s+vereador[a]?\b",
+    "licenca_vereador": r"\blicenca\s+(?:(?:do|de|da|ao|a)\s+)(?:excelentissim[oa]\s+)?(?:sr[.ªa]*\s+)?vereador[a]?\b",
+    "edital_de_convocacao": r"\bedital\s+de\s+convocacao\b",
 }
 
 def normalize(s):

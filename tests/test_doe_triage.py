@@ -12,6 +12,8 @@ class DOETriageTest(unittest.TestCase):
         self.assertEqual([x["page"] for x in r["candidate_pages"]], [1,4])
     def test_no_inference_from_generic_words(self):
         self.assertEqual(candidates(["o vereador presidente assinou portaria"])["candidate_pages"], [])
+    def test_formal_leave_language(self):
+        self.assertEqual(candidates(['LICENÇA à Excelentíssima Sra. Vereadora'])['candidate_pages'][0]['tags'], ['licenca_vereador'])
     def test_numbered_indication(self):
         self.assertEqual(candidates(["Indicação nº 123/2026"])["candidate_pages"][0]["tags"], ["indicacao_numerada"])
     def test_date_selection(self):
