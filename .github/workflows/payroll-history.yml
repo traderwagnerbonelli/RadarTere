@@ -6,10 +6,6 @@ on:
         description: Competência de referência (AAAA-MM); exportação de todo o exercício
         required: true
         default: '2025-01'
-  push:
-    paths:
-      - 'collector/payroll_history.py'
-      - '.github/workflows/payroll-history.yml'
 permissions:
   contents: read
 concurrency:
@@ -29,5 +25,5 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - name: Consulta piloto sem publicação
         env:
-          COMPETENCE: ${{ inputs.competence || '2025-01' }}
+          COMPETENCE: ${{ inputs.competence }}
         run: python -m collector.payroll_history "$COMPETENCE"

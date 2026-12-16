@@ -97,20 +97,7 @@ def select_combo(scope, prefix, desired):
     matches=[o for o in options.all() if norm(o.inner_text())==norm(desired)]
     if len(matches)!=1:
         raise ValueError("Opção pública não identificada: "+prefix)
-    # Click the rendered label, not the center of a potentially wide cell.
-    point=matches[0].evaluate("""e=>{
-        const walk=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);
-        let n; while(n=walk.nextNode()){
-            if(!n.textContent.trim())continue;
-            const range=document.createRange(); range.selectNodeContents(n);
-            const r=range.getBoundingClientRect(), b=e.getBoundingClientRect();
-            if(r.width>0 && r.height>0 && r.left>=b.left && r.right<=b.right)
-                return {x:r.left-b.left+r.width/2,y:r.top-b.top+r.height/2};
-        } return null;
-    }""")
-    if point is None:
-        raise ValueError("Rótulo visível da opção não localizado")
-    matches[0].click(position=point)
+    matches[0].click()
     # DevExpress may repaint the form asynchronously after option selection.
     from playwright.sync_api import TimeoutError as PlaywrightTimeout
     deadline=time.monotonic()+20
