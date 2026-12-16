@@ -34,6 +34,36 @@
       "coverage": "21 empossados mencionados na notícia institucional"
     },
     {
+      "event": "licenca_de_mandato",
+      "date": "2025-08-07",
+      "source_published": "2025-08-08",
+      "profile": "https://camarateresopolis.com.br/vereador/erika-marra/",
+      "source": "https://camarateresopolis.com.br/wp-content/uploads/2025/08/DOE_65-ASSINADO.pdf",
+      "source_type": "diario_oficial",
+      "edition": 65,
+      "edition_kind": "regular",
+      "page": 1,
+      "act": "Portaria 197/2025",
+      "process": "0575/2025",
+      "end_date": null,
+      "coverage": "Ato concede licença com efeitos a partir de 07/08/2025; não fixa retorno."
+    },
+    {
+      "event": "convocacao_de_suplente",
+      "date": "2025-08-08",
+      "source_published": "2025-08-08",
+      "profile": "https://camarateresopolis.com.br/vereador-toto-online/",
+      "substituted_profile": "https://camarateresopolis.com.br/vereador/erika-marra/",
+      "source": "https://camarateresopolis.com.br/wp-content/uploads/2025/08/DOE_65.-EXTRAORDINARIA-ASSINADO.pdf",
+      "source_type": "diario_oficial",
+      "edition": 65,
+      "edition_kind": "extraordinário",
+      "page": 1,
+      "act": "Edital de Convocação 001/2025",
+      "process": "0575/2025",
+      "coverage": "Convocação temporária; não equivale à posse. Nome civil coincide exatamente com fonte TSE."
+    },
+    {
       "event": "posse_de_suplente",
       "date": "2025-08-12",
       "source": "https://camarateresopolis.com.br/toto-online-assume-mandato-na-camara-de-teresopolis-em-sessao-com-criticas-a-enel-e-fiscalizacao-de-rodovias/",
@@ -42,6 +72,14 @@
       "substituted_profile": "https://camarateresopolis.com.br/vereador/erika-marra/",
       "end_date": null,
       "coverage": "Notícia institucional informa posse e substituição; não comprova data de término."
+    },
+    {
+      "event": "licenca_observada_em_noticia_institucional",
+      "date": "2026-04-14",
+      "source_published": "2026-04-15",
+      "profile": "https://camarateresopolis.com.br/vereador/erika-marra/",
+      "source": "https://camarateresopolis.com.br/camara-de-teresopolis-reinaugura-mulheres-no-poder-municipal-e-homenageia-mulheres-que-fizeram-historia-na-politica-do-municipio/",
+      "coverage": "Notícia institucional informa que estava licenciada e exercia Secretaria Municipal de Esportes na data da cerimônia. Não fixa término da licença."
     }
   ],
   "unresolved": [
@@ -51,7 +89,7 @@
         "https://camarateresopolis.com.br/vereadores/",
         "https://www.teresopolis.rj.gov.br/secretarias/esporte-e-lazer"
       ],
-      "observation": "A listagem da Câmara consultada identifica a pessoa entre os vereadores atuais; página da Prefeitura identifica a pessoa como secretária. Nenhuma fixa uma data de retorno. Exigir ato de afastamento/retorno com data de efeitos.",
+      "observation": "A listagem da Câmara consultada identifica a pessoa entre os vereadores atuais; página da Prefeitura identifica a pessoa como secretária. Nenhuma fixa uma data de retorno. Exigir ato de afastamento/retorno com data de efeitos. Portaria 197/2025 documenta início da licença em 07/08/2025; notícia institucional de 15/04/2026 ainda registra licença na cerimônia de 14/04/2026. Data de retorno não determinada.",
       "return_date": null
     }
   ],

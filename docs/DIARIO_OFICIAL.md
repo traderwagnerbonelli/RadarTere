@@ -39,3 +39,16 @@ Não contar edições, portarias administrativas, notícias ou assinaturas como 
 | 76/2026 | 2712654 | 84e6bb7c1eb8967f15f23396e7b36707ebc75c2d2b49bf31e3827222753de0da |
 
 O número de entradas não equivale a total de edições efetivamente publicadas, documentos de sessão, proposições ou atividades. Somente 4 PDFs foram baixados no piloto. A atualização semanal do inventário está configurada para segunda-feira às 03h35 de Brasília, horário escolhido para o projeto. Primeira execução agendada ainda não comprovada; o workflow deriva os anos da legislatura até o ano corrente (limitado a 2028).
+
+## Evidência primária de alteração de mandato
+
+- [DOE 65 regular, 08/08/2025, p. 1](https://camarateresopolis.com.br/wp-content/uploads/2025/08/DOE_65-ASSINADO.pdf): Portaria 197/2025, processo 0575/2025, licença de Erika Maria Rebello Marra com efeitos em 07/08/2025.
+- [DOE 65 extraordinário, 08/08/2025, p. 1](https://camarateresopolis.com.br/wp-content/uploads/2025/08/DOE_65.-EXTRAORDINARIA-ASSINADO.pdf): Edital de Convocação 001/2025, mesmo processo, convocação temporária do suplente Anderson dos Santos Aguiar Faria (Totó Online, nome conciliado com o TSE).
+- [Notícia da Câmara de 13/08/2025](https://camarateresopolis.com.br/toto-online-assume-mandato-na-camara-de-teresopolis-em-sessao-com-criticas-a-enel-e-fiscalizacao-de-rodovias/): posse ocorrida em 12/08/2025, distinguindo convocação e exercício.
+- [Notícia da Câmara de 15/04/2026](https://camarateresopolis.com.br/camara-de-teresopolis-reinaugura-mulheres-no-poder-municipal-e-homenageia-mulheres-que-fizeram-historia-na-politica-do-municipio/): indica licença ainda na cerimônia de 14/04/2026. O término da licença não está determinado.
+
+Registrado em data/mandate-evidence.json, fora do site público. Esses fatos não estabelecem salários, frequência ou períodos posteriores.
+
+## Triagem documental piloto
+
+Novo workflow visita exclusivamente edições do índice oficial em janelas de 08–15/08/2025 e 04–12/03/2026, baixa até 16 PDFs, calcula hashes e usa pdftotext para localizar páginas com termos relacionados a proposições, votações e mandatos. Não exporta texto integral, nomes ou identificadores internos. Ocorrências são pistas para revisão, não fatos ou estatísticas; ausência de termos não comprova ausência de documentos. Sem OCR. Execução real inicial em andamento em 16/12/2026.
