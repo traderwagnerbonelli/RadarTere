@@ -34,12 +34,15 @@ def ingest(raw, competence, expected_count, expected_total_cents):
     month = norm(MONTHS[int(competence[-2:])-1])
     rows = []
     seen = set()
+    excluded = {"other_cargo":0,"other_reference":0}
     for rawrow in reader:
         row = {norm(k): (v or "").strip() for k,v in rawrow.items() if k is not None}
         if norm(row["cargo"]) != "vereador":
+            excluded["other_cargo"] += 1
             continue
         if norm(row["referencia"]) != "folha mensal - " + month:
-            raise ValueError("Folha não mensal ou mês divergente")
+            excluded["other_reference"] += 1
+            continue
         if norm(row["divisao"]) != "camara municipal de teresopolis":
             raise ValueError("Entidade divergente")
         key = row["matricula"]
@@ -49,7 +52,7 @@ def ingest(raw, competence, expected_count, expected_total_cents):
         rows.append({"employee_key":key,"name":row["nome"],"base_cents":parse_amount(row["salario base"])})
     if not rows or len(rows) != expected_count or sum(r["base_cents"] for r in rows) != expected_total_cents:
         raise ValueError("Exportação não reconciliada com total oficial")
-    return {"competence":competence,"source":SOURCE,"sha256":hashlib.sha256(raw).hexdigest(),"kind":"salario_base_folha_mensal","records":rows,"total_cents":expected_total_cents}
+    return {"competence":competence,"source":SOURCE,"sha256":hashlib.sha256(raw).hexdigest(),"kind":"salario_base_folha_mensal","records":rows,"total_cents":expected_total_cents,"excluded_rows":excluded}
 
 def aggregate(snapshots):
     months = set()
