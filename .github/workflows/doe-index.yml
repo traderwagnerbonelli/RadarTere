@@ -1,0 +1,32 @@
+name: Inventário de Diário Oficial (auditoria)
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - collector/doe_index.py
+      - tests/test_doe_index.py
+      - .github/workflows/doe-index.yml
+permissions:
+  contents: read
+concurrency:
+  group: doe-index
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Testes
+        run: python -m unittest discover -s tests -v
+      - name: Inventário 2025 e 2026
+        run: python collector/doe_index.py --years 2025 2026 --sample 2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: doe-index-audit
+          path: audit/doe-index.json
+          retention-days: 90
+          if-no-files-found: error
