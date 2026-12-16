@@ -1,0 +1,36 @@
+name: Triagem documental do DOE (piloto)
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - collector/doe_triage.py
+      - tests/test_doe_triage.py
+      - .github/workflows/doe-triage.yml
+permissions:
+  contents: read
+concurrency:
+  group: doe-triage
+  cancel-in-progress: false
+jobs:
+  triage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Testes
+        run: python -m unittest discover -s tests -v
+      - name: Verificar extração local
+        run: pdftotext -v || (sudo apt-get update && sudo apt-get install -y poppler-utils)
+      - name: Inventário oficial
+        run: python collector/doe_index.py --years 2025 2026 --sample 0
+      - name: Triagem de páginas
+        run: python collector/doe_triage.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: doe-triage-audit
+          path: audit/doe-triage.json
+          retention-days: 90
+          if-no-files-found: error
