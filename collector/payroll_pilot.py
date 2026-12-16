@@ -17,9 +17,8 @@ def inspect_export(data, visible_rows):
     required={"CARGO","NOME","REFERENCIA_NOME","DIVISAO","ID","PROVENTOS","DESCONTOS"}
     if not isinstance(data,list) or not data or any(not isinstance(x,dict) or not required.issubset(x) for x in data):
         raise ValueError("Unexpected payroll JSON schema")
-    if any(not isinstance(x["CARGO"],str) for x in data):
-        raise ValueError("Invalid cargo field")
-    selected=[x for x in data if norm(x["CARGO"])=="vereador"]
+    known=[x for x in data if isinstance(x["CARGO"],str) and x["CARGO"].strip()]
+    selected=[x for x in known if norm(x["CARGO"])=="vereador"]
     def key(values):
         if any(not isinstance(v,str) or not v.strip() for v in values):
             raise ValueError("Invalid identity or reference field")
@@ -33,7 +32,9 @@ def inspect_export(data, visible_rows):
     return {
         "export_rows":len(data),
         "exact_cargo_rows":len(selected),
-        "other_cargo_rows":len(data)-len(selected),
+        "other_cargo_rows":len(known)-len(selected),
+        "unknown_cargo_rows":len(data)-len(known),
+        "field_type_counts":{k:dict(Counter(type(r[k]).__name__ for r in data)) for k in sorted(required)},
         "visible_rows":sum(expected.values()),
         "visible_rows_matched":match,
         "visible_subset_reconciled":bool(expected) and not (expected-actual),
@@ -115,15 +116,18 @@ def main():
             summary["root_field_count"]=len(data)
         print(json.dumps(summary,ensure_ascii=False))
         try:
+            if isinstance(data,list) and all(isinstance(x,dict) for x in data):
+                fields=("CARGO","NOME","REFERENCIA_NOME","DIVISAO","ID","PROVENTOS","DESCONTOS")
+                print(json.dumps({"raw_field_type_counts":{k:dict(Counter(type(x.get(k)).__name__ for x in data)) for k in fields}}))
             result=inspect_export(data,rows)
             print(json.dumps({"export_reconciliation":result},ensure_ascii=False))
-            if not result["visible_subset_reconciled"]:
-                raise ValueError("Visible rows not reconciled with official export")
             # Inspect only controls and pagination labels; no personal rows.
             pager=frame.locator("[id^='gridPessoal_DXPager'], [id^='gridPessoal_DX-Pager']").evaluate_all("""els=>els.filter(e=>e.getClientRects().length).map(e=>({id:e.id,tag:e.tagName,title:e.title||null})).slice(0,40)""")
             print(json.dumps({"pagination_controls":pager},ensure_ascii=False))
             buttons=frame.locator("[id^='btnExportar']").evaluate_all("""els=>els.filter(e=>e.getClientRects().length).map(e=>({id:e.id,title:e.title||null})).slice(0,30)""")
             print(json.dumps({"export_controls":buttons},ensure_ascii=False))
+            if not result["visible_subset_reconciled"] or result["unknown_cargo_rows"]:
+                raise ValueError("Export requires further reconciliation; publication blocked")
         finally:
             download.delete()
             browser.close()

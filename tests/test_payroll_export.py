@@ -27,3 +27,9 @@ class ExportAuditTest(unittest.TestCase):
         r=inspect_export([row(),row()],VISIBLE)
         self.assertEqual(r["unique_ids"],1)
         self.assertEqual(r["exact_cargo_rows"],2)
+    def test_unknown_cargo_separate(self):
+        r=inspect_export([row(),row("Sem cargo",None,2)],VISIBLE)
+        self.assertEqual(r["unknown_cargo_rows"],1)
+        self.assertEqual(r["other_cargo_rows"],0)
+        self.assertEqual(r["field_type_counts"]["CARGO"]["NoneType"],1)
+        self.assertFalse(r["validated_for_publication"])
