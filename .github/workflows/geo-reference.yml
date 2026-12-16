@@ -1,12 +1,6 @@
 name: Referência geográfica municipal (auditoria)
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - collector/geo_reference.py
-      - collector/geo_download.py
-      - tests/test_geo_reference.py
-      - .github/workflows/geo-reference.yml
 permissions:
   contents: read
 concurrency:

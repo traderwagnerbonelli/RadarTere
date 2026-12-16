@@ -12,6 +12,8 @@ Em Teresópolis, ainda não foi confirmado um sistema legislativo estruturado eq
 - [APIs e tentativas](docs/APIS.md)
 - [Metodologia](docs/METHODOLOGY.md)
 - [Inventário do Diário Oficial](docs/DIARIO_OFICIAL.md)
+- [Dossiês de documentos legislativos](docs/DOCUMENTOS_LEGISLATIVOS.md)
+- [Referência geográfica e limitações](docs/REFERENCIA_GEOGRAFICA.md)
 - [Resultados da investigação financeira](docs/FINANCE_API_RESULTADO.md)
 - [Auditoria e correções](docs/AUDITORIA.md)
 - [Replicação em outras cidades](docs/REPLICACAO.md)
