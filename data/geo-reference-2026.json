@@ -1,0 +1,218 @@
+{
+  "scope": "Cadastro de CEP de 2026, referência de nomes; não comprova limites, status administrativo ou ocorrências.",
+  "checked_at": "2026-12-16T15:09:47.427967+00:00",
+  "catalog": "https://dados.teresopolis.rj.gov.br/dataset/logradouros-publicos",
+  "acquisition": "browser-public-download",
+  "metadata": {
+    "status": "unverified",
+    "url": "https://dados.teresopolis.rj.gov.br/api/3/action/resource_show?id=13e8f91b-8923-4eff-ab61-db4e6f9b60cb",
+    "note": "CSV baixado pelo botão público; metadados API não verificados"
+  },
+  "csv": {
+    "url": "https://dados.teresopolis.rj.gov.br/dataset/b78355f7-1c5d-4c2e-bf50-06f28c9e0a3f/resource/13e8f91b-8923-4eff-ab61-db4e6f9b60cb/download/relacao_de_cep_de_teresopolis.csv",
+    "sha256": "ae4441b3a296c454d73055521ff41532c068a9492780d54a4f2a319474024678",
+    "bytes": 118168,
+    "mime": "text/csv",
+    "columns": [
+      "LOGRADOURO",
+      "BAIRRO",
+      "CEP",
+      "LOCALIDADE"
+    ],
+    "rows": 1917,
+    "delimiter": ",",
+    "bairro_column": "BAIRRO",
+    "cep_pattern_by_column": {
+      "CEP": 0,
+      "LOCALIDADE": 1889
+    },
+    "city_literal_by_column": {
+      "CEP": 1889,
+      "LOCALIDADE": 0
+    },
+    "cep_localidade_inconsistency": true,
+    "distinct_labels": 97,
+    "blank_bairro": 28
+  },
+  "comparisons": [
+    {
+      "documented_label": "Albuquerque e Vargem Grande",
+      "status": "not_matched",
+      "matches": []
+    },
+    {
+      "documented_label": "Alto",
+      "status": "exact_normalized",
+      "matches": [
+        "Alto"
+      ]
+    },
+    {
+      "documented_label": "Bonsucesso",
+      "status": "exact_normalized",
+      "matches": [
+        "Bonsucesso"
+      ]
+    },
+    {
+      "documented_label": "Canoas",
+      "status": "not_matched",
+      "matches": []
+    },
+    {
+      "documented_label": "Fátima",
+      "status": "not_matched",
+      "matches": []
+    },
+    {
+      "documented_label": "Motas e Soledade",
+      "status": "not_matched",
+      "matches": []
+    },
+    {
+      "documented_label": "Pimentel",
+      "status": "not_matched",
+      "matches": []
+    },
+    {
+      "documented_label": "Posse",
+      "status": "exact_normalized",
+      "matches": [
+        "Posse"
+      ]
+    },
+    {
+      "documented_label": "Tijuca",
+      "status": "exact_normalized",
+      "matches": [
+        "Tijuca"
+      ]
+    },
+    {
+      "documented_label": "Vargem Grande",
+      "status": "exact_normalized",
+      "matches": [
+        "Vargem Grande"
+      ]
+    },
+    {
+      "documented_label": "Vivendas Três Marias",
+      "status": "not_matched",
+      "matches": []
+    },
+    {
+      "documented_label": "Várzea",
+      "status": "exact_normalized",
+      "matches": [
+        "Várzea"
+      ]
+    },
+    {
+      "documented_label": "Água Quente",
+      "status": "exact_normalized",
+      "matches": [
+        "Água Quente"
+      ]
+    }
+  ],
+  "bairro_labels": [
+    "Agriões",
+    "Albuquerque",
+    "Alto",
+    "Andradas",
+    "Antas",
+    "Araras",
+    "Artistas",
+    "Barra do Imbuí",
+    "Barroso",
+    "Baú",
+    "Biquinha",
+    "Bom Retiro",
+    "Bonsucesso",
+    "Caleme",
+    "Campanha",
+    "Campo Limpo",
+    "Carlos Guinle",
+    "Cascata Guarani",
+    "Cascata do Imbuí",
+    "Cascata dos Amores",
+    "Caxumba",
+    "Colônia Alpina",
+    "Corta Vento",
+    "Cruzeiro",
+    "Cuiabá",
+    "Córrego Sujo",
+    "Córrego das Pedras",
+    "Ermitage",
+    "Fazenda Alpina",
+    "Fazenda Boa Fé",
+    "Fazenda Conceição",
+    "Fazendinha",
+    "Fischer",
+    "Fonte Santa",
+    "Golfe",
+    "Granja Florestal",
+    "Granja Guarani",
+    "Granja Mafra",
+    "Green Valleiy",
+    "Imbiu",
+    "Iucas",
+    "Jardim Cascata",
+    "Jardim Europa",
+    "Jardim Meudon",
+    "Jardim Pinheiros",
+    "Jardim Salaco",
+    "Maria da Prata",
+    "Meudon",
+    "Motas",
+    "Nhunguaçu",
+    "Nossa Senhora de Fátima",
+    "Paineira",
+    "Panorama",
+    "Parque Boa União",
+    "Parque São Luiz",
+    "Parque do Imbui",
+    "Parque do Ingá",
+    "Pessegueiros",
+    "Pimenteiras",
+    "Ponte Nova",
+    "Posse",
+    "Prata",
+    "Prata dos Aredes",
+    "Providência",
+    "Quebra Coco",
+    "Quebra Frascos",
+    "Quebra Vidro",
+    "Quinta Lebrão",
+    "Quinta da Barra",
+    "Santa Cecília",
+    "Santa Rosa",
+    "Sebastiana",
+    "Segredo",
+    "Serra",
+    "Serra do Capim",
+    "Serra do Palmital",
+    "Serrinha",
+    "Soberbo",
+    "Sobradinho",
+    "Souto Maior",
+    "São Pedro",
+    "Taboinha",
+    "Taumaturgo",
+    "Tijuca",
+    "Trombetas",
+    "Três Córregos",
+    "Vale Feliz",
+    "Vale do Paraíso",
+    "Vargem Grande",
+    "Venda Nova",
+    "Viana",
+    "Vieira",
+    "Vila Muqui",
+    "Vista Alegre",
+    "Volta do Pião",
+    "Várzea",
+    "Água Quente"
+  ],
+  "validated_for_publication": false
+}

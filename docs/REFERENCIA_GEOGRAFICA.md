@@ -1,0 +1,11 @@
+# Referência territorial do Radar dos Bairros — 16/12/2026
+
+Fonte oficial: [Portal de Dados Abertos — Logradouros Públicos](https://dados.teresopolis.rj.gov.br/dataset/logradouros-publicos), [recurso CSV de 2026](https://dados.teresopolis.rj.gov.br/dataset/logradouros-publicos/resource/13e8f91b-8923-4eff-ab61-db4e6f9b60cb) (Secretaria Municipal de Ciência e Tecnologia, atualização declarada em 22/07/2026, licença CC Atribuição declarada). A [descarga direta](https://dados.teresopolis.rj.gov.br/dataset/b78355f7-1c5d-4c2e-bf50-06f28c9e0a3f/resource/13e8f91b-8923-4eff-ab61-db4e6f9b60cb/download/relacao_de_cep_de_teresopolis.csv) recebeu 403 no [teste direto 49828467720](https://github.com/traderwagnerbonelli/RadarTere/actions/runs/49828467720). Sem contornar controles, baixamos o arquivo por botão público no navegador e processamos os bytes localmente com o próprio parser.
+
+- 118.168 bytes; SHA-256 `ae4441b3a296c454d73055521ff41532c068a9492780d54a4f2a319474024678`.
+- 1.917 linhas; 97 rótulos distintos não vazios na coluna BAIRRO; 28 linhas sem BAIRRO. Não confundir 97 rótulos de cadastro postal com total oficial de bairros ou limites territoriais.
+- 1.889 valores em formato de CEP no campo LOCALIDADE, nenhum no campo CEP; 1.889 valores Teresópolis/RJ no campo CEP. Inconsistência de cabeçalhos registrada; não utilizar os campos CEP ou LOCALIDADE para geocodificar até esclarecimento.
+- 7 de 13 rótulos de amostras contextuais e do PL tiveram correspondência exata após normalizar acentos e caixa; 6 não tiveram. Isso não demonstra inexistência das localidades. Não dividir rótulos compostos automaticamente, não mapear Fátima para Nossa Senhora de Fátima ou Pimentel para Pimenteiras sem comprovação.
+- [Registro de auditoria](../data/geo-reference-2026.json) preserva nomes do cadastro, hash, comparações e limitações. Não contém linhas brutas, não é mapa, não é base de pedidos e fica fora do site público.
+
+O novo robô tenta baixar pelo botão oficial usando navegador automatizado sem autenticação, adulteração de headers ou contorno de bloqueios. Primeira execução real pendente. Se falhar, conservar último cadastro auditado; atualização por CSV obtido manualmente continua suportada.

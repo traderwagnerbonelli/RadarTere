@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - collector/geo_reference.py
+      - collector/geo_download.py
       - tests/test_geo_reference.py
       - .github/workflows/geo-reference.yml
 permissions:
@@ -22,8 +23,12 @@ jobs:
           python-version: '3.12'
       - name: Testes
         run: python -m unittest discover -s tests -v
-      - name: Validar cadastro oficial
-        run: python collector/geo_reference.py
+      - name: Instalar navegador de execução
+        run: |
+          pip install playwright==1.51.0
+          python -m playwright install chromium
+      - name: Consultar página e baixar pelo link público
+        run: python collector/geo_download.py
       - uses: actions/upload-artifact@v4
         with:
           name: geo-reference-audit

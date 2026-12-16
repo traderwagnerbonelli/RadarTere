@@ -12,5 +12,9 @@ class GeoReferenceTest(unittest.TestCase):
         p,n=parse_csv(b"Rua;CEP\nX;123\n")
         self.assertIsNone(p["bairro_column"])
         self.assertFalse(n)
+    def test_inverted_cep_columns(self):
+        p,n=parse_csv("LOGRADOURO,BAIRRO,CEP,LOCALIDADE\nRua X,Alto,Teresópolis/RJ,25957-182\n".encode())
+        self.assertTrue(p["cep_localidade_inconsistency"])
+        self.assertEqual(n,{"Alto"})
     def test_external_url(self):
         self.assertFalse(official("https://dados.teresopolis.rj.gov.br.example.org/x"))

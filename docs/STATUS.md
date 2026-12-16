@@ -8,3 +8,9 @@
 - Rotina mensal financeira ativa, próxima execução agendada ainda a confirmar.
 - Divulgação: dados individuais e agregados financeiros novos ainda não incorporados à prévia; não divulgar como auditoria completa.
 - Documentos: [financeiro](FINANCE_API_RESULTADO.md), [DOE](DIARIO_OFICIAL.md), [fontes](SOURCES.md), [minuta LAI](PEDIDO_LAI.md).
+
+## Avanço adicional — 16/12/2026
+- Diário Oficial: regra ampliada validada em 2 páginas candidatas dos oito PDFs de piloto.
+- Legislação: primeiro dossiê contém minuta vinculada a PL-197-2025, dois nomes de autores e cinco grupos territoriais verificados no PDF; número deriva da notícia, minuta tem campo vazio. API WordPress retornou 41 publicações e dois PDFs, apenas um de teor de proposta.
+- Geografia: 1.917 linhas e 97 rótulos do cadastro postal oficial de 2026; 7 de 13 rótulos contextuais conciliados; inconsistência dos campos CEP e LOCALIDADE, não usados. Entrada CSV pelo navegador confirmada, robô ainda em validação.
+- [Dossiês](DOCUMENTOS_LEGISLATIVOS.md) e [referência geográfica](REFERENCIA_GEOGRAFICA.md).

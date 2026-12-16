@@ -56,6 +56,12 @@ def parse_csv(raw):
     # Não inventar coluna nem aplicar equivalência aproximada.
     candidates=[h for h in headers if norm(h) in {"bairro","bairros","nome do bairro","nome bairro"}]
     result={"columns":headers,"rows":len(rows),"delimiter":dialect.delimiter,"bairro_column":None}
+    if {"CEP","LOCALIDADE"} <= set(headers):
+        result["cep_pattern_by_column"]={h:sum(bool(re.fullmatch(r"\d{5}-?\d{3}",r[h].strip())) for r in rows) for h in ("CEP","LOCALIDADE")}
+        result["city_literal_by_column"]={h:sum(r[h].strip()=="Teresópolis/RJ" for r in rows) for h in ("CEP","LOCALIDADE")}
+        result["cep_localidade_inconsistency"]=(result["cep_pattern_by_column"]["CEP"]==0 and
+            result["cep_pattern_by_column"]["LOCALIDADE"]>0)
+
     if len(candidates)!=1:
         return result,set()
     col=candidates[0]
@@ -74,8 +80,30 @@ def reconcile(labels,names):
                        ("ambiguous_normalized" if matched else "not_matched"),"matches":matched})
     return result
 
-def run():
+def run(input_csv=None, acquisition=None):
     # Metadados API são independentes do download: não afirmar API validada se falhar.
+    if input_csv is not None:
+        raw=input_csv.read_bytes()
+        final=CSV_URL
+        mime="text/csv"
+        meta={"status":"unverified","url":METADATA,"note":"CSV baixado pelo botão público; metadados API não verificados"}
+    else:
+        raw,final,mime,meta=retrieve_csv()
+    profile,names=parse_csv(raw)
+    neighborhoods=json.loads((ROOT/"site/data/bairros.json").read_text(encoding="utf-8"))["records"]
+    labels=sorted({r["bairro"] for r in neighborhoods})
+    doc=json.loads((ROOT/"data/legislative-evidence.json").read_text(encoding="utf-8"))
+    labels=sorted(set(labels)|{loc["label"] for r in doc["records"] for loc in r["localities"]})
+    matches=reconcile(labels,names) if profile["bairro_column"] else []
+    print(f"Metadados CKAN: {meta['status']}; CSV: {len(raw)} bytes; {profile['rows']} linhas; colunas: {profile['columns']}",flush=True)
+    print(f"Conciliação: {sum(r['status']=='exact_normalized' for r in matches)}/{len(matches)} rótulos exatos; rótulos do CSV: {profile.get('distinct_labels')}",flush=True)
+    print(f"Inconsistência CEP/LOCALIDADE: {profile.get('cep_localidade_inconsistency')}",flush=True)
+    return {"scope":"Cadastro de CEP de 2026, referência de nomes; não comprova limites, status administrativo ou ocorrências.",
+            "checked_at":datetime.now(timezone.utc).isoformat(),"catalog":CATALOG,"acquisition":acquisition or "consulta direta","metadata":meta,
+            "csv":{"url":final,"sha256":hashlib.sha256(raw).hexdigest(),"bytes":len(raw),"mime":mime,**profile},
+            "comparisons":matches,"bairro_labels":sorted(names),"validated_for_publication":False}
+
+def retrieve_csv():
     try:
         raw,final,mime=get(METADATA)
         j=json.loads(raw)
@@ -91,28 +119,16 @@ def run():
         meta={"status":"unverified","url":METADATA,"error_type":type(exc).__name__}
         url=CSV_URL
     raw,final,mime=get(url)
-    profile,names=parse_csv(raw)
-    neighborhoods=json.loads((ROOT/"site/data/bairros.json").read_text(encoding="utf-8"))["records"]
-    labels=sorted({r["bairro"] for r in neighborhoods})
-    # Grupo multiterritorial preservado literalmente, sem dedução de limites.
-    doc=json.loads((ROOT/"data/legislative-evidence.json").read_text(encoding="utf-8"))
-    labels=sorted(set(labels)|{loc["label"] for r in doc["records"] for loc in r["localities"]})
-    matches=reconcile(labels,names) if profile["bairro_column"] else []
-    print(f"Metadados CKAN: {meta['status']}; CSV: {len(raw)} bytes; {profile['rows']} linhas; colunas: {profile['columns']}",flush=True)
-    if matches:
-        print(f"Rótulos exatos: {sum(r['status']=='exact_normalized' for r in matches)}/{len(matches)}; "
-              f"rótulos distintos no CSV: {profile['distinct_labels']}",flush=True)
-    else:
-        print("Coluna de bairro não confirmada; sem conciliação",flush=True)
-    return {"scope":"Cadastro de CEP de 2026, referência de nomes; não comprova limites, status administrativo ou ocorrências.",
-            "checked_at":datetime.now(timezone.utc).isoformat(),"catalog":CATALOG,"metadata":meta,
-            "csv":{"url":final,"sha256":hashlib.sha256(raw).hexdigest(),"bytes":len(raw),"mime":mime,**profile},
-            "comparisons":matches,"validated_for_publication":False}
+    return raw,final,mime,meta
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("--output",type=Path,default=Path("audit/geo-reference.json"))
+    p.add_argument("--input-csv",type=Path)
+    p.add_argument("--acquisition",choices=["browser-public-download","manual-public-download"])
     a=p.parse_args()
-    result=run()
+    if bool(a.input_csv)!=bool(a.acquisition):
+        p.error("Informe origem para CSV local")
+    result=run(a.input_csv,a.acquisition)
     a.output.parent.mkdir(parents=True,exist_ok=True)
     a.output.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
