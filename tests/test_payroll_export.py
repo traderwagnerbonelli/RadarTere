@@ -39,6 +39,9 @@ class ExportAuditTest(unittest.TestCase):
         result=inspect_csv(raw,VISIBLE)
         self.assertTrue(result["base_salary_column"])
         self.assertEqual(result["monthly_reference_rows"],1)
+        self.assertEqual(result["monthly_base_total_cents"],901900)
+        self.assertEqual(result["monthly_distinct_registration"],1)
+        self.assertEqual(result["monthly_division_matches"],1)
         self.assertEqual(result["visible_rows_matched"],1)
         self.assertNotIn("Pessoa Teste",str(result))
     def test_csv_unrecognized(self):

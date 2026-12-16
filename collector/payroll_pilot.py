@@ -8,6 +8,7 @@ import unicodedata
 from pathlib import Path
 from urllib.parse import urlsplit
 from collections import Counter
+from decimal import Decimal
 
 URL="https://contabilidadeteresopolis.oppcloud.com.br/transparenciacamara/?AcessoIndividual=LnkServidores"
 HOST=urlsplit(URL).hostname
@@ -70,7 +71,8 @@ def inspect_csv(raw, visible_rows):
                 return tuple(norm(r[positions[k]]) for k in ("referencia","nome","divisao"))
             actual=Counter(identity(r) for r in selected)
             expected=Counter(tuple(norm(r[k]) for k in (0,1,3)) for r in visible_rows)
-            return {"encoding":encoding,"delimiter":repr(delimiter),"header_row":i+1,
+            monthly=[r for r in selected if norm(r[positions["referencia"]])=="folha mensal - novembro"]
+            summary={"encoding":encoding,"delimiter":repr(delimiter),"header_row":i+1,
                 "recognized_header":True,"rows_after_header":len(table)-i-1,
                 "rectangular_rows":len(records),"exact_cargo_rows":len(selected),
                 "visible_rows_matched":sum((expected&actual).values()),
@@ -78,6 +80,17 @@ def inspect_csv(raw, visible_rows):
                 "base_salary_column":"salario base" in headers,
                 "registration_column":"matricula" in headers,
                 "validated_for_publication":False}
+            if "salario base" in headers and "matricula" in headers:
+                amounts=[r[headers.index("salario base")].strip().removeprefix("R$").strip() for r in monthly]
+                ids=[r[headers.index("matricula")].strip() for r in monthly]
+                valid_amounts=[v for v in amounts if re.fullmatch(r"(?:\d{1,3}(?:\.\d{3})+|\d+),\d{2}",v)]
+                summary.update({"monthly_division_matches":sum(norm(r[positions["divisao"]])=="camara municipal de teresopolis" for r in monthly),
+                    "monthly_names_present":sum(bool(r[positions["nome"]].strip()) for r in monthly),
+                    "monthly_distinct_registration":len(set(ids)-{""}),
+                    "monthly_registration_present":sum(bool(v) for v in ids),
+                    "monthly_valid_base_amounts":len(valid_amounts),
+                    "monthly_base_total_cents":sum(int(Decimal(v.replace(".","").replace(",","."))*100) for v in valid_amounts) if monthly and len(valid_amounts)==len(monthly) else None})
+            return summary
     return {"recognized_header":False,"encoding":encoding,"validated_for_publication":False}
 
 def main():
