@@ -66,9 +66,12 @@ def select_combo(scope, prefix, desired):
     if trigger.count()!=1 or not trigger.is_visible():
         raise ValueError("Seletor público não localizado: "+prefix)
     trigger.click()
-    options=scope.locator("[id^='"+prefix+"_DDD_L_LBI']")
+    options=scope.locator("[id^='"+prefix+"_DDD_L_LBI']:visible")
     options.first.wait_for(state="visible",timeout=10000)
-    matches=[o for o in options.all() if o.is_visible() and norm(o.inner_text())==norm(desired)]
+    # Some dropdowns have hidden template rows before their displayed options.
+    labels=[o.inner_text().strip() for o in options.all()]
+    print(json.dumps({"selector":prefix,"visible_options":labels},ensure_ascii=False))
+    matches=[o for o in options.all() if norm(o.inner_text())==norm(desired)]
     if len(matches)!=1:
         raise ValueError("Opção pública não identificada: "+prefix)
     matches[0].click()
