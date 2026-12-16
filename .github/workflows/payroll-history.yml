@@ -3,9 +3,9 @@ on:
   workflow_dispatch:
     inputs:
       competence:
-        description: Competência única (AAAA-MM)
+        description: Competência de referência (AAAA-MM); exportação de todo o exercício
         required: true
-        default: '2025-01'
+        default: '2026-01'
   push:
     paths:
       - 'collector/payroll_history.py'
@@ -29,5 +29,5 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - name: Consulta piloto sem publicação
         env:
-          COMPETENCE: ${{ inputs.competence || '2025-01' }}
+          COMPETENCE: ${{ inputs.competence || '2026-01' }}
         run: python -m collector.payroll_history "$COMPETENCE"

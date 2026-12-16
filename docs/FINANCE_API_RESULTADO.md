@@ -73,3 +73,23 @@ Ajustado robô para clicar em células T0, exigir título anual e conferir todas
 
 ### Quarto teste do histórico
 [Execução 49714661358](https://github.com/traderwagnerbonelli/RadarTere/actions/runs/49714661358): seleção de 2025 confirmou sucesso pela primeira vez no GitHub; tentativa de seleção do mês permaneceu Novembro. Como a opção Folha Mensal demonstrou ser anual na navegação interativa, removida a troca de mês e exigida confirmação inequívoca do título "Servidores Ativos - Folhas Mensais de 2025" junto aos filtros ativos/mensal. Sem exportação nesta execução. Prévia [49714661634](https://github.com/traderwagnerbonelli/RadarTere/actions/runs/49714661634) passou em 34 testes.
+
+## Primeira coleta anual bem-sucedida — 16/12/2026
+[Execução 49714949181](https://github.com/traderwagnerbonelli/RadarTere/actions/runs/49714949181), concluída com sucesso após confirmação de exercício, entidade e título anual: CSV oficial de 26.097 bytes, CP1252, SHA-256 `3560b877996e08c878a282b00f913939260b76ad04e39f75cf247cac9cb0fc81`, 242 linhas conciliadas com a paginação; 12 identidades visíveis conciliadas. Excluídas 11 linhas de cargo não exato. Foram encontradas 231 linhas de cargo VEREADOR nas 11 competências de fevereiro a dezembro, com 21 matrículas distintas e valores válidos em cada mês.
+
+| Competência | Registros | Soma salário-base |
+|---|---:|---:|
+| 2025-01 | — | Não identificada |
+| 2025-02 | 21 | R$ 189.399,00 |
+| 2025-03 | 21 | R$ 189.399,00 |
+| 2025-04 | 21 | R$ 189.399,00 |
+| 2025-05 | 21 | R$ 189.399,00 |
+| 2025-06 | 21 | R$ 189.399,00 |
+| 2025-07 | 21 | R$ 189.399,00 |
+| 2025-08 | 21 | R$ 187.294,57 |
+| 2025-09 | 21 | R$ 189.399,00 |
+| 2025-10 | 21 | R$ 189.399,00 |
+| 2025-11 | 21 | R$ 189.399,00 |
+| 2025-12 | 21 | R$ 189.399,00 |
+
+**Soma parcial das competências identificadas: R$ 2.081.284,57.** Janeiro não consta com referência mensal reconhecida na exportação anual de ativos; isso não prova ausência de remuneração. A divergência de agosto em relação a outros meses não tem causa estabelecida. O resultado é uma reconciliação interna de exportação oficial e interface, não comprova pagamentos efetivos ou completude de mandatos; não publicar no site até auditoria independente e aprovação do proprietário. Prévia [49714949126](https://github.com/traderwagnerbonelli/RadarTere/actions/runs/49714949126) concluída com sucesso, 34 testes. Próximo piloto: ano 2026, reutilizando a rota anual.
