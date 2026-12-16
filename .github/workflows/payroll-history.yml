@@ -18,7 +18,7 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -31,3 +31,8 @@ jobs:
         env:
           COMPETENCE: ${{ inputs.competence || '2026-01' }}
         run: python -m collector.payroll_history "$COMPETENCE"
+      - name: Conferir exercício 2025 no piloto de integração
+        if: github.event_name == 'push'
+        run: |
+          sleep 20
+          python -m collector.payroll_history 2025-01

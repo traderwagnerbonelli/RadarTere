@@ -1,0 +1,245 @@
+{
+  "source": "https://cdn.tse.jus.br/estatistica/sead/odsele/consulta_cand/consulta_cand_2024.zip",
+  "catalog": "https://dadosabertos.tse.jus.br/dataset/candidatos-2024/resource/af76c401-0972-4ddf-8ea8-00e310ae53b4",
+  "sha256": "c4a17512b3927ce932fe5548d76c986c63fe0fbe1a9a01f7f2f4a1aad0d84a49",
+  "bytes": 80948630,
+  "checked": "2026-12-16",
+  "evidence_run": 49715642723,
+  "scope": "Correspondência de nome civil/de urna com perfil oficial; não comprova mandato ou período em exercício.",
+  "records": [
+    {
+      "name": "Luciano Santos",
+      "profile_url": "https://camarateresopolis.com.br/vereador/luciano-santos/",
+      "legal_name": "LUCIANO DOS SANTOS CANDIDO",
+      "ballot_name": "LUCIANO SANTOS",
+      "candidate_source": "https://cdn.tse.jus.br/estatistica/sead/odsele/consulta_cand/consulta_cand_2024.zip",
+      "label_source": "https://camarateresopolis.com.br/vereador/luciano-santos/",
+      "status": "exact_candidate_match",
+      "mandate_not_confirmed_by_candidate_data": true
+    },
+    {
+      "name": "Paulinho Nogueira",
+      "profile_url": "https://camarateresopolis.com.br/vereador/paulinho-nogueira/",
+      "legal_name": "PAULO HENRIQUE TEIXEIRA NOGUEIRA",
+      "ballot_name": "PAULINHO NOGUEIRA",
+      "candidate_source": "https://cdn.tse.jus.br/estatistica/sead/odsele/consulta_cand/consulta_cand_2024.zip",
+      "label_source": "https://camarateresopolis.com.br/vereador/paulinho-nogueira/",
+      "status": "exact_candidate_match",
+      "mandate_not_confirmed_by_candidate_data": true
+    },
+    {
+      "name": "Bruninho Almeida",
+      "profile_url": "https://camarateresopolis.com.br/vereador/bruninho-almeida/",
+      "legal_name": "BRUNO ALMEIDA PEREIRA",
+      "ballot_name": "BRUNINHO ALMEIDA",
+      "candidate_source": "https://cdn.tse.jus.br/estatistica/sead/odsele/consulta_cand/consulta_cand_2024.zip",
+      "label_source": "https://camarateresopolis.com.br/vereador/bruninho-almeida/",
+      "status": "exact_candidate_match",
+      "mandate_not_confirmed_by_candidate_data": true
+    },
+    {
+      "name": "Fidel Faria",
+      "profile_url": "https://camarateresopolis.com.br/vereador/fidel-faria/",
+      "legal_name": "FIDEL MENDES FARIA",
+      "ballot_name": "FIDEL FARIA",
+      "candidate_source": "https://cdn.tse.jus.br/estatistica/sead/odsele/consulta_cand/consulta_cand_2024.zip",
+      "label_source": "https://camarateresopolis.com.br/vereador/fidel-faria/",
+      "status": "exact_candidate_match",
+      "mandate_not_confirmed_by_candidate_data": true
+    },
+    {
+      "name": "Professora Amanda",
+      "profile_url": "https://camarateresopolis.com.br/vereador/professora-amanda/",
+      "legal_name": "AMANDA CARVALHO OLIVEIRA REBELO DE ALBUQUERQUE",
+      "ballot_name": "PROFESSORA AMANDA",
+      "candidate_source": "https://cdn.tse.jus.br/estatistica/sead/odsele/consulta_cand/consulta_cand_2024.zip",
+      "label_source": "https://camarateresopolis.com.br/vereadores-tomam-posse-em-solenidade-na-camara/",
+      "status": "exact_candidate_match",
+      "mandate_not_confirmed_by_candidate_data": true
+    },
+    {
+      "name": "André do Gás",
+      "profile_url": "https://camarateresopolis.com.br/vereador/andre-do-gas/",
+      "legal_name": "ANDRE LEITE DE CARVALHO",
+      "ballot_name": "ANDRÉ DO GÁS",
+      "candidate_source": "https://cdn.tse.jus.br/estatistica/sead/odsele/consulta_cand/consulta_cand_2024.zip",
+      "label_source": "https://camarateresopolis.com.br/vereadores-tomam-posse-em-solenidade-na-camara/",
+      "status": "exact_candidate_match",
+      "mandate_not_confirmed_by_candidate_data": true
+    },
+    {
+      "name": "Caio Pfister",
+      "profile_url": "https://camarateresopolis.com.br/vereador/caio-pfister/",
+      "legal_name": "CAIO PFISTER DA SILVA",
+      "ballot_name": "CAIO",
+      "candidate_source": "https://cdn.tse.jus.br/estatistica/sead/odsele/consulta_cand/consulta_cand_2024.zip",
+      "label_source": "https://camarateresopolis.com.br/vereadores-tomam-posse-em-solenidade-na-camara/",
+      "status": "exact_candidate_match",
+      "mandate_not_confirmed_by_candidate_data": true
+    },
+    {
+      "name": "Dudu do Resgate",
+      "profile_url": "https://camarateresopolis.com.br/vereador/dudu-do-resgate/",
+      "legal_name": "CARLOS EDUARDO PIMENTEL BARBOSA",
+      "ballot_name": "DUDU DO RESGATE",
+      "candidate_source": "https://cdn.tse.jus.br/estatistica/sead/odsele/consulta_cand/consulta_cand_2024.zip",
+      "label_source": "https://camarateresopolis.com.br/vereadores-tomam-posse-em-solenidade-na-camara/",
+      "status": "exact_candidate_match",
+      "mandate_not_confirmed_by_candidate_data": true
+    },
+    {
+      "name": "Diego Barbosa",
+      "profile_url": "https://camarateresopolis.com.br/vereador/diego-barbosa/",
+      "legal_name": "DIEGO BARBOSA ARAUJO",
+      "ballot_name": "DIEGO BARBOSA",
+      "candidate_source": "https://cdn.tse.jus.br/estatistica/sead/odsele/consulta_cand/consulta_cand_2024.zip",
+      "label_source": "https://camarateresopolis.com.br/vereador/diego-barbosa/",
+      "status": "exact_candidate_match",
+      "mandate_not_confirmed_by_candidate_data": true
+    },
+    {
+      "name": "Fabinho Filé",
+      "profile_url": "https://camarateresopolis.com.br/vereador/fabinho-file/",
+      "legal_name": "FÁBIO BRANCO DA CRUZ",
+      "ballot_name": "FABINHO FILÉ",
+      "candidate_source": "https://cdn.tse.jus.br/estatistica/sead/odsele/consulta_cand/consulta_cand_2024.zip",
+      "label_source": "https://camarateresopolis.com.br/vereadores-tomam-posse-em-solenidade-na-camara/",
+      "status": "exact_candidate_match",
+      "mandate_not_confirmed_by_candidate_data": true
+    },
+    {
+      "name": "Hygor Faraco",
+      "profile_url": "https://camarateresopolis.com.br/vereador/hygor-faraco/",
+      "legal_name": "HYGOR GONÇALVES DE OLIVEIRA FARACO",
+      "ballot_name": "HYGOR FARACO",
+      "candidate_source": "https://cdn.tse.jus.br/estatistica/sead/odsele/consulta_cand/consulta_cand_2024.zip",
+      "label_source": "https://camarateresopolis.com.br/vereador/hygor-faraco/",
+      "status": "exact_candidate_match",
+      "mandate_not_confirmed_by_candidate_data": true
+    },
+    {
+      "name": "João Miguel",
+      "profile_url": "https://camarateresopolis.com.br/vereador/joao-miguel/",
+      "legal_name": "JOAO MIGUEL DE ALMEIDA CRUZ",
+      "ballot_name": "JOÃO MIGUEL",
+      "candidate_source": "https://cdn.tse.jus.br/estatistica/sead/odsele/consulta_cand/consulta_cand_2024.zip",
+      "label_source": "https://camarateresopolis.com.br/vereador/joao-miguel/",
+      "status": "exact_candidate_match",
+      "mandate_not_confirmed_by_candidate_data": true
+    },
+    {
+      "name": "Cacau Repórter",
+      "profile_url": "https://camarateresopolis.com.br/vereador/cacau-reporter/",
+      "legal_name": "JOSE CARLOS DOS SANTOS",
+      "ballot_name": "CACAU REPORTER",
+      "candidate_source": "https://cdn.tse.jus.br/estatistica/sead/odsele/consulta_cand/consulta_cand_2024.zip",
+      "label_source": "https://camarateresopolis.com.br/vereadores-tomam-posse-em-solenidade-na-camara/",
+      "status": "exact_candidate_match",
+      "mandate_not_confirmed_by_candidate_data": true
+    },
+    {
+      "name": "Márcia Valentim",
+      "profile_url": "https://camarateresopolis.com.br/vereador/marcia-valentim/",
+      "legal_name": "MARCIA CRISTINA DA SILVA",
+      "ballot_name": "MARCIA VALENTIM",
+      "candidate_source": "https://cdn.tse.jus.br/estatistica/sead/odsele/consulta_cand/consulta_cand_2024.zip",
+      "label_source": "https://camarateresopolis.com.br/vereador/marcia-valentim/",
+      "status": "exact_candidate_match",
+      "mandate_not_confirmed_by_candidate_data": true,
+      "official_name_variants": [
+        {
+          "name": "Marcia Cristina da Silva Valentim",
+          "source": "https://camarateresopolis.com.br/vereador/marcia-valentim/",
+          "checked": "2026-12-16",
+          "basis": "nome explicitado na biografia institucional; divergência nominal em relação ao TSE"
+        }
+      ]
+    },
+    {
+      "name": "Rangel",
+      "profile_url": "https://camarateresopolis.com.br/vereador/rangel/",
+      "legal_name": "MARCOS RANGEL SCHWENCK DE MOURA",
+      "ballot_name": "RANGEL",
+      "candidate_source": "https://cdn.tse.jus.br/estatistica/sead/odsele/consulta_cand/consulta_cand_2024.zip",
+      "label_source": "https://camarateresopolis.com.br/vereadores-tomam-posse-em-solenidade-na-camara/",
+      "status": "exact_candidate_match",
+      "mandate_not_confirmed_by_candidate_data": true
+    },
+    {
+      "name": "Mauricio Lopes",
+      "profile_url": "https://camarateresopolis.com.br/vereador/mauricio-lopes/",
+      "legal_name": "MAURICIO LOPES DOS SANTOS",
+      "ballot_name": "MAURICIO LOPES",
+      "candidate_source": "https://cdn.tse.jus.br/estatistica/sead/odsele/consulta_cand/consulta_cand_2024.zip",
+      "label_source": "https://camarateresopolis.com.br/vereador/mauricio-lopes/",
+      "status": "exact_candidate_match",
+      "mandate_not_confirmed_by_candidate_data": true
+    },
+    {
+      "name": "Calé",
+      "profile_url": "https://camarateresopolis.com.br/vereador/cale/",
+      "legal_name": "NELCY SOARES",
+      "ballot_name": "CALÉ",
+      "candidate_source": "https://cdn.tse.jus.br/estatistica/sead/odsele/consulta_cand/consulta_cand_2024.zip",
+      "label_source": "https://camarateresopolis.com.br/vereadores-tomam-posse-em-solenidade-na-camara/",
+      "status": "exact_candidate_match",
+      "mandate_not_confirmed_by_candidate_data": true
+    },
+    {
+      "name": "Dr. Raimundo Amorim",
+      "profile_url": "https://camarateresopolis.com.br/vereador/dr-raimundo-amorim/",
+      "legal_name": "RAIMUNDO MARTINS AMORIM",
+      "ballot_name": "DR AMORIM",
+      "candidate_source": "https://cdn.tse.jus.br/estatistica/sead/odsele/consulta_cand/consulta_cand_2024.zip",
+      "label_source": "https://camarateresopolis.com.br/vereadores-tomam-posse-em-solenidade-na-camara/",
+      "status": "exact_candidate_match",
+      "mandate_not_confirmed_by_candidate_data": true
+    },
+    {
+      "name": "Pastor Sandrinho",
+      "profile_url": "https://camarateresopolis.com.br/vereador/pastor-sandrinho/",
+      "legal_name": "SANDRO CAETANO PEREIRA",
+      "ballot_name": "SANDRINHO",
+      "candidate_source": "https://cdn.tse.jus.br/estatistica/sead/odsele/consulta_cand/consulta_cand_2024.zip",
+      "label_source": "https://camarateresopolis.com.br/vereadores-tomam-posse-em-solenidade-na-camara/",
+      "status": "exact_candidate_match",
+      "mandate_not_confirmed_by_candidate_data": true
+    },
+    {
+      "name": "Vitinho",
+      "profile_url": "https://camarateresopolis.com.br/vereador/vitinho/",
+      "legal_name": "JOSÉ VÍTOR MACHADO NOGUEIRA",
+      "ballot_name": "VITINHO",
+      "candidate_source": "https://cdn.tse.jus.br/estatistica/sead/odsele/consulta_cand/consulta_cand_2024.zip",
+      "label_source": "https://camarateresopolis.com.br/vereadores-tomam-posse-em-solenidade-na-camara/",
+      "status": "exact_candidate_match",
+      "mandate_not_confirmed_by_candidate_data": true
+    },
+    {
+      "name": "Erika Marra",
+      "profile_url": "https://camarateresopolis.com.br/vereador/erika-marra/",
+      "legal_name": "ERIKA MARIA REBELLO MARRA",
+      "ballot_name": "ERIKA  MARRA",
+      "candidate_source": "https://cdn.tse.jus.br/estatistica/sead/odsele/consulta_cand/consulta_cand_2024.zip",
+      "label_source": "https://camarateresopolis.com.br/vereador/erika-marra/",
+      "status": "exact_candidate_match",
+      "mandate_not_confirmed_by_candidate_data": true
+    },
+    {
+      "name": "Totó Online",
+      "profile_url": "https://camarateresopolis.com.br/vereador-toto-online/",
+      "legal_name": "ANDERSON DOS SANTOS AGUIAR FARIA",
+      "ballot_name": "TOTÓ ONLINE",
+      "candidate_source": "https://cdn.tse.jus.br/estatistica/sead/odsele/consulta_cand/consulta_cand_2024.zip",
+      "label_source": "https://camarateresopolis.com.br/vereador-toto-online/",
+      "status": "exact_candidate_match",
+      "mandate_not_confirmed_by_candidate_data": true
+    }
+  ],
+  "legacy_alias": {
+    "name": "Pr. Sandrinho",
+    "canonical": "Pastor Sandrinho",
+    "source": "https://camarateresopolis.com.br/vereadores-tomam-posse-em-solenidade-na-camara/"
+  },
+  "validated_for_publication": false
+}

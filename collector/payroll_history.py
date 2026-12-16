@@ -11,6 +11,7 @@ from pathlib import Path
 from datetime import date
 from urllib.parse import urlsplit
 from collector.payroll import SOURCE, MONTHS, norm, parse_amount, ingest
+from collector.payroll_identity import audit_identity
 
 HOST=urlsplit(SOURCE).hostname
 ENTITY="camara municipal de teresopolis"
@@ -61,7 +62,7 @@ def audit_csv(raw, competence, visible, pager_count, allow_missing=False):
         "internal_reconciliation":True,"independent_document_audit":False,
         "validated_for_publication":False}
 
-def audit_year(raw, year, visible, pager_count):
+def audit_year(raw, year, visible, pager_count, candidates=None):
     reports=[]
     for month in range(1,13):
         competence=f"{year}-{month:02d}"
@@ -69,11 +70,15 @@ def audit_year(raw, year, visible, pager_count):
             break
         reports.append(audit_csv(raw,competence,visible,pager_count,allow_missing=True))
     covered=[r for r in reports if r.get("internal_reconciliation")]
-    return {"year":year,"source":SOURCE,"sha256":hashlib.sha256(raw).hexdigest(),
+    result={"year":year,"source":SOURCE,"sha256":hashlib.sha256(raw).hexdigest(),
         "grid_rows":pager_count,"covered_months":len(covered),
         "monthly_reports":reports,
         "partial_base_total_cents":sum(r["base_total_cents"] for r in covered) if covered else None,
         "independent_document_audit":False,"validated_for_publication":False}
+    if candidates is not None:
+        snapshots=[ingest(raw,r["competence"],r["monthly_records"],r["base_total_cents"]) for r in covered]
+        result["identity_audit"]=audit_identity(snapshots,candidates)
+    return result
 
 def select_combo(scope, prefix, desired):
     field=scope.locator("#"+prefix+"_I")
@@ -183,7 +188,9 @@ def collect(competence):
                 path=Path(download.path())
                 if path.stat().st_size>12_000_000:
                     raise ValueError("CSV excede limite")
-                report=audit_year(path.read_bytes(),year,visible,int(match.group(1)))
+                identity_path=Path(__file__).resolve().parents[1]/"data/tse-identity-2024.json"
+                candidates=json.loads(identity_path.read_text(encoding="utf-8")) if identity_path.exists() else None
+                report=audit_year(path.read_bytes(),year,visible,int(match.group(1)),candidates)
                 print(json.dumps({"annual_csv_audit":report},ensure_ascii=False))
             finally:
                 download.delete()
