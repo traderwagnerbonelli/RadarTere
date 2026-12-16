@@ -1,0 +1,59 @@
+{
+  "legislature": "2025-2028",
+  "checked": "2026-12-16",
+  "scope": "Eventos documentados, sem inferir período contínuo de exercício; não é cadastro de frequência nem comprovação de remuneração.",
+  "events": [
+    {
+      "event": "posse_coletiva",
+      "date": "2025-01-01",
+      "source": "https://camarateresopolis.com.br/vereadores-tomam-posse-em-solenidade-na-camara/",
+      "source_published": "2025-01-02",
+      "profiles": [
+        "https://camarateresopolis.com.br/vereador/luciano-santos/",
+        "https://camarateresopolis.com.br/vereador/paulinho-nogueira/",
+        "https://camarateresopolis.com.br/vereador/bruninho-almeida/",
+        "https://camarateresopolis.com.br/vereador/fidel-faria/",
+        "https://camarateresopolis.com.br/vereador/professora-amanda/",
+        "https://camarateresopolis.com.br/vereador/andre-do-gas/",
+        "https://camarateresopolis.com.br/vereador/caio-pfister/",
+        "https://camarateresopolis.com.br/vereador/dudu-do-resgate/",
+        "https://camarateresopolis.com.br/vereador/diego-barbosa/",
+        "https://camarateresopolis.com.br/vereador/fabinho-file/",
+        "https://camarateresopolis.com.br/vereador/hygor-faraco/",
+        "https://camarateresopolis.com.br/vereador/joao-miguel/",
+        "https://camarateresopolis.com.br/vereador/cacau-reporter/",
+        "https://camarateresopolis.com.br/vereador/marcia-valentim/",
+        "https://camarateresopolis.com.br/vereador/rangel/",
+        "https://camarateresopolis.com.br/vereador/mauricio-lopes/",
+        "https://camarateresopolis.com.br/vereador/cale/",
+        "https://camarateresopolis.com.br/vereador/dr-raimundo-amorim/",
+        "https://camarateresopolis.com.br/vereador/pastor-sandrinho/",
+        "https://camarateresopolis.com.br/vereador/vitinho/",
+        "https://camarateresopolis.com.br/vereador/erika-marra/"
+      ],
+      "coverage": "21 empossados mencionados na notícia institucional"
+    },
+    {
+      "event": "posse_de_suplente",
+      "date": "2025-08-12",
+      "source": "https://camarateresopolis.com.br/toto-online-assume-mandato-na-camara-de-teresopolis-em-sessao-com-criticas-a-enel-e-fiscalizacao-de-rodovias/",
+      "source_published": "2025-08-13",
+      "profile": "https://camarateresopolis.com.br/vereador-toto-online/",
+      "substituted_profile": "https://camarateresopolis.com.br/vereador/erika-marra/",
+      "end_date": null,
+      "coverage": "Notícia institucional informa posse e substituição; não comprova data de término."
+    }
+  ],
+  "unresolved": [
+    {
+      "profile": "https://camarateresopolis.com.br/vereador/erika-marra/",
+      "sources": [
+        "https://camarateresopolis.com.br/vereadores/",
+        "https://www.teresopolis.rj.gov.br/secretarias/esporte-e-lazer"
+      ],
+      "observation": "A listagem da Câmara consultada identifica a pessoa entre os vereadores atuais; página da Prefeitura identifica a pessoa como secretária. Nenhuma fixa uma data de retorno. Exigir ato de afastamento/retorno com data de efeitos.",
+      "return_date": null
+    }
+  ],
+  "validated_for_publication": false
+}
