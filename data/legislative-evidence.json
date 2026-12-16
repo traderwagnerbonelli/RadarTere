@@ -1,0 +1,60 @@
+{
+  "scope": "Dossiê de documentos vinculados a matérias. Não equivale a cadastro integral, lei em vigor ou voto nominal.",
+  "validated_for_publication": false,
+  "records": [
+    {
+      "proposal_id": "PL-197-2025",
+      "reference_source": "https://camarateresopolis.com.br/camara-aprova-projeto-que-regulamenta-musica-ao-vivo-e-funcionamento-de-bares-e-restaurantes/",
+      "session_date": "2025-08-14",
+      "reference_type": "notícia institucional com link para íntegra",
+      "document": {
+        "url": "https://camarateresopolis.com.br/wp-content/uploads/2025/08/PROJETO-DE-LEI-Polo-Gastronomico.pdf",
+        "type": "minuta de projeto de lei",
+        "number_confirmed_in_pdf": false,
+        "signature_authenticated": false,
+        "reference_label": "INTEGRA PL-197/25 – DOWNLOAD",
+        "title_page": 1,
+        "authors_page": 5,
+        "localities_page": 1
+      },
+      "authors": [
+        {
+          "profile": "https://camarateresopolis.com.br/vereador/rangel/",
+          "legal_name": "MARCOS RANGEL SCHWENCK DE MOURA"
+        },
+        {
+          "profile": "https://camarateresopolis.com.br/vereador/erika-marra/",
+          "legal_name": "ERIKA MARIA REBELLO MARRA"
+        }
+      ],
+      "localities": [
+        {
+          "label": "Alto",
+          "group": "Polo Gastronômico do Alto"
+        },
+        {
+          "label": "Fátima",
+          "group": "Polo Gastronômico de Fátima"
+        },
+        {
+          "label": "Várzea",
+          "group": "Polo Gastronômico da Várzea"
+        },
+        {
+          "label": "Tijuca",
+          "group": "Polo Gastronômico da Tijuca"
+        },
+        {
+          "label": "Albuquerque e Vargem Grande",
+          "group": "Polo Gastronômico de Albuquerque e Vargem Grande"
+        }
+      ],
+      "locality_relation": "áreas abrangidas pela proposta; não são cinco pedidos nem cinco proposições",
+      "vote": null,
+      "attendance": null,
+      "law_in_force": null,
+      "observation": "Notícia identifica nº 197/25 e aprovação coletiva; PDF disponibilizado pela própria notícia tem numeração e datas em branco. Nomes inscritos ao final são dos autores; não equivale a assinatura autenticada. Data da sessão não comprova presença de coautores. Não inferir sanção, vigência, ou versão definitiva.",
+      "reviewed": "2026-12-16"
+    }
+  ]
+}

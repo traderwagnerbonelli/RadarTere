@@ -1,0 +1,52 @@
+name: Documentos legislativos vinculados (auditoria)
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - collector/legislative_documents.py
+      - data/legislative-evidence.json
+      - tests/test_legislative_documents.py
+      - .github/workflows/legislative-documents.yml
+permissions:
+  contents: read
+concurrency:
+  group: legislative-documents
+  cancel-in-progress: false
+jobs:
+  dossier:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Testes
+        run: python -m unittest discover -s tests -v
+      - name: Verificar extração local
+        run: pdftotext -v || (sudo apt-get update && sudo apt-get install -y poppler-utils)
+      - name: Conferir dossiê
+        run: python collector/legislative_documents.py dossier --output audit/legislative-dossier.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: legislative-dossier-audit
+          path: audit/legislative-dossier.json
+          retention-days: 90
+          if-no-files-found: error
+  inventory:
+    needs: dossier
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Identificar links PDF nas notícias
+        run: python collector/legislative_documents.py inventory --output audit/wp-pdf-links.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wp-pdf-links-audit
+          path: audit/wp-pdf-links.json
+          retention-days: 90
+          if-no-files-found: error
