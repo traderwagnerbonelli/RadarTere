@@ -1,6 +1,15 @@
-name: Triagem documental do DOE (piloto)
+name: Triagem documental do DOE por período
 on:
   workflow_dispatch:
+    inputs:
+      start:
+        description: 'Início (AAAA-MM-DD)'
+        required: true
+        default: '2025-01-01'
+      end:
+        description: 'Fim (AAAA-MM-DD)'
+        required: true
+        default: '2025-03-31'
   push:
     paths:
       - collector/doe_triage.py
@@ -14,7 +23,7 @@ concurrency:
 jobs:
   triage:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -25,12 +34,28 @@ jobs:
       - name: Verificar extração local
         run: pdftotext -v || (sudo apt-get update && sudo apt-get install -y poppler-utils)
       - name: Inventário oficial
-        run: python collector/doe_index.py --years 2025 2026 --sample 0
+        env:
+          START: ${{ inputs.start || '2025-01-01' }}
+          END: ${{ inputs.end || '2025-03-31' }}
+        run: |
+          python - <<'PY'
+          import os, subprocess
+          from datetime import date
+          a,b=map(date.fromisoformat,(os.environ['START'],os.environ['END']))
+          if not date(2025,1,1)<=a<=b<=date(2028,12,31): raise SystemExit('Intervalo inválido')
+          subprocess.run(['python','collector/doe_index.py','--years',*map(str,range(a.year,b.year+1)),'--sample','0'],check=True)
+          PY
       - name: Triagem de páginas
-        run: python collector/doe_triage.py
+        env:
+          START: ${{ inputs.start || '2025-01-01' }}
+          END: ${{ inputs.end || '2025-03-31' }}
+        run: python collector/doe_triage.py --start "$START" --end "$END"
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: doe-triage-audit
-          path: audit/doe-triage.json
+          path: |
+            audit/doe-triage.json
+            audit/doe-index.json
           retention-days: 90
           if-no-files-found: error

@@ -22,3 +22,36 @@ class DOETriageTest(unittest.TestCase):
     def test_missing_window(self):
         with self.assertRaises(ValueError):
             select({"indexes":[{"entries":[]}]})
+
+    def test_interval_inclusive_and_ordered(self):
+        inventory={"indexes":[{"entries":[{"date":"2025-03-31"},{"date":"2025-04-01"},{"date":"2025-01-01"}]}]}
+        self.assertEqual([x["date"] for x in select(inventory,"2025-01-01","2025-03-31")], ["2025-01-01","2025-03-31"])
+
+    def test_invalid_interval(self):
+        for start,end in [("2024-01-01","2025-01-01"),("2025-03-01","2025-01-01"),("2025-01-01",None)]:
+            with self.assertRaises(ValueError):
+                select({"indexes":[]},start,end)
+
+    def test_return_language_is_candidate(self):
+        self.assertIn("retorno_mandato", candidates(["Retorno ao exercício do mandato"])["candidate_pages"][0]["tags"])
+
+    def test_stop_without_retry_on_forbidden(self):
+        from unittest.mock import patch
+        from urllib.error import HTTPError
+        from doe_triage import scan, summarize
+        items=[{"date":"2025-01-01","edition":1},{"date":"2025-01-02","edition":2}]
+        error=HTTPError("https://camarateresopolis.com.br/doc.pdf",403,"Forbidden",None,None)
+        with patch("doe_triage.inspect",side_effect=error) as inspect:
+            results,failures=scan(items,delay=0)
+        self.assertEqual(inspect.call_count,1)
+        self.assertEqual(summarize(items,results,failures)["not_attempted"],1)
+        self.assertFalse(summarize(items,results,failures)["complete"])
+
+    def test_summary_does_not_count_tags_as_acts(self):
+        from doe_triage import summarize
+        r=candidates(["Projeto de lei e votação nominal",""])
+        s=summarize([{}],[r],[])
+        self.assertEqual(s["candidate_pages"],1)
+        self.assertEqual(s["blank_text_pages"],1)
+        self.assertEqual(sum(s["tags"].values()),2)
+        self.assertTrue(s["complete"])

@@ -55,3 +55,6 @@ Novo workflow visita exclusivamente edições do índice oficial em janelas de 0
 
 ## Revalidação de triagem
 [Execução 49819940361](https://github.com/traderwagnerbonelli/RadarTere/actions/runs/49819940361) concluída: 61 testes, oito arquivos, nove páginas com texto extraído, duas páginas sinalizadas (regular e extraordinária de 08/08/2025). Confirma funcionamento da regra ampliada naquele exemplo, não sensibilidade de busca para outros atos. [Artefato](https://github.com/traderwagnerbonelli/RadarTere/actions/runs/49819940361/artifacts/17009993171).
+
+## Triagem por períodos — 16/12/2026
+A rotina passou a aceitar intervalos de datas da legislatura, em execução sequencial com pausa de três segundos entre documentos, até 200 entradas por execução. O disparo inicial cobre janeiro a março de 2025; outros intervalos podem ser executados pelo mesmo workflow. Registra índice e hashes, páginas candidatas e páginas sem texto, além de falhas e entradas não tentadas; interrompe a coleta após bloqueio HTTP ou três falhas consecutivas, sem repetir requisições. O artefato de auditoria é salvo também em falha parcial. Não há OCR, classificação automática de atos, inferência de mandato ou publicação automática. O resultado da primeira execução ampliada permanece pendente.
