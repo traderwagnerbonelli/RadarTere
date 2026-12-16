@@ -30,3 +30,15 @@ class PreviewProjectionTest(unittest.TestCase):
             self.assertTrue((dest/"data/preview-evidence.json").exists())
             for name in ("propostas.json","bairros.json"):
                 self.assertEqual(json.loads((dest/"data"/name).read_text())["records"],[])
+
+    def test_session_scope(self):
+        data=project()
+        self.assertEqual(len(data["sessions"]),1)
+        s=data["sessions"][0]
+        self.assertEqual(s["date"],"2025-01-21")
+        self.assertEqual(len(s["items"]),4)
+        self.assertEqual(len({i["id"] for i in s["items"]}),4)
+        self.assertEqual([i["author_type"] for i in s["items"]].count("Poder Executivo"),3)
+        self.assertEqual({m["id"] for i in s["items"] for m in i["mentions"]},{"rangel","professora-amanda","fidel-faria"})
+        self.assertTrue(all("vote" not in i and "attendance" not in i and "authors" not in i for i in s["items"]))
+        self.assertIn("não são autoria",s["limit"])

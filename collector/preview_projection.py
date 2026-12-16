@@ -40,6 +40,34 @@ EVENTS={
 KEYS={("posse_coletiva","2025-01-01"),("licenca_de_mandato","2025-08-07"),("convocacao_de_suplente","2025-08-08"),
       ("posse_de_suplente","2025-08-12"),("licenca_observada_em_noticia_institucional","2026-04-14")}
 
+def session_projection(root, people):
+    """Apenas a sessão e os vínculos revisados com pauta oficial e notícia posterior."""
+    s=read(root,"data/session-evidence-2025-01-21.json")
+    if (s["date"],s["agenda_published"],s["edition"],s["page"])!=("2025-01-21","2025-01-14",7,1):
+        raise ValueError("Sessão fora do escopo revisado")
+    expected={"PLC-001-2025":("Poder Executivo",["rangel"]),"PLC-002-2025":("Poder Executivo",["professora-amanda"]),
+              "PL-001-2025":("Poder Executivo",[]),"PR-001-2025":("Mesa Diretora",["fidel-faria"])}
+    items=[]
+    for item in s["items"]:
+        if item["id"] not in expected or (item["author_type"],[m["id"] for m in item["mentions"]])!=expected[item["id"]]:
+            raise ValueError("Autoria ou vínculos fora do escopo")
+        if item["outcome"]!="Aprovação relatada pela Câmara":
+            raise ValueError("Resultado fora do escopo")
+        items.append({"id":item["id"],"title":item["title"],"author_type":item["author_type"],"outcome":item["outcome"],
+                      "mentions":[{"id":m["id"],"name":people[m["id"]],"description":m["description"]} for m in item["mentions"]]})
+    if len(items)!=len(expected) or {r["id"] for r in items}!=set(expected):
+        raise ValueError("Proposições ausentes ou duplicadas")
+    if s["agenda_sha256"]!="c8f799795a81e9c67eca29db208b9b425e0f1ce52f41a68db53f0d56f67e5048":
+        raise ValueError("Hash da pauta divergente")
+    expected_pdf="https://camarateresopolis.com.br/wp-content/uploads/2025/01/DOE_07-assinado.pdf"
+    expected_news="https://camarateresopolis.com.br/camara-de-teresopolis-vota-projetos-e-reconhece-calamidade-financeira/"
+    if s["agenda_pdf"]!=expected_pdf or s["news"]!=expected_news:
+        raise ValueError("Fontes da sessão divergentes")
+    return {"date":s["date"],"kind":"Sessão extraordinária","agenda_published":s["agenda_published"],"edition":7,"page":1,
+            "agenda_pdf":url(s["agenda_pdf"],CAM),"agenda_sha256":s["agenda_sha256"],"news":url(s["news"],CAM),
+            "convocation_news":url(s["convocation_news"],CAM),"run":run_url(s["run"]),"items":items,
+            "limit":"Pauta oficial e aprovação relatada em notícia institucional. Não há ata nominal ou íntegra das proposições nesta amostra. Manifestações noticiadas não são autoria, presença certificada ou voto nominal."}
+
 def project(root=ROOT):
     roster=read(root,"site/data/vereadores.json")["records"]
     people={ident(r["profile_url"]):r["name"] for r in roster}
@@ -107,7 +135,7 @@ def project(root=ROOT):
     return {"checked":"2026-12-16","people":[{"id":i,"name":n} for i,n in people.items()],
             "historical_profile":{"id":"vereador-toto-online","name":"Totó Online",
                                   "source":"https://camarateresopolis.com.br/toto-online-assume-mandato-na-camara-de-teresopolis-em-sessao-com-criticas-a-enel-e-fiscalizacao-de-rodovias/"},
-            "mandate_events":events,"dossiers":[dossier],
+            "mandate_events":events,"dossiers":[dossier],"sessions":[session_projection(root,people)],
             "geo":{"labels":labels,"rows":geo["csv"]["rows"],"blank":geo["csv"]["blank_bairro"],
                    "source":url(geo["catalog"],GEO),"resource":url(geo["csv"]["url"],GEO),"sha256":geo["csv"]["sha256"],
                    "cep_inconsistency":geo["csv"]["cep_localidade_inconsistency"],"scope":"Rótulos postais, não limites oficiais nem pedidos."},

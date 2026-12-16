@@ -1,0 +1,57 @@
+{
+  "date": "2025-01-21",
+  "kind": "Sessão extraordinária",
+  "agenda_published": "2025-01-14",
+  "edition": 7,
+  "page": 1,
+  "agenda_pdf": "https://camarateresopolis.com.br/wp-content/uploads/2025/01/DOE_07-assinado.pdf",
+  "agenda_sha256": "c8f799795a81e9c67eca29db208b9b425e0f1ce52f41a68db53f0d56f67e5048",
+  "news": "https://camarateresopolis.com.br/camara-de-teresopolis-vota-projetos-e-reconhece-calamidade-financeira/",
+  "convocation_news": "https://camarateresopolis.com.br/camara-de-teresopolis-realizara-reuniao-extraordinaria-para-discutir-importantes-projetos-legislativos/",
+  "run": "https://github.com/traderwagnerbonelli/RadarTere/actions/runs/49854333995",
+  "items": [
+    {
+      "id": "PLC-001-2025",
+      "title": "Reorganização administrativa e secretaria de limpeza pública",
+      "author_type": "Poder Executivo",
+      "outcome": "Aprovação relatada pela Câmara",
+      "mentions": [
+        {
+          "id": "rangel",
+          "description": "Manifestação sobre a reorganização administrativa e seu impacto nas despesas."
+        }
+      ]
+    },
+    {
+      "id": "PLC-002-2025",
+      "title": "Criação de cargos de agentes de saúde e de combate às endemias",
+      "author_type": "Poder Executivo",
+      "outcome": "Aprovação relatada pela Câmara",
+      "mentions": [
+        {
+          "id": "professora-amanda",
+          "description": "Manifestação sobre o financiamento dos novos cargos de saúde."
+        }
+      ]
+    },
+    {
+      "id": "PL-001-2025",
+      "title": "Alteração da regulamentação da Feirarte",
+      "author_type": "Poder Executivo",
+      "outcome": "Aprovação relatada pela Câmara",
+      "mentions": []
+    },
+    {
+      "id": "PR-001-2025",
+      "title": "Alteração do artigo 151 do Regimento Interno",
+      "author_type": "Mesa Diretora",
+      "outcome": "Aprovação relatada pela Câmara",
+      "mentions": [
+        {
+          "id": "fidel-faria",
+          "description": "Manifestação sobre a mudança de horário das sessões."
+        }
+      ]
+    }
+  ]
+}

@@ -12,7 +12,7 @@
     const a=el(parent,'a',label);a.href=u.href;return a;
   }
   function navPerson(parent,p){return link(parent,'ficha.html?id='+encodeURIComponent(p.id),p.name,true)}
-  const data=()=>fetch('data/preview-evidence.json?v=06',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Dados indisponíveis');return r.json()});
+  const data=()=>fetch('data/preview-evidence.json?v=08',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Dados indisponíveis');return r.json()});
   function dossier(parent,d){
     const a=el(parent,'article',null,'card');
     el(a,'span',d.type,'eyebrow');el(a,'h2',d.id+' — '+d.title);
@@ -24,6 +24,24 @@
     el(a,'p',d.limit,'notice');
     const links=el(a,'div',null,'source-links');link(links,d.source,'Notícia oficial');link(links,d.pdf,'Minuta em PDF');link(links,d.run,'Execução de auditoria');
     const details=el(a,'details');el(details,'summary','Rastreabilidade do documento');el(details,'p','Páginas: título '+d.pages.title+'; autores '+d.pages.authors+'; localidades '+d.pages.localities+'.');el(details,'p','SHA-256: '+d.sha256,'hash');
+    return a;
+  }
+  function sessionCard(parent,s,items){
+    const a=el(parent,'article',null,'card');
+    el(a,'h3',s.kind+' · '+date(s.date));
+    el(a,'p','Pauta publicada em '+date(s.agenda_published)+' · DOE '+s.edition+', página '+s.page);
+    for(const item of items){
+      const box=el(a,'section',null,'timeline');
+      el(box,'h3',item.id+' — '+item.title);
+      el(box,'p','Autoria institucional: '+item.author_type);
+      el(box,'p',item.outcome);
+      for(const m of item.mentions){
+        const p=el(box,'p','Manifestação noticiada: ');navPerson(p,m);p.append(document.createTextNode(' — '+m.description));
+      }
+    }
+    el(a,'p',s.limit,'notice');
+    const links=el(a,'div',null,'source-links');link(links,s.agenda_pdf+'#page='+s.page,'Pauta no Diário Oficial');link(links,s.news,'Notícia após a sessão');link(links,s.convocation_news,'Notícia da convocação');link(links,s.run,'Execução de triagem');
+    const details=el(a,'details');el(details,'summary','Hash da pauta');el(details,'p','SHA-256: '+s.agenda_sha256,'hash');
     return a;
   }
   function home(d){
@@ -39,6 +57,13 @@
       const rows=d.dossiers.filter(r=>norm([r.title,r.id,...r.authors.map(x=>x.name),...r.localities.map(x=>x.label)].join(' ')).includes(norm(q.value)));
       get('doc-status').textContent=rows.length?rows.length+' dossiê(s) nesta amostra.':'Nenhum dossiê correspondente nesta amostra; cobertura incompleta.';
       rows.forEach(x=>dossier(results,x));
+      const out=get('session-results');out.replaceChildren();
+      let count=0;
+      for(const s of d.sessions){
+        const items=s.items.filter(i=>norm([i.id,i.title,i.author_type,...i.mentions.map(m=>m.name),s.date,date(s.date)].join(' ')).includes(norm(q.value)));
+        count+=items.length;if(items.length)sessionCard(out,s,items);
+      }
+      get('session-status').textContent=count+' proposição(ões) de pauta nesta amostra; não é total de produtividade.';
     }
     q.addEventListener('input',render);render();
   }
@@ -81,7 +106,7 @@
     const b=get('doe-summary');for(const y of d.gazette.years){const p=el(b,'p');el(p,'strong',fmt(y.entries)+' entradas — '+y.year+' · ');link(p,y.source,'Consultar índice anual')}
     link(b,d.gazette.run,'Execução de inventário');
   }
-  window.RadarPreview={data,el,link,date,dossier,norm,navPerson};
+  window.RadarPreview={data,el,link,date,dossier,norm,navPerson,sessionCard};
   const target=[['home-doe',home],['doc-results',docs],['geo-labels',geo],['fin-calendar',finance],['doe-summary',transpar]].find(([id])=>get(id));
   if(target)data().then(target[1]).catch(()=>{const selected=['home-status','doc-status','geo-status','fin-status','doe-summary'].find(id=>get(id));if(selected)get(selected).textContent='Evidência temporariamente indisponível. Consulte os documentos oficiais.'});
 })();

@@ -5,11 +5,11 @@ on:
       start:
         description: 'Início (AAAA-MM-DD)'
         required: true
-        default: '2025-01-01'
+        default: '2025-04-01'
       end:
         description: 'Fim (AAAA-MM-DD)'
         required: true
-        default: '2025-03-31'
+        default: '2026-12-16'
   push:
     paths:
       - collector/doe_triage.py
@@ -35,8 +35,8 @@ jobs:
         run: pdftotext -v || (sudo apt-get update && sudo apt-get install -y poppler-utils)
       - name: Inventário oficial
         env:
-          START: ${{ inputs.start || '2025-01-01' }}
-          END: ${{ inputs.end || '2025-03-31' }}
+          START: ${{ inputs.start || '2025-04-01' }}
+          END: ${{ inputs.end || '2026-12-16' }}
         run: |
           python - <<'PY'
           import os, subprocess
@@ -47,8 +47,8 @@ jobs:
           PY
       - name: Triagem de páginas
         env:
-          START: ${{ inputs.start || '2025-01-01' }}
-          END: ${{ inputs.end || '2025-03-31' }}
+          START: ${{ inputs.start || '2025-04-01' }}
+          END: ${{ inputs.end || '2026-12-16' }}
         run: python collector/doe_triage.py --start "$START" --end "$END"
       - uses: actions/upload-artifact@v4
         if: always()
