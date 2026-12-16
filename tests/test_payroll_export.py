@@ -1,5 +1,5 @@
 import unittest
-from collector.payroll_pilot import inspect_export
+from collector.payroll_pilot import inspect_export, inspect_csv
 
 def row(name="Pessoa Teste",cargo="VEREADOR",ident=1):
     return {"CARGO":cargo,"NOME":name,"REFERENCIA_NOME":"Folha Mensal - Novembro","DIVISAO":"Câmara Municipal de Teresópolis","ID":ident,"PROVENTOS":9019,"DESCONTOS":0}
@@ -33,3 +33,13 @@ class ExportAuditTest(unittest.TestCase):
         self.assertEqual(r["other_cargo_rows"],0)
         self.assertEqual(r["field_type_counts"]["CARGO"]["NoneType"],1)
         self.assertFalse(r["validated_for_publication"])
+
+    def test_csv_reconcile(self):
+        raw=("Referência;Nome;Cargo;Divisão;Salario Base;Matrícula\nFolha Mensal - Novembro;Pessoa Teste;VEREADOR;Câmara Municipal de Teresópolis;9.019,00;1\n").encode()
+        result=inspect_csv(raw,VISIBLE)
+        self.assertTrue(result["base_salary_column"])
+        self.assertEqual(result["monthly_reference_rows"],1)
+        self.assertEqual(result["visible_rows_matched"],1)
+        self.assertNotIn("Pessoa Teste",str(result))
+    def test_csv_unrecognized(self):
+        self.assertFalse(inspect_csv(b"unknown;fields\n1;2",VISIBLE)["recognized_header"])

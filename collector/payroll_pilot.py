@@ -1,4 +1,6 @@
 """Pilot: query public monthly payroll in the official UI, inspect headers and export metadata only."""
+import csv
+import io
 import hashlib
 import json
 import re
@@ -45,6 +47,38 @@ def inspect_export(data, visible_rows):
         "descontos_types":sorted({type(r["DESCONTOS"]).__name__ for r in selected}),
         "validated_for_publication":False,
     }
+
+def inspect_csv(raw, visible_rows):
+    """Find known payroll columns, then report a reconciliation without personal data."""
+    try:
+        decoded=raw.decode("utf-8-sig")
+        encoding="utf-8-sig"
+    except UnicodeDecodeError:
+        decoded=raw.decode("cp1252")
+        encoding="cp1252"
+    required={"referencia","nome","cargo","divisao"}
+    for delimiter in (";",",","\t"):
+        table=list(csv.reader(io.StringIO(decoded),delimiter=delimiter))
+        for i, row in enumerate(table[:15]):
+            headers=[norm(x) for x in row]
+            if not required.issubset(headers) or len(set(headers))!=len(headers):
+                continue
+            positions={k:headers.index(k) for k in required}
+            records=[r for r in table[i+1:] if len(r)==len(headers)]
+            selected=[r for r in records if norm(r[positions["cargo"]])=="vereador"]
+            def identity(r):
+                return tuple(norm(r[positions[k]]) for k in ("referencia","nome","divisao"))
+            actual=Counter(identity(r) for r in selected)
+            expected=Counter(tuple(norm(r[k]) for k in (0,1,3)) for r in visible_rows)
+            return {"encoding":encoding,"delimiter":repr(delimiter),"header_row":i+1,
+                "recognized_header":True,"rows_after_header":len(table)-i-1,
+                "rectangular_rows":len(records),"exact_cargo_rows":len(selected),
+                "visible_rows_matched":sum((expected&actual).values()),
+                "monthly_reference_rows":sum(norm(r[positions["referencia"]])=="folha mensal - novembro" for r in selected),
+                "base_salary_column":"salario base" in headers,
+                "registration_column":"matricula" in headers,
+                "validated_for_publication":False}
+    return {"recognized_header":False,"encoding":encoding,"validated_for_publication":False}
 
 def main():
     from playwright.sync_api import sync_playwright
@@ -126,6 +160,22 @@ def main():
             print(json.dumps({"pagination_controls":pager},ensure_ascii=False))
             buttons=frame.locator("[id^='btnExportar']").evaluate_all("""els=>els.filter(e=>e.getClientRects().length).map(e=>({id:e.id,title:e.title||null})).slice(0,30)""")
             print(json.dumps({"export_controls":buttons},ensure_ascii=False))
+            # The observed CSV control is independent of JSON export. Query no new period.
+            pager_text=frame.locator("#gridPessoal_DXPagerBottom").inner_text(timeout=5000)
+            print(json.dumps({"pager_text":pager_text[:200]},ensure_ascii=False))
+            with page.expect_download(timeout=45000) as csv_event:
+                frame.locator("#btnExportarCSV").click()
+            csv_download=csv_event.value
+            try:
+                csv_path=Path(csv_download.path())
+                if csv_path.stat().st_size>12_000_000:
+                    raise ValueError("CSV exceeds diagnostic limit")
+                csv_raw=csv_path.read_bytes()
+                csv_summary=inspect_csv(csv_raw,rows)
+                csv_summary.update({"bytes":len(csv_raw),"sha256":hashlib.sha256(csv_raw).hexdigest()})
+                print(json.dumps({"csv_reconciliation":csv_summary},ensure_ascii=False))
+            finally:
+                csv_download.delete()
             if not result["visible_subset_reconciled"] or result["unknown_cargo_rows"]:
                 raise ValueError("Export requires further reconciliation; publication blocked")
         finally:
