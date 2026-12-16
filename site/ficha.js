@@ -1,14 +1,46 @@
 'use strict';
-const statusEl=document.getElementById('status'),profile=document.getElementById('profile'),activities=document.getElementById('activities');
-const wanted=new URLSearchParams(location.search).get('id');
-const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
-function add(parent,tag,value){const e=document.createElement(tag);e.textContent=value;parent.append(e);return e}
-function link(parent,url,label){const u=new URL(url);if(u.protocol!=='https:'||u.hostname!=='camarateresopolis.com.br')return;const e=add(parent,'a',label);e.href=u.href;e.rel='noopener noreferrer';}
-async function load(path){const r=await fetch(path,{cache:'no-store'});if(!r.ok)throw Error('fetch');return r.json()}
-async function main(){const d=await load('data/vereadores.json');const p=d.records.find(x=>new URL(x.profile_url).pathname.split('/').filter(Boolean).pop()===wanted);if(!p){statusEl.textContent='Vereador não encontrado. Retorne à lista.';return}
-statusEl.textContent='Cadastro institucional · '+d.checked;
-const card=document.createElement('section');card.className='panel';profile.append(card);add(card,'h1',p.name);add(card,'p',p.party+(p.office?' · '+p.office:''));if(p.photo_url){const u=new URL(p.photo_url);if(u.protocol==='https:'&&u.hostname==='camarateresopolis.com.br'){const im=document.createElement('img');im.alt='Retrato institucional de '+p.name;im.style.cssText='width:180px;max-width:100%;display:block;border-radius:8px';im.onerror=()=>im.remove();im.src=u.href;card.append(im);add(card,'small','Foto: Câmara Municipal de Teresópolis')}}
-link(card,p.profile_url,'Perfil oficial e canais de contato');add(card,'p','Presença e votação nominal: não validadas.');
-try{const data=await load('data/propostas.json');const rows=data.records.filter(x=>Array.isArray(x.autores_ids)?x.autores_ids.includes(wanted):norm(x.author)===norm(p.name));if(!rows.length)add(activities,'p','Nenhuma atividade nesta amostra; isso não significa ausência de atividade parlamentar.');for(const x of rows){const a=document.createElement('article');a.className='card';add(a,'h3',x.id+' — '+x.description);add(a,'p','Sessão: '+x.session_date);link(a,x.source,'Fonte institucional')}}catch{add(activities,'p','Amostra indisponível.')}
-try{const geo=await load('data/bairros.json');const box=document.getElementById('localities');const rows=geo.records.filter(x=>Array.isArray(x.autores_ids)&&x.autores_ids.includes(wanted));if(!rows.length)add(box,'p','Nenhum registro geográfico nesta amostra. A cobertura é parcial.');for(const x of rows){const a=document.createElement('article');a.className='card';add(a,'h3',x.bairro);add(a,'p',x.tipo+' — '+x.assunto);add(a,'p',x.data+' · '+x.autor);link(a,x.fonte,'Fonte institucional');box.append(a)}}catch{add(document.getElementById('localities'),'p','Base geográfica indisponível.')}
-}main().catch(()=>{statusEl.textContent='Não foi possível carregar o cadastro.'});
+(async()=>{
+  const api=window.RadarPreview,get=id=>document.getElementById(id),wanted=new URLSearchParams(location.search).get('id');
+  const {el,link,date,dossier}=api;
+  const status=get('status'),profile=get('profile'),activities=get('activities'),mandates=get('mandates'),localities=get('localities');
+  try{
+    const res=await fetch('data/vereadores.json?v=06',{cache:'no-store'});if(!res.ok)throw Error();
+    const roster=await res.json(),p=roster.records.find(x=>new URL(x.profile_url).pathname.split('/').filter(Boolean).pop()===wanted);
+    let d=null;try{d=await api.data()}catch{}
+    const historical=d&&d.historical_profile.id===wanted?d.historical_profile:null;
+    if(!p&&!historical){status.textContent='Perfil não encontrado. Retorne à lista.';return}
+    const card=el(profile,'section',null,'panel');
+    el(card,'h1',p?p.name:historical.name);
+    if(p){
+      status.textContent='Cadastro institucional consultado em '+date(roster.checked);
+      el(card,'p',p.party+(p.office?' · '+p.office:''));
+      if(p.photo_url){const u=new URL(p.photo_url);if(u.protocol==='https:'&&u.hostname==='camarateresopolis.com.br'){const im=document.createElement('img');im.alt='Retrato institucional de '+p.name;im.style.cssText='width:180px;max-width:100%;display:block;border-radius:8px';im.onerror=()=>im.remove();im.src=u.href;card.append(im);el(card,'small','Foto: Câmara Municipal de Teresópolis')}}
+      link(card,p.profile_url,'Perfil oficial e canais de contato');
+    }else{
+      status.textContent='Perfil histórico, fora do cadastro institucional consultado';
+      el(card,'p','Convocação e posse documentadas; situação atual não determinada.');
+      link(card,historical.source,'Notícia institucional da posse');
+    }
+    el(card,'p','Presença e votação nominal: não validadas.');
+    if(!d){[mandates,activities,localities].forEach(x=>el(x,'p','Evidência temporariamente indisponível.'));return}
+    const people=Object.fromEntries(d.people.map(x=>[x.id,x.name]));
+    const ev=d.mandate_events.filter(x=>x.person_ids.includes(wanted)||x.related_id===wanted).sort((a,b)=>a.date.localeCompare(b.date));
+    if(!ev.length)el(mandates,'p','Não há evento específico nesta amostra. Não implica ausência de exercício.');
+    for(const e of ev){
+      const a=el(mandates,'article',null,'timeline');el(a,'small',date(e.date),'muted');
+      let title=e.title;
+      if(e.related_id===wanted)title+=': '+e.person_ids.map(i=>people[i]).join(', ');
+      el(a,'h3',title);if(e.act)el(a,'p',e.act+(e.page?' · página '+e.page:''));
+      if(e.related_id&&e.related_id!==wanted){const q=el(a,'p','Perfil relacionado: ');link(q,'ficha.html?id='+encodeURIComponent(e.related_id),people[e.related_id],true)}
+      el(a,'p',e.limit);link(a,e.source,'Documento oficial · publicação de '+date(e.published));
+    }
+    const docs=d.dossiers.filter(x=>x.authors.some(a=>a.id===wanted));
+    if(!docs.length){el(activities,'p','Nenhum dossiê associado nesta amostra. Isso não significa ausência de atividade parlamentar.');el(localities,'p','Nenhuma referência territorial associada nesta amostra.');}
+    for(const doc of docs){
+      dossier(activities,doc);
+      const b=el(localities,'article',null,'card');el(b,'h3',doc.id+' — '+doc.title);
+      const list=el(b,'div',null,'labels');doc.localities.forEach(l=>el(list,'span',l.label,'label'+(l.postal_match?'':' pending')));
+      el(b,'p','Abrangência da mesma proposta, não solicitações distintas.');link(b,doc.pdf,'Minuta oficial');
+    }
+  }catch{status.textContent='Não foi possível carregar o cadastro.'}
+})();

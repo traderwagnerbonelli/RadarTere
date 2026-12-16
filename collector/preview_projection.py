@@ -1,0 +1,117 @@
+"""Projeção restrita de evidência documental para prévia; não libera amostras contextuais."""
+import json
+from pathlib import Path
+from urllib.parse import urlsplit
+
+ROOT=Path(__file__).resolve().parents[1]
+CAM="camarateresopolis.com.br"
+GEO="dados.teresopolis.rj.gov.br"
+FIN="contabilidadeteresopolis.oppcloud.com.br"
+GITHUB="github.com"
+
+def read(root,path):
+    return json.loads((root/path).read_text(encoding="utf-8"))
+
+def url(value,host):
+    u=urlsplit(value)
+    if u.scheme!="https" or u.hostname!=host or u.username or u.password or u.port not in (None,443):
+        raise ValueError("Origem não permitida")
+    return value
+
+def run_url(value):
+    value=url(value,GITHUB)
+    prefix="/traderwagnerbonelli/RadarTere/actions/runs/"
+    if not urlsplit(value).path.startswith(prefix):
+        raise ValueError("Execução externa")
+    return value
+
+def ident(profile):
+    path=urlsplit(url(profile,CAM)).path
+    return path.rstrip("/").split("/")[-1]
+
+EVENTS={
+    "posse_coletiva":("Posse coletiva documentada","Notícia institucional relata a cerimônia; não comprova exercício contínuo."),
+    "licenca_de_mandato":("Licença de mandato","Data de efeitos do ato; retorno não determinado."),
+    "convocacao_de_suplente":("Convocação de suplente","Convocação temporária; não equivale à posse."),
+    "posse_de_suplente":("Posse de suplente noticiada","Data relatada pela Câmara; fim da substituição não determinado."),
+    "licenca_observada_em_noticia_institucional":("Licença mencionada pela Câmara","Notícia descreve a situação na data do evento, sem estabelecer seu término.")
+}
+# Só libera as ocorrências revisadas explicitamente neste ciclo; ampliações exigem novo exame.
+KEYS={("posse_coletiva","2025-01-01"),("licenca_de_mandato","2025-08-07"),("convocacao_de_suplente","2025-08-08"),
+      ("posse_de_suplente","2025-08-12"),("licenca_observada_em_noticia_institucional","2026-04-14")}
+
+def project(root=ROOT):
+    roster=read(root,"site/data/vereadores.json")["records"]
+    people={ident(r["profile_url"]):r["name"] for r in roster}
+    if len(people)!=len(roster):
+        raise ValueError("Identidade ambígua")
+    # Perfil histórico comprovado nas fontes de convocação e posse; não faz parte do cadastro exibido.
+    people["vereador-toto-online"]="Totó Online"
+    raw=read(root,"data/mandate-evidence.json")
+    events=[]
+    for e in raw["events"]:
+        key=(e["event"],e["date"])
+        if key not in KEYS:
+            continue
+        ids=[ident(x) for x in e.get("profiles",[e["profile"]] if "profile" in e else [])]
+        if not ids or any(i not in people for i in ids):
+            raise ValueError("Perfil não conciliado")
+        related=ident(e["substituted_profile"]) if e.get("substituted_profile") else None
+        if related and related not in people:
+            raise ValueError("Perfil substituído não conciliado")
+        title,limit=EVENTS[e["event"]]
+        events.append({"type":e["event"],"date":e["date"],"title":title,"limit":limit,"person_ids":ids,
+                       "related_id":related,"source":url(e["source"],CAM),"published":e["source_published"],
+                       "act":e.get("act"),"page":e.get("page")})
+    if len(events)!=len(KEYS) or {(r["type"],r["date"]) for r in events}!=KEYS:
+        raise ValueError("Eventos esperados ausentes ou duplicados")
+    if set(next(e for e in events if e["type"]=="posse_coletiva")["person_ids"]) != set(people)-{"vereador-toto-online"}:
+        raise ValueError("Posse coletiva não conciliada com cadastro")
+    d=read(root,"data/legislative-evidence.json")
+    records=[r for r in d["records"] if r["proposal_id"]=="PL-197-2025"]
+    if len(records)!=1:
+        raise ValueError("Dossiê não identificado")
+    r=records[0]
+    if r["vote"] is not None or r["attendance"] is not None or r["law_in_force"] is not None or r["document"]["number_confirmed_in_pdf"] is not False:
+        raise ValueError("Escopo de dossiê alterado")
+    ids=[ident(a["profile"]) for a in r["authors"]]
+    if set(ids)!={"rangel","erika-marra"} or len(ids)!=2:
+        raise ValueError("Autoria fora do escopo")
+    geo=read(root,"data/geo-reference-2026.json")
+    labels=geo["bairro_labels"]
+    if len(labels)!=geo["csv"]["distinct_labels"] or len(set(labels))!=len(labels):
+        raise ValueError("Rótulos geográficos inconsistentes")
+    comparison={x["documented_label"]:x for x in geo["comparisons"]}
+    localities=[]
+    for loc in r["localities"]:
+        match=comparison[loc["label"]]
+        localities.append({"label":loc["label"],"group":loc["group"],"postal_match":match["status"]=="exact_normalized"})
+    if len(localities)!=5:
+        raise ValueError("Abrangência não conciliada")
+    dossier={"id":r["proposal_id"],"title":"Polos gastronômicos","type":"Minuta vinculada a projeto de lei por notícia institucional",
+             "session_date":r["session_date"],"authors":[{"id":i,"name":people[i]} for i in ids],"localities":localities,
+             "source":url(r["reference_source"],CAM),"pdf":url(r["document"]["url"],CAM),
+             "pages":{"title":r["document"]["title_page"],"authors":r["document"]["authors_page"],"localities":r["document"]["localities_page"]},
+             "sha256":"9467f3bfabbc93538dda24f1f48bf626c1c94b8c4388d9a98f6c61138cd714b6",
+             "run":run_url("https://github.com/traderwagnerbonelli/RadarTere/actions/runs/49828148927"),
+             "limit":"O número é indicado pela notícia vinculante; está em branco na minuta. Autoria documental não comprova presença, voto, sanção ou vigência. As localidades são abrangência de uma única proposta, não pedidos."}
+    p=read(root,"data/payroll-preview-coverage.json")
+    years=[]
+    for y in p["years"]:
+        if y["year"] not in (2025,2026) or y["months"]!=sorted(set(y["months"])) or any(m<1 or m>12 for m in y["months"]):
+            raise ValueError("Cobertura inválida")
+        years.append({"year":y["year"],"months":y["months"],"rows":y["rows"],"evidence":run_url(y["evidence"]),
+                      "sha256":y["sha256"],"identity_status":y["identity_status"]})
+    if [(y["year"],y["months"],y["rows"]) for y in years]!=[(2025,list(range(2,13)),231),(2026,list(range(1,12)),231)]:
+        raise ValueError("Cobertura difere da conciliação registrada")
+    return {"checked":"2026-12-16","people":[{"id":i,"name":n} for i,n in people.items()],
+            "historical_profile":{"id":"vereador-toto-online","name":"Totó Online",
+                                  "source":"https://camarateresopolis.com.br/toto-online-assume-mandato-na-camara-de-teresopolis-em-sessao-com-criticas-a-enel-e-fiscalizacao-de-rodovias/"},
+            "mandate_events":events,"dossiers":[dossier],
+            "geo":{"labels":labels,"rows":geo["csv"]["rows"],"blank":geo["csv"]["blank_bairro"],
+                   "source":url(geo["catalog"],GEO),"resource":url(geo["csv"]["url"],GEO),"sha256":geo["csv"]["sha256"],
+                   "cep_inconsistency":geo["csv"]["cep_localidade_inconsistency"],"scope":"Rótulos postais, não limites oficiais nem pedidos."},
+            "payroll":{"source":url(p["source"],FIN),"scope":p["scope"],"years":years},
+            "gazette":{"years":[{"year":2025,"entries":106,"source":"https://camarateresopolis.com.br/diario-oficial-2025/"},
+                                  {"year":2026,"entries":79,"source":"https://camarateresopolis.com.br/diario-oficial-2026/"}],
+                       "run":run_url("https://github.com/traderwagnerbonelli/RadarTere/actions/runs/49818991862")}}

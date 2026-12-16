@@ -1,0 +1,87 @@
+'use strict';
+(() => {
+  const get=id=>document.getElementById(id);
+  const norm=x=>String(x??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+  const fmt=x=>Number(x).toLocaleString('pt-BR');
+  const date=x=>String(x).split('-').reverse().join('/');
+  const allowed=new Set(['camarateresopolis.com.br','dados.teresopolis.rj.gov.br','contabilidadeteresopolis.oppcloud.com.br','github.com']);
+  function el(parent,tag,text,cls){const e=document.createElement(tag);if(text!==null&&text!==undefined)e.textContent=text;if(cls)e.className=cls;parent.append(e);return e}
+  function link(parent,href,label,internal=false){
+    const u=new URL(href,location.href);
+    if(internal?u.origin!==location.origin:u.protocol!=='https:'||!allowed.has(u.hostname))return;
+    const a=el(parent,'a',label);a.href=u.href;return a;
+  }
+  function navPerson(parent,p){return link(parent,'ficha.html?id='+encodeURIComponent(p.id),p.name,true)}
+  const data=()=>fetch('data/preview-evidence.json?v=06',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Dados indisponíveis');return r.json()});
+  function dossier(parent,d){
+    const a=el(parent,'article',null,'card');
+    el(a,'span',d.type,'eyebrow');el(a,'h2',d.id+' — '+d.title);
+    el(a,'p','Sessão noticiada: '+date(d.session_date));
+    const authors=el(a,'p','Autores indicados: '); d.authors.forEach((p,i)=>{if(i)authors.append(document.createTextNode(' e '));navPerson(authors,p)});
+    el(a,'h3','Localidades abrangidas pela minuta');
+    const places=el(a,'div',null,'labels');
+    for(const loc of d.localities)el(places,'span',loc.label,'label'+(loc.postal_match?'':' pending'));
+    el(a,'p',d.limit,'notice');
+    const links=el(a,'div',null,'source-links');link(links,d.source,'Notícia oficial');link(links,d.pdf,'Minuta em PDF');link(links,d.run,'Execução de auditoria');
+    const details=el(a,'details');el(details,'summary','Rastreabilidade do documento');el(details,'p','Páginas: título '+d.pages.title+'; autores '+d.pages.authors+'; localidades '+d.pages.localities+'.');el(details,'p','SHA-256: '+d.sha256,'hash');
+    return a;
+  }
+  function home(d){
+    get('home-doe').textContent=fmt(d.gazette.years.reduce((n,y)=>n+y.entries,0));
+    get('home-months').textContent=fmt(d.payroll.years.reduce((n,y)=>n+y.months.length,0));
+    get('home-geo').textContent=fmt(d.geo.labels.length);
+    get('home-status').textContent='Evidências consultadas em '+date(d.checked)+'.';
+  }
+  function docs(d){
+    const q=get('doc-search'),results=get('doc-results');
+    function render(){
+      results.replaceChildren();
+      const rows=d.dossiers.filter(r=>norm([r.title,r.id,...r.authors.map(x=>x.name),...r.localities.map(x=>x.label)].join(' ')).includes(norm(q.value)));
+      get('doc-status').textContent=rows.length?rows.length+' dossiê(s) nesta amostra.':'Nenhum dossiê correspondente nesta amostra; cobertura incompleta.';
+      rows.forEach(x=>dossier(results,x));
+    }
+    q.addEventListener('input',render);render();
+  }
+  function geo(d){
+    const q=get('geo-search'),labels=get('geo-labels'),results=get('geo-dossiers');
+    function render(){
+      labels.replaceChildren();results.replaceChildren();
+      const rows=d.geo.labels.filter(x=>norm(x).includes(norm(q.value)));
+      get('geo-status').textContent=fmt(rows.length)+' rótulos exibidos de '+fmt(d.geo.labels.length)+' rótulos postais ('+fmt(d.geo.rows)+' linhas no CSV; '+fmt(d.geo.blank)+' sem bairro).';
+      rows.forEach(x=>el(labels,'span',x,'label'));
+      const local=d.dossiers.flatMap(x=>x.localities.filter(l=>norm(l.label).includes(norm(q.value))).map(l=>({dossier:x,loc:l})));
+      get('geo-dossier-status').textContent=local.length?local.length+' referência(s) de abrangência territorial na amostra.':'Nenhuma referência territorial nesta amostra. Não implica ausência de pedido.';
+      for(const x of local){
+        const a=el(results,'article',null,'card');el(a,'h3',x.loc.label);el(a,'p',x.dossier.id+' — '+x.dossier.title+' · '+x.loc.group);
+        el(a,'p',x.loc.postal_match?'Rótulo conciliado exatamente com cadastro postal após normalização.':'Rótulo não conciliado exatamente com cadastro postal; não inferimos equivalência.','muted');
+        const l=el(a,'div',null,'source-links');link(l,x.dossier.pdf,'Minuta oficial');link(l,'propostas.html','Ver dossiê',true);
+      }
+    }
+    const s=get('geo-source');link(s,d.geo.source,'Cadastro oficial de logradouros – Prefeitura (2026)');
+    el(s,'span',' · Atribuição: Secretaria Municipal de Ciência e Tecnologia.');
+    q.addEventListener('input',render);render();
+  }
+  function finance(d){
+    const years=d.payroll.years;
+    const n=years.reduce((a,y)=>a+y.months.length,0),rows=years.reduce((a,y)=>a+y.rows,0);
+    const max=years.at(-1);
+    get('fin-months').textContent=fmt(n);get('fin-rows').textContent=fmt(rows);
+    get('fin-last').textContent=String(max.months.at(-1)).padStart(2,'0')+'/'+max.year;
+    const cal=get('fin-calendar'),names=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+    for(const y of years){
+      const a=el(cal,'section',null,'calendar-year');el(a,'h3',y.year+' · '+y.months.length+' de 12 competências');const months=el(a,'div',null,'months');
+      names.forEach((name,i)=>{const yes=y.months.includes(i+1);const m=el(months,'span',name+(yes?' ✓':''),'month'+(yes?' found':''));m.setAttribute('aria-label',name+' '+y.year+': '+(yes?'referência localizada':'não identificada'));m.title=yes?'Referência localizada':'Referência não identificada';});
+      el(a,'p',fmt(y.rows)+' registros pessoa-competência · Identidade: '+y.identity_status);
+      link(a,y.evidence,'Execução de auditoria');
+      const details=el(a,'details');el(details,'summary','Hash do CSV');el(details,'p','SHA-256: '+y.sha256,'hash');
+    }
+    get('fin-status').textContent='Atualização da evidência: '+date(d.checked)+'. O calendário não cobre exercícios futuros.';
+  }
+  function transpar(d){
+    const b=get('doe-summary');for(const y of d.gazette.years){const p=el(b,'p');el(p,'strong',fmt(y.entries)+' entradas — '+y.year+' · ');link(p,y.source,'Consultar índice anual')}
+    link(b,d.gazette.run,'Execução de inventário');
+  }
+  window.RadarPreview={data,el,link,date,dossier,norm,navPerson};
+  const target=[['home-doe',home],['doc-results',docs],['geo-labels',geo],['fin-calendar',finance],['doe-summary',transpar]].find(([id])=>get(id));
+  if(target)data().then(target[1]).catch(()=>{const selected=['home-status','doc-status','geo-status','fin-status','doe-summary'].find(id=>get(id));if(selected)get(selected).textContent='Evidência temporariamente indisponível. Consulte os documentos oficiais.'});
+})();
