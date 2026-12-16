@@ -62,3 +62,6 @@ Criado módulo collector/payroll_history.py e workflow independente, limitado a 
 
 ### Primeiro teste real do histórico
 [Execução 49713828162](https://github.com/traderwagnerbonelli/RadarTere/actions/runs/49713828162): testes aprovados; Chromium instalado após erro transitório de download. A navegação alcançou o seletor público de exercício, mas o primeiro elemento localizado era oculto (cmbExercicio_DDD_L_LBI-1). Não houve consulta nem exportação de janeiro/2025. Ajustado seletor para opções efetivamente visíveis, registrando apenas rótulos de exercício/mês. Prévia [49713828243](https://github.com/traderwagnerbonelli/RadarTere/actions/runs/49713828243) passou em 32 testes; sem novos valores financeiros publicados.
+
+### Segundo teste real do histórico
+[Execução 49714099305](https://github.com/traderwagnerbonelli/RadarTere/actions/runs/49714099305): opções visíveis de exercício confirmadas — 2020 a 2027, incluindo 2025. Após selecionar 2025, leitura imediata do campo não confirmou a alteração; consulta/exportação não executadas. Novo ajuste aguarda até 20 segundos o valor solicitado no controle público, sem repetir clique ou contornar controles. Prévia [49714099238](https://github.com/traderwagnerbonelli/RadarTere/actions/runs/49714099238) concluída com sucesso.

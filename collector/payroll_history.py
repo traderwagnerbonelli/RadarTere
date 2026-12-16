@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 import re
+import time
 import csv
 import io
 from collections import Counter
@@ -75,9 +76,21 @@ def select_combo(scope, prefix, desired):
     if len(matches)!=1:
         raise ValueError("Opção pública não identificada: "+prefix)
     matches[0].click()
-    field.wait_for(state="visible",timeout=20000)
-    if norm(field.input_value())!=norm(desired):
-        raise ValueError("Seleção não confirmada: "+prefix)
+    # DevExpress may repaint the form asynchronously after option selection.
+    from playwright.sync_api import TimeoutError as PlaywrightTimeout
+    deadline=time.monotonic()+20
+    last=None
+    while time.monotonic()<deadline:
+        try:
+            last=field.input_value(timeout=2000)
+            if norm(last)==norm(desired):
+                print(json.dumps({"selector":prefix,"selected":last},ensure_ascii=False))
+                return
+        except PlaywrightTimeout:
+            pass
+        time.sleep(0.5)
+    print(json.dumps({"selector":prefix,"observed_value":last},ensure_ascii=False))
+    raise ValueError("Seleção não confirmada: "+prefix)
 
 def collect(competence):
     year,month=parse_competence(competence)
