@@ -1,0 +1,43 @@
+name: Atualizar diagnóstico mensal da folha
+on:
+  workflow_dispatch:
+  schedule:
+    # Dia 20, 03:00 em Brasília (06:00 UTC), para dar tempo à publicação oficial.
+    - cron: '0 6 20 * *'
+permissions:
+  contents: read
+concurrency:
+  group: payroll-history
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
+      - run: pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - name: Coleta anual do exercício e revisão de dezembro em janeiro
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p diagnostics
+          year=$(TZ=America/Sao_Paulo date +%Y)
+          month=$(TZ=America/Sao_Paulo date +%m)
+          python -m collector.payroll_history "${year}-01" | tee "diagnostics/payroll-${year}.jsonl"
+          if [ "$month" = "01" ] && [ "$year" -gt 2025 ]; then
+            sleep 20
+            prior=$((year-1))
+            python -m collector.payroll_history "${prior}-01" | tee "diagnostics/payroll-${prior}.jsonl"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: payroll-audit-${{ github.run_id }}
+          path: diagnostics/
+          retention-days: 90
+          if-no-files-found: error
