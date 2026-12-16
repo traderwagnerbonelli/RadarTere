@@ -5,14 +5,48 @@ import re
 import unicodedata
 from pathlib import Path
 from urllib.parse import urlsplit
-from playwright.sync_api import sync_playwright
+from collections import Counter
 
 URL="https://contabilidadeteresopolis.oppcloud.com.br/transparenciacamara/?AcessoIndividual=LnkServidores"
 HOST=urlsplit(URL).hostname
 def norm(s):
     return "".join(c for c in unicodedata.normalize("NFD",s.strip().lower()) if not unicodedata.combining(c))
 
+def inspect_export(data, visible_rows):
+    """Reconcile visible identities against the export; never return names or IDs."""
+    required={"CARGO","NOME","REFERENCIA_NOME","DIVISAO","ID","PROVENTOS","DESCONTOS"}
+    if not isinstance(data,list) or not data or any(not isinstance(x,dict) or not required.issubset(x) for x in data):
+        raise ValueError("Unexpected payroll JSON schema")
+    if any(not isinstance(x["CARGO"],str) for x in data):
+        raise ValueError("Invalid cargo field")
+    selected=[x for x in data if norm(x["CARGO"])=="vereador"]
+    def key(values):
+        if any(not isinstance(v,str) or not v.strip() for v in values):
+            raise ValueError("Invalid identity or reference field")
+        return tuple(norm(v) for v in values)
+    expected=Counter(key([r[0],r[1],r[3]]) for r in visible_rows)
+    actual=Counter(key([r["REFERENCIA_NOME"],r["NOME"],r["DIVISAO"]]) for r in selected)
+    ids=[r["ID"] for r in selected]
+    if any(type(i) not in (str,int) or not str(i).strip() for i in ids):
+        raise ValueError("Invalid internal ID")
+    match=sum((expected & actual).values())
+    return {
+        "export_rows":len(data),
+        "exact_cargo_rows":len(selected),
+        "other_cargo_rows":len(data)-len(selected),
+        "visible_rows":sum(expected.values()),
+        "visible_rows_matched":match,
+        "visible_subset_reconciled":bool(expected) and not (expected-actual),
+        "monthly_reference_rows":sum(norm(r["REFERENCIA_NOME"])=="folha mensal - novembro" for r in selected),
+        "official_division_rows":sum(norm(r["DIVISAO"])=="camara municipal de teresopolis" for r in selected),
+        "unique_ids":len(set(str(i) for i in ids)),
+        "proventos_types":sorted({type(r["PROVENTOS"]).__name__ for r in selected}),
+        "descontos_types":sorted({type(r["DESCONTOS"]).__name__ for r in selected}),
+        "validated_for_publication":False,
+    }
+
 def main():
+    from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
         browser=p.chromium.launch(headless=True)
         page=browser.new_page(accept_downloads=True)
@@ -80,7 +114,18 @@ def main():
         elif isinstance(data,dict):
             summary["root_field_count"]=len(data)
         print(json.dumps(summary,ensure_ascii=False))
-        download.delete()
-        browser.close()
+        try:
+            result=inspect_export(data,rows)
+            print(json.dumps({"export_reconciliation":result},ensure_ascii=False))
+            if not result["visible_subset_reconciled"]:
+                raise ValueError("Visible rows not reconciled with official export")
+            # Inspect only controls and pagination labels; no personal rows.
+            pager=frame.locator("[id^='gridPessoal_DXPager'], [id^='gridPessoal_DX-Pager']").evaluate_all("""els=>els.filter(e=>e.getClientRects().length).map(e=>({id:e.id,tag:e.tagName,title:e.title||null})).slice(0,40)""")
+            print(json.dumps({"pagination_controls":pager},ensure_ascii=False))
+            buttons=frame.locator("[id^='btnExportar']").evaluate_all("""els=>els.filter(e=>e.getClientRects().length).map(e=>({id:e.id,title:e.title||null})).slice(0,30)""")
+            print(json.dumps({"export_controls":buttons},ensure_ascii=False))
+        finally:
+            download.delete()
+            browser.close()
 if __name__=="__main__":
     main()
