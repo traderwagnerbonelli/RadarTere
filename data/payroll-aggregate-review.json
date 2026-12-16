@@ -1,0 +1,147 @@
+{
+  "scope": "Revisão interna de salário-base em folha mensal, não remuneração efetivamente paga. Não é total completo da legislatura.",
+  "validated_for_publication": false,
+  "independent_document_audit": false,
+  "source": "https://contabilidadeteresopolis.oppcloud.com.br/transparenciacamara/?AcessoIndividual=LnkServidores",
+  "years": [
+    {
+      "year": "2025",
+      "sha256": "3560b877996e08c878a282b00f913939260b76ad04e39f75cf247cac9cb0fc81",
+      "run": "https://github.com/traderwagnerbonelli/RadarTere/actions/runs/49714949181",
+      "job": "153144293515",
+      "monthly": [
+        {
+          "competence": "2025-01",
+          "records": null,
+          "base_total_cents": null
+        },
+        {
+          "competence": "2025-02",
+          "records": 21,
+          "base_total_cents": 18939900
+        },
+        {
+          "competence": "2025-03",
+          "records": 21,
+          "base_total_cents": 18939900
+        },
+        {
+          "competence": "2025-04",
+          "records": 21,
+          "base_total_cents": 18939900
+        },
+        {
+          "competence": "2025-05",
+          "records": 21,
+          "base_total_cents": 18939900
+        },
+        {
+          "competence": "2025-06",
+          "records": 21,
+          "base_total_cents": 18939900
+        },
+        {
+          "competence": "2025-07",
+          "records": 21,
+          "base_total_cents": 18939900
+        },
+        {
+          "competence": "2025-08",
+          "records": 21,
+          "base_total_cents": 18729457
+        },
+        {
+          "competence": "2025-09",
+          "records": 21,
+          "base_total_cents": 18939900
+        },
+        {
+          "competence": "2025-10",
+          "records": 21,
+          "base_total_cents": 18939900
+        },
+        {
+          "competence": "2025-11",
+          "records": 21,
+          "base_total_cents": 18939900
+        },
+        {
+          "competence": "2025-12",
+          "records": 21,
+          "base_total_cents": 18939900
+        }
+      ],
+      "partial_base_total_cents": 208128457
+    },
+    {
+      "year": "2026",
+      "sha256": "ff1000fbbe6cc5e84e85d85a08b8467f6adfafe5ce75f6f157f1a0e30a9c833c",
+      "run": "https://github.com/traderwagnerbonelli/RadarTere/actions/runs/49715642660",
+      "job": "153146560500",
+      "monthly": [
+        {
+          "competence": "2026-01",
+          "records": 21,
+          "base_total_cents": 18939900
+        },
+        {
+          "competence": "2026-02",
+          "records": 21,
+          "base_total_cents": 18939900
+        },
+        {
+          "competence": "2026-03",
+          "records": 21,
+          "base_total_cents": 18939900
+        },
+        {
+          "competence": "2026-04",
+          "records": 21,
+          "base_total_cents": 18939900
+        },
+        {
+          "competence": "2026-05",
+          "records": 21,
+          "base_total_cents": 18939900
+        },
+        {
+          "competence": "2026-06",
+          "records": 21,
+          "base_total_cents": 18939900
+        },
+        {
+          "competence": "2026-07",
+          "records": 21,
+          "base_total_cents": 18939900
+        },
+        {
+          "competence": "2026-08",
+          "records": 21,
+          "base_total_cents": 18939900
+        },
+        {
+          "competence": "2026-09",
+          "records": 21,
+          "base_total_cents": 18939900
+        },
+        {
+          "competence": "2026-10",
+          "records": 21,
+          "base_total_cents": 18939900
+        },
+        {
+          "competence": "2026-11",
+          "records": 21,
+          "base_total_cents": 18939900
+        },
+        {
+          "competence": "2026-12",
+          "records": null,
+          "base_total_cents": null
+        }
+      ],
+      "partial_base_total_cents": 208338900
+    }
+  ],
+  "partial_base_total_cents": 416467357
+}

@@ -1,8 +1,8 @@
 'use strict';
 (async()=>{
   const api=window.RadarPreview,get=id=>document.getElementById(id),wanted=new URLSearchParams(location.search).get('id');
-  const {el,link,date,dossier,sessionCard}=api;
-  const status=get('status'),profile=get('profile'),activities=get('activities'),mandates=get('mandates'),localities=get('localities'),mentions=get('session-mentions');
+  const {el,link,date,dossier,sessionCard,newsCard}=api;
+  const status=get('status'),profile=get('profile'),activities=get('activities'),mandates=get('mandates'),localities=get('localities'),mentions=get('session-mentions'),news=get('profile-news');
   try{
     const res=await fetch('data/vereadores.json?v=06',{cache:'no-store'});if(!res.ok)throw Error();
     const roster=await res.json(),p=roster.records.find(x=>new URL(x.profile_url).pathname.split('/').filter(Boolean).pop()===wanted);
@@ -22,7 +22,7 @@
       link(card,historical.source,'Notícia institucional da posse');
     }
     el(card,'p','Presença e votação nominal: não validadas.');
-    if(!d){[mandates,activities,localities,mentions].forEach(x=>el(x,'p','Evidência temporariamente indisponível.'));return}
+    if(!d){[mandates,activities,localities,mentions,news].forEach(x=>el(x,'p','Evidência temporariamente indisponível.'));return}
     const people=Object.fromEntries(d.people.map(x=>[x.id,x.name]));
     const ev=d.mandate_events.filter(x=>x.person_ids.includes(wanted)||x.related_id===wanted).sort((a,b)=>a.date.localeCompare(b.date));
     if(!ev.length)el(mandates,'p','Não há evento específico nesta amostra. Não implica ausência de exercício.');
@@ -40,6 +40,9 @@
       if(items.length){found+=items.length;sessionCard(mentions,s,items)}
     }
     if(!found)el(mentions,'p','Nenhuma manifestação identificada nesta amostra. Não comprova ausência de participação.');
+    const reports=d.news_records.filter(r=>r.person?.id===wanted);
+    if(!reports.length)el(news,'p','Nenhum registro atribuído nesta amostra de notícias, sem inferir ausência de atividade.');
+    reports.forEach(r=>newsCard(news,r));
     const docs=d.dossiers.filter(x=>x.authors.some(a=>a.id===wanted));
     if(!docs.length){el(activities,'p','Nenhum dossiê associado nesta amostra. Isso não significa ausência de atividade parlamentar.');el(localities,'p','Nenhuma referência territorial associada nesta amostra.');}
     for(const doc of docs){

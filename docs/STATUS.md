@@ -18,3 +18,10 @@
 ## Avanço da prévia v0.8 — 16/12/2026
 - Triagem do primeiro trimestre de 2025: 37 PDFs, 57 páginas, uma página candidata revisada. Pauta de 21/01/2025 com quatro proposições, três do Executivo e uma da Mesa Diretora, cruzada com notícia posterior de aprovação; três manifestações associadas a fichas, não como autorias, frequência ou votos. A triagem do restante do índice foi iniciada.
 - Folha de 2025: CSV recuperado via interface pública, hash idêntico à exportação anterior. Todos os 231 registros de fevereiro a dezembro conciliados nominalmente, sem conflitos/ambiguidades; junto aos 231 conciliados em 2026, são 462 registros pessoa-competência, não pessoas distintas. Publicada somente a cobertura agregada. Auditoria de exercício e pagamento efetivo pendente; sem valores públicos.
+
+
+## 16/12/2026 — v0.9
+
+- Triagem automatizada integral do catálogo de 185 PDFs (229 páginas, três páginas candidatas, sem falhas), com manifesto verificável por edição. Não equivale à cobertura integral de atividades parlamentares.
+- Oito referências numeradas de duas notícias da Câmara, isoladas da base primária; duas menções ao Alto sem contagem de pedidos.
+- Revisão agregada financeira fora de `site/`: 22 competências coletadas, 462 registros, soma parcial em centavos; janeiro/2025 e dezembro/2026 sem referência identificada. Auditoria independente e publicação de valores seguem bloqueadas.

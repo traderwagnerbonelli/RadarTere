@@ -9,3 +9,7 @@ A [coleta de links WordPress](https://github.com/traderwagnerbonelli/RadarTere/a
 - [Nota de esclarecimento de Comissão de Saúde](https://camarateresopolis.com.br/wp-content/uploads/2025/03/Nota-de-esclarecimento-Comissao-de-Saude-27-03-25pdf.pdf) (documento de comunicação institucional, não classificado como proposição).
 
 O índice WordPress está funcional para publicações institucionais, não é API de processo legislativo. O repositório de atos da Prefeitura foi localizado, mas o catálogo interativo retornou erro HTTP2 na tentativa de consulta; nenhum endpoint legislativo adicional confirmado. Nenhum registro novo foi publicado na prévia.
+
+## Referências numeradas em notícias oficiais (v0.9)
+
+Foram revisadas as notícias institucionais de [03/03/2026](https://camarateresopolis.com.br/camara-de-teresopolis-aprova-reajuste-salarial-dos-servidores-e-debate-educacao-saude-e-obras/) e [28/04/2026](https://camarateresopolis.com.br/camara-aprova-por-unanimidade-revogacao-da-lei-dos-20-andares-e-celebra-chegada-da-radioterapia-a-teresopolis/). Oito referências numeradas ficam em coleção separada: cinco atribuições expressas de autoria parlamentar, uma apresentação por Hygor Faraco (não inferir autoria), uma iniciativa do Executivo e uma sem autoria indicada. Duas referências mencionam Alto, sem contabilizá-las como pedidos. Aprovação relatada não comprova votação nominal, sanção ou vigência. A coleção não alimenta rankings, totais certificados nem a base de proposições primárias.

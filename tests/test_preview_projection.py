@@ -53,3 +53,13 @@ class PreviewProjectionTest(unittest.TestCase):
         self.assertFalse(d["validated_for_publication"])
         self.assertFalse(d["tenure_audit_complete"])
         self.assertIn("231 registros conciliados",project()["payroll"]["years"][0]["identity_status"])
+
+    def test_news_scope(self):
+        records=project()["news_records"]
+        self.assertEqual(len(records),8)
+        self.assertEqual(sum(r["role"]=="vereador" for r in records),5)
+        self.assertEqual(sum("Alto" in r["localities"] for r in records),2)
+        by_id={r["id"]:r for r in records}
+        self.assertEqual(by_id["PL-022-2026"]["role"],"apresentador")
+        self.assertIsNone(by_id["PL-076-2026"]["person"])
+        self.assertTrue(all("vote" not in r and "attendance" not in r for r in records))

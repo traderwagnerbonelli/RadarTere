@@ -1,0 +1,89 @@
+{
+  "scope": "Referências numeradas em notícias institucionais oficiais, não documentos primários. O status é o relatado na data da notícia; não comprova votação nominal, sanção ou vigência.",
+  "records": [
+    {
+      "id": "PL-010-2026",
+      "title": "Revisão anual dos servidores municipais",
+      "date": "2026-03-03",
+      "role": "executivo",
+      "person": null,
+      "status": "aprovação noticiada",
+      "localities": [],
+      "source": "https://camarateresopolis.com.br/camara-de-teresopolis-aprova-reajuste-salarial-dos-servidores-e-debate-educacao-saude-e-obras/"
+    },
+    {
+      "id": "PL-017-2026",
+      "title": "Informações em eventos realizados com recursos públicos",
+      "date": "2026-03-03",
+      "role": "vereador",
+      "person": "professora-amanda",
+      "status": "apresentação noticiada",
+      "localities": [],
+      "source": "https://camarateresopolis.com.br/camara-de-teresopolis-aprova-reajuste-salarial-dos-servidores-e-debate-educacao-saude-e-obras/"
+    },
+    {
+      "id": "PL-018-2026",
+      "title": "Diagnóstico da estrutura salarial dos servidores",
+      "date": "2026-03-03",
+      "role": "vereador",
+      "person": "professora-amanda",
+      "status": "apresentação noticiada",
+      "localities": [],
+      "source": "https://camarateresopolis.com.br/camara-de-teresopolis-aprova-reajuste-salarial-dos-servidores-e-debate-educacao-saude-e-obras/"
+    },
+    {
+      "id": "PL-022-2026",
+      "title": "Programa de conhecimento do patrimônio municipal",
+      "date": "2026-03-03",
+      "role": "apresentador",
+      "person": "hygor-faraco",
+      "status": "apresentação noticiada",
+      "localities": [],
+      "source": "https://camarateresopolis.com.br/camara-de-teresopolis-aprova-reajuste-salarial-dos-servidores-e-debate-educacao-saude-e-obras/"
+    },
+    {
+      "id": "PLC-007-2026",
+      "title": "Proposta de revogação da LC 351/2025",
+      "date": "2026-04-28",
+      "role": "vereador",
+      "person": "mauricio-lopes",
+      "status": "aprovação noticiada",
+      "localities": [
+        "Alto"
+      ],
+      "source": "https://camarateresopolis.com.br/camara-aprova-por-unanimidade-revogacao-da-lei-dos-20-andares-e-celebra-chegada-da-radioterapia-a-teresopolis/"
+    },
+    {
+      "id": "PL-074-2026",
+      "title": "Prioridade de atendimento em saúde para responsáveis por crianças atípicas",
+      "date": "2026-04-28",
+      "role": "vereador",
+      "person": "luciano-santos",
+      "status": "aprovação noticiada",
+      "localities": [],
+      "source": "https://camarateresopolis.com.br/camara-aprova-por-unanimidade-revogacao-da-lei-dos-20-andares-e-celebra-chegada-da-radioterapia-a-teresopolis/"
+    },
+    {
+      "id": "PL-075-2026",
+      "title": "Campanha municipal Abril Verde",
+      "date": "2026-04-28",
+      "role": "vereador",
+      "person": "paulinho-nogueira",
+      "status": "aprovação noticiada",
+      "localities": [],
+      "source": "https://camarateresopolis.com.br/camara-aprova-por-unanimidade-revogacao-da-lei-dos-20-andares-e-celebra-chegada-da-radioterapia-a-teresopolis/"
+    },
+    {
+      "id": "PL-076-2026",
+      "title": "Inclusão de trecho de rua no polo gastronômico",
+      "date": "2026-04-28",
+      "role": "não informado",
+      "person": null,
+      "status": "aprovação noticiada",
+      "localities": [
+        "Alto"
+      ],
+      "source": "https://camarateresopolis.com.br/camara-aprova-por-unanimidade-revogacao-da-lei-dos-20-andares-e-celebra-chegada-da-radioterapia-a-teresopolis/"
+    }
+  ]
+}

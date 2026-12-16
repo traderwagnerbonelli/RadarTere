@@ -12,7 +12,7 @@
     const a=el(parent,'a',label);a.href=u.href;return a;
   }
   function navPerson(parent,p){return link(parent,'ficha.html?id='+encodeURIComponent(p.id),p.name,true)}
-  const data=()=>fetch('data/preview-evidence.json?v=08',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Dados indisponíveis');return r.json()});
+  const data=()=>fetch('data/preview-evidence.json?v=09',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Dados indisponíveis');return r.json()});
   function dossier(parent,d){
     const a=el(parent,'article',null,'card');
     el(a,'span',d.type,'eyebrow');el(a,'h2',d.id+' — '+d.title);
@@ -44,6 +44,16 @@
     const details=el(a,'details');el(details,'summary','Hash da pauta');el(details,'p','SHA-256: '+s.agenda_sha256,'hash');
     return a;
   }
+  function newsCard(parent,r){
+    const a=el(parent,'article',null,'card');
+    el(a,'span','Notícia institucional · '+date(r.date),'eyebrow');el(a,'h3',r.id+' — '+r.title);
+    const role={executivo:'Autoria informada: Poder Executivo',vereador:'Autoria informada na notícia: ',apresentador:'Apresentação atribuída na notícia: ','não informado':'Autoria não identificada na notícia'};
+    const p=el(a,'p',role[r.role]);if(r.person)navPerson(p,r.person);
+    el(a,'p',r.status.charAt(0).toUpperCase()+r.status.slice(1));
+    if(r.localities.length)el(a,'p','Localidade citada: '+r.localities.join(', '));
+    el(a,'p','Relato institucional, sem íntegra, ata nominal ou comprovação de sanção/vigência nesta amostra.','muted');
+    link(a,r.source,'Notícia oficial da Câmara');return a;
+  }
   function home(d){
     get('home-doe').textContent=fmt(d.gazette.years.reduce((n,y)=>n+y.entries,0));
     get('home-months').textContent=fmt(d.payroll.years.reduce((n,y)=>n+y.months.length,0));
@@ -64,6 +74,10 @@
         count+=items.length;if(items.length)sessionCard(out,s,items);
       }
       get('session-status').textContent=count+' proposição(ões) de pauta nesta amostra; não é total de produtividade.';
+      const news=get('news-results');news.replaceChildren();
+      const reports=d.news_records.filter(r=>norm([r.id,r.title,r.person?.name,r.role,r.date,date(r.date),...r.localities].join(' ')).includes(norm(q.value)));
+      get('news-status').textContent=reports.length+' referência(s) numerada(s) em notícias; não é total de proposições.';
+      reports.forEach(r=>newsCard(news,r));
     }
     q.addEventListener('input',render);render();
   }
@@ -76,6 +90,10 @@
       rows.forEach(x=>el(labels,'span',x,'label'));
       const local=d.dossiers.flatMap(x=>x.localities.filter(l=>norm(l.label).includes(norm(q.value))).map(l=>({dossier:x,loc:l})));
       get('geo-dossier-status').textContent=local.length?local.length+' referência(s) de abrangência territorial na amostra.':'Nenhuma referência territorial nesta amostra. Não implica ausência de pedido.';
+      const news=get('geo-news');news.replaceChildren();
+      const reports=d.news_records.filter(r=>r.localities.some(l=>norm(l).includes(norm(q.value))));
+      get('geo-news-status').textContent=reports.length+' referência(s) em notícias institucionais, não pedidos de obras.';
+      reports.forEach(r=>newsCard(news,r));
       for(const x of local){
         const a=el(results,'article',null,'card');el(a,'h3',x.loc.label);el(a,'p',x.dossier.id+' — '+x.dossier.title+' · '+x.loc.group);
         el(a,'p',x.loc.postal_match?'Rótulo conciliado exatamente com cadastro postal após normalização.':'Rótulo não conciliado exatamente com cadastro postal; não inferimos equivalência.','muted');
@@ -106,7 +124,7 @@
     const b=get('doe-summary');for(const y of d.gazette.years){const p=el(b,'p');el(p,'strong',fmt(y.entries)+' entradas — '+y.year+' · ');link(p,y.source,'Consultar índice anual')}
     link(b,d.gazette.run,'Execução de inventário');
   }
-  window.RadarPreview={data,el,link,date,dossier,norm,navPerson,sessionCard};
+  window.RadarPreview={data,el,link,date,dossier,norm,navPerson,sessionCard,newsCard};
   const target=[['home-doe',home],['doc-results',docs],['geo-labels',geo],['fin-calendar',finance],['doe-summary',transpar]].find(([id])=>get(id));
   if(target)data().then(target[1]).catch(()=>{const selected=['home-status','doc-status','geo-status','fin-status','doe-summary'].find(id=>get(id));if(selected)get(selected).textContent='Evidência temporariamente indisponível. Consulte os documentos oficiais.'});
 })();

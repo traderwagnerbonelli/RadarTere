@@ -68,6 +68,24 @@ def session_projection(root, people):
             "convocation_news":url(s["convocation_news"],CAM),"run":run_url(s["run"]),"items":items,
             "limit":"Pauta oficial e aprovação relatada em notícia institucional. Não há ata nominal ou íntegra das proposições nesta amostra. Manifestações noticiadas não são autoria, presença certificada ou voto nominal."}
 
+# Vínculos verificados nas notícias oficiais de 03/03 e 28/04/2026.
+NEWS_RULES={"PL-010-2026":["2026-03-03","executivo",None,"aprovação noticiada",[]],"PL-017-2026":["2026-03-03","vereador","professora-amanda","apresentação noticiada",[]],"PL-018-2026":["2026-03-03","vereador","professora-amanda","apresentação noticiada",[]],"PL-022-2026":["2026-03-03","apresentador","hygor-faraco","apresentação noticiada",[]],"PLC-007-2026":["2026-04-28","vereador","mauricio-lopes","aprovação noticiada",["Alto"]],"PL-074-2026":["2026-04-28","vereador","luciano-santos","aprovação noticiada",[]],"PL-075-2026":["2026-04-28","vereador","paulinho-nogueira","aprovação noticiada",[]],"PL-076-2026":["2026-04-28","não informado",None,"aprovação noticiada",["Alto"]]}
+NEWS_SOURCES={"2026-03-03":"https://camarateresopolis.com.br/camara-de-teresopolis-aprova-reajuste-salarial-dos-servidores-e-debate-educacao-saude-e-obras/","2026-04-28":"https://camarateresopolis.com.br/camara-aprova-por-unanimidade-revogacao-da-lei-dos-20-andares-e-celebra-chegada-da-radioterapia-a-teresopolis/"}
+def news_projection(root,people):
+    raw=read(root,"data/legislative-news-evidence-2026.json")
+    rows=[]
+    for r in raw["records"]:
+        if r["id"] not in NEWS_RULES or [r["date"],r["role"],r["person"],r["status"],r["localities"]]!=NEWS_RULES[r["id"]]:
+            raise ValueError("Relato fora do escopo revisado")
+        if r["source"]!=NEWS_SOURCES[r["date"]]:
+            raise ValueError("Notícia divergente")
+        rows.append({"id":r["id"],"title":r["title"],"date":r["date"],"role":r["role"],
+                     "person":{"id":r["person"],"name":people[r["person"]]} if r["person"] else None,
+                     "status":r["status"],"localities":r["localities"],"source":url(r["source"],CAM)})
+    if len(rows)!=len(NEWS_RULES) or {r["id"] for r in rows}!=set(NEWS_RULES):
+        raise ValueError("Relatos ausentes ou duplicados")
+    return rows
+
 def project(root=ROOT):
     roster=read(root,"site/data/vereadores.json")["records"]
     people={ident(r["profile_url"]):r["name"] for r in roster}
@@ -141,7 +159,7 @@ def project(root=ROOT):
     return {"checked":"2026-12-16","people":[{"id":i,"name":n} for i,n in people.items()],
             "historical_profile":{"id":"vereador-toto-online","name":"Totó Online",
                                   "source":"https://camarateresopolis.com.br/toto-online-assume-mandato-na-camara-de-teresopolis-em-sessao-com-criticas-a-enel-e-fiscalizacao-de-rodovias/"},
-            "mandate_events":events,"dossiers":[dossier],"sessions":[session_projection(root,people)],
+            "mandate_events":events,"dossiers":[dossier],"sessions":[session_projection(root,people)],"news_records":news_projection(root,people),
             "geo":{"labels":labels,"rows":geo["csv"]["rows"],"blank":geo["csv"]["blank_bairro"],
                    "source":url(geo["catalog"],GEO),"resource":url(geo["csv"]["url"],GEO),"sha256":geo["csv"]["sha256"],
                    "cep_inconsistency":geo["csv"]["cep_localidade_inconsistency"],"scope":"Rótulos postais, não limites oficiais nem pedidos."},
