@@ -128,7 +128,7 @@ def collect(competence):
             if len(frames)!=1:
                 raise ValueError("Quadro público não identificado")
             frame=frames[0]
-            select_combo(frame,"cmbMes",month)
+            # The annual monthly mode disables the month selector; do not change it.
             frame.locator("#rbListagemServidoresAtivos").check()
             frame.locator("#rbTipoRefMensal").check()
             frame.locator("#btnPesquisar").click(timeout=20000)
@@ -136,14 +136,14 @@ def collect(competence):
             def verify():
                 if norm(page.locator("#cmbEntidadeContabil_I").input_value())!=ENTITY or page.locator("#cmbExercicio_I").input_value()!=year:
                     raise ValueError("Entidade ou exercício mudou")
-                if norm(frame.locator("#cmbMes_I").input_value())!=norm(month) or not frame.locator("#rbTipoRefMensal").is_checked() or not frame.locator("#rbListagemServidoresAtivos").is_checked():
+                if not frame.locator("#rbTipoRefMensal").is_checked() or not frame.locator("#rbListagemServidoresAtivos").is_checked():
                     raise ValueError("Filtros públicos divergentes")
             verify()
             # Monthly radio requests the full year, not a single month.
             title=frame.get_by_text(re.compile(r"^Servidores Ativos\s*-\s*Folhas Mensais de "+year+r"$",re.I))
             if title.count()!=1 or not title.is_visible():
                 raise ValueError("Título da consulta anual não confirmado")
-            print(json.dumps({"competence":competence,"entity_confirmed":True,"period_confirmed":True,"yearly_monthly_title_confirmed":True}))
+            print(json.dumps({"competence":competence,"entity_confirmed":True,"year_confirmed":True,"yearly_monthly_title_confirmed":True}))
             headers=frame.locator("[id^='gridPessoal_DX-GST-col']").evaluate_all("""els=>els.map(e=>({id:e.id,label:e.innerText.trim(),index:e.cellIndex}))""")
             for name,index in (("referencia",0),("nome",1),("cargo",2),("divisao",3)):
                 if sum(norm(h["label"])==name and h["index"]==index for h in headers)!=1:
