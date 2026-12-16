@@ -116,9 +116,20 @@ def collect(competence):
         browser=p.chromium.launch(headless=True)
         try:
             page=browser.new_page(accept_downloads=True)
-            page.goto(SOURCE,wait_until="domcontentloaded",timeout=60000)
+            response=page.goto(SOURCE,wait_until="domcontentloaded",timeout=60000)
+            print(json.dumps({"portal_http_status":response.status if response else None,
+                "official_host":urlsplit(page.url).hostname==HOST}))
+            if response is None or response.status!=200 or urlsplit(page.url).hostname!=HOST:
+                raise ValueError("Resposta do portal não confirmada; nenhuma consulta")
             page.wait_for_timeout(8000)
-            if norm(page.locator("#cmbEntidadeContabil_I").input_value())!=ENTITY:
+            entity_field=page.locator("#cmbEntidadeContabil_I")
+            try:
+                entity_field.wait_for(state="visible",timeout=45000)
+            except Exception:
+                # Diagnostic only: do not print body, credentials, or retry around a denial.
+                print(json.dumps({"entity_control_visible":False,"portal_title":page.title()[:100]}))
+                raise
+            if norm(entity_field.input_value())!=ENTITY:
                 raise ValueError("Entidade inicial divergente")
             select_combo(page,"cmbExercicio",year)
             page.wait_for_timeout(8000)
