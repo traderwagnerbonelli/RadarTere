@@ -97,6 +97,11 @@ def notes_projection(root,people):
         raise ValueError("Referências ausentes ou duplicadas")
     return results
 
+NEWS_SOURCES["2025-06-24"]="https://camarateresopolis.com.br/camara-de-teresopolis-aprova-emprestimo-para-quitacao-de-precatorios-e-alivio-fiscal/"
+NEWS_RULES["PLC-018-2025"]=["2025-06-24","executivo",None,"aprovação noticiada",[]]
+# Eventos posteriores explícitos, sem inferir situação jurídica ou apagar a primeira fonte.
+FOLLOWUP_RULES={"PL-022-2026":[{"date":"2026-03-24","status":"aprovação noticiada","role":"vereador","person":"hygor-faraco","source":NEWS_SOURCES["2026-03-24"]}]}
+
 def news_projection(root,people):
     raw=read(root,"data/legislative-news-evidence-2026.json")
     rows=[]
@@ -105,9 +110,21 @@ def news_projection(root,people):
             raise ValueError("Relato fora do escopo revisado")
         if r["source"]!=NEWS_SOURCES[r["date"]]:
             raise ValueError("Notícia divergente")
+        followups=r.get("followups",[])
+        if followups!=FOLLOWUP_RULES.get(r["id"],[]):
+            raise ValueError("Eventos posteriores fora do escopo revisado")
+        previous=r["date"]
+        timeline=[]
+        for event in [{"date":r["date"],"status":r["status"],"role":r["role"],"person":r["person"],"source":r["source"]},*followups]:
+            if event["date"]<previous or event["source"]!=NEWS_SOURCES[event["date"]]:
+                raise ValueError("Cronologia ou fonte divergente")
+            previous=event["date"]
+            timeline.append({"date":event["date"],"status":event["status"],"role":event["role"],
+                             "person":{"id":event["person"],"name":people[event["person"]]} if event["person"] else None,
+                             "source":url(event["source"],CAM)})
         rows.append({"id":r["id"],"title":r["title"],"date":r["date"],"role":r["role"],
                      "person":{"id":r["person"],"name":people[r["person"]]} if r["person"] else None,
-                     "status":r["status"],"localities":r["localities"],"source":url(r["source"],CAM)})
+                     "status":r["status"],"localities":r["localities"],"source":url(r["source"],CAM),"timeline":timeline})
     if len(rows)!=len(NEWS_RULES) or {r["id"] for r in rows}!=set(NEWS_RULES):
         raise ValueError("Relatos ausentes ou duplicados")
     return rows

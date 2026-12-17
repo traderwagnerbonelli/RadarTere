@@ -5,7 +5,7 @@
 | Verificar | Critério |
 |---|---|
 | Cadastro e ficha | Abrir perfil institucional; conferir nome, foto, partido, fonte e histórico datado. |
-| Proposições | Buscar 197, 001, Amanda e Alto; conferir origem e diferença entre minuta, pauta e notícia. |
+| Proposições | Buscar 197, 001, 022, Amanda e Alto; conferir origem e diferença entre minuta, pauta e notícia. No PL-022/2026, conferir duas etapas com fontes individuais e uma única identificação numérica. |
 | Bairros | Buscar Alto e Beiralinha; distinguir menção, sugestão e pedido formal. Sem ranking não validado. |
 | DOE | Filtrar por ano, mês, número e tipo; abrir PDF, hash e execução de coleta. |
 | Financeiro | Conferir calendário 2025/2026, significado de competência ausente e acesso ao portal oficial. Conferir despesas empenhadas, pagas e pessoal/encargos nos Anexos 02, 11 e 12. Não interpretar despesas institucionais como remuneração parlamentar. |

@@ -12,7 +12,7 @@
     const a=el(parent,'a',label);a.href=u.href;return a;
   }
   function navPerson(parent,p){return link(parent,'ficha.html?id='+encodeURIComponent(p.id),p.name,true)}
-  const data=()=>fetch('data/preview-evidence.json?v=13',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Dados indisponíveis');return r.json()});
+  const data=()=>fetch('data/preview-evidence.json?v=14',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Dados indisponíveis');return r.json()});
   function dossier(parent,d){
     const a=el(parent,'article',null,'card');
     el(a,'span',d.type,'eyebrow');el(a,'h2',d.id+' — '+d.title);
@@ -46,13 +46,19 @@
   }
   function newsCard(parent,r){
     const a=el(parent,'article',null,'card');
-    el(a,'span','Notícia institucional · '+date(r.date),'eyebrow');el(a,'h3',r.id+' — '+r.title);
+    el(a,'span','Notícia institucional','eyebrow');el(a,'h3',r.id+' — '+r.title);
     const role={executivo:'Autoria informada: Poder Executivo',vereador:'Autoria informada na notícia: ',apresentador:'Apresentação atribuída na notícia: ','não informado':'Autoria não identificada na notícia'};
-    const p=el(a,'p',role[r.role]);if(r.person)navPerson(p,r.person);
-    el(a,'p',r.status.charAt(0).toUpperCase()+r.status.slice(1));
     if(r.localities.length)el(a,'p','Localidade citada: '+r.localities.join(', '));
-    el(a,'p','Relato institucional, sem íntegra, ata nominal ou comprovação de sanção/vigência nesta amostra.','muted');
-    link(a,r.source,'Notícia oficial da Câmara');return a;
+    el(a,'h4','Histórico de referências');
+    const timeline=r.timeline??[r];
+    for(const event of timeline){
+      const box=el(a,'section',null,'timeline');
+      el(box,'strong',date(event.date)+' · '+event.status);
+      const p=el(box,'p',role[event.role]);if(event.person)navPerson(p,event.person);
+      link(box,event.source,'Notícia oficial da Câmara');
+    }
+    el(a,'p','Relato institucional, sem íntegra, ata nominal ou comprovação de sanção/vigência nesta amostra. Etapas não são proposições distintas.','muted');
+    return a;
   }
   function noteCard(parent,r){
     const a=el(parent,'article',null,'card');el(a,'span','Notícia institucional · '+date(r.date),'eyebrow');el(a,'h3',r.title);el(a,'p',r.kind);
@@ -81,8 +87,8 @@
       }
       get('session-status').textContent=count+' proposição(ões) de pauta nesta amostra; não é total de produtividade.';
       const news=get('news-results');news.replaceChildren();
-      const reports=d.news_records.filter(r=>norm([r.id,r.title,r.person?.name,r.role,r.date,date(r.date),...r.localities].join(' ')).includes(norm(q.value)));
-      get('news-status').textContent=reports.length+' referência(s) numerada(s) em notícias; não é total de proposições.';
+      const reports=d.news_records.filter(r=>norm([r.id,r.title,r.person?.name,r.role,r.date,date(r.date),...r.localities,...(r.timeline??[]).flatMap(e=>[e.status,e.date,date(e.date),e.person?.name])].join(' ')).includes(norm(q.value)));
+      get('news-status').textContent=reports.length+' identificação(ões) numerada(s) em notícias, com '+reports.reduce((n,r)=>n+(r.timeline?.length??1),0)+' etapa(s) relatada(s); não é total de proposições.';
       reports.forEach(r=>newsCard(news,r));
       const notes=get('note-results');notes.replaceChildren();
       const found=d.news_notes.filter(r=>norm([r.title,r.kind,r.date,date(r.date),...r.people.map(p=>p.name),...r.localities].join(' ')).includes(norm(q.value)));

@@ -40,7 +40,7 @@
       if(items.length){found+=items.length;sessionCard(mentions,s,items)}
     }
     if(!found)el(mentions,'p','Nenhuma manifestação identificada nesta amostra. Não comprova ausência de participação.');
-    const reports=d.news_records.filter(r=>r.person?.id===wanted);
+    const reports=d.news_records.filter(r=>r.person?.id===wanted||(r.timeline??[]).some(e=>e.person?.id===wanted));
     if(!reports.length)el(news,'p','Nenhum registro atribuído nesta amostra de notícias, sem inferir ausência de atividade.');
     reports.forEach(r=>newsCard(news,r));
     const notes=d.news_notes.filter(r=>r.people.some(p=>p.id===wanted));notes.forEach(r=>noteCard(get('profile-notes'),r));if(!notes.length)el(get('profile-notes'),'p','Nenhuma referência sem número associada nesta amostra.');

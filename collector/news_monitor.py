@@ -58,6 +58,8 @@ def inventory(root, fetch=fetch_page, delay=2):
     for name in ("legislative-news-evidence-2026.json","legislative-news-notes.json"):
         for r in json.loads((root/"data"/name).read_text(encoding="utf-8"))["records"]:
             reviewed.setdefault(r["source"],set()).add(r["id"])
+            for event in r.get("followups",[]):
+                reviewed.setdefault(event["source"],set()).add(r["id"])
     rows=[];seen=set();hashes=[]
     first,total,pages,sha=fetch(1)
     if type(total) is not int or type(pages) is not int or not 1<=pages<=4 or not 1<=total<=200 or pages!=(total+49)//50:

@@ -39,7 +39,16 @@
       "person": "hygor-faraco",
       "status": "apresentação noticiada",
       "localities": [],
-      "source": "https://camarateresopolis.com.br/camara-de-teresopolis-aprova-reajuste-salarial-dos-servidores-e-debate-educacao-saude-e-obras/"
+      "source": "https://camarateresopolis.com.br/camara-de-teresopolis-aprova-reajuste-salarial-dos-servidores-e-debate-educacao-saude-e-obras/",
+      "followups": [
+        {
+          "date": "2026-03-24",
+          "status": "aprovação noticiada",
+          "role": "vereador",
+          "person": "hygor-faraco",
+          "source": "https://camarateresopolis.com.br/camara-de-teresopolis-recebe-mobilizacao-do-crefito-e-vereador-pede-apoio-formal-a-valorizacao-de-fisioterapeutas-e-terapeutas-ocupacionais/"
+        }
+      ]
     },
     {
       "id": "PLC-007-2026",
@@ -114,6 +123,16 @@
       "status": "apresentação noticiada",
       "localities": [],
       "source": "https://camarateresopolis.com.br/camara-de-teresopolis-debate-cemiterio-municipal-cafe-popular-esporte-e-recuperacao-de-estradas-em-sessao-ordinaria/"
+    },
+    {
+      "id": "PLC-018-2025",
+      "title": "Autorização de empréstimo para quitação de precatórios",
+      "date": "2025-06-24",
+      "role": "executivo",
+      "person": null,
+      "status": "aprovação noticiada",
+      "localities": [],
+      "source": "https://camarateresopolis.com.br/camara-de-teresopolis-aprova-emprestimo-para-quitacao-de-precatorios-e-alivio-fiscal/"
     }
   ]
 }

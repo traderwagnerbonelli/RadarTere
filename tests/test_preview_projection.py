@@ -2,7 +2,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from collector.preview_projection import project
+from collector.preview_projection import project, news_projection
 from collector.stage_site import stage
 
 class PreviewProjectionTest(unittest.TestCase):
@@ -56,13 +56,42 @@ class PreviewProjectionTest(unittest.TestCase):
 
     def test_news_scope(self):
         records=project()["news_records"]
-        self.assertEqual(len(records),11)
+        self.assertEqual(len(records),12)
         self.assertEqual(sum(r["role"]=="vereador" for r in records),6)
         self.assertEqual(sum("Alto" in r["localities"] for r in records),2)
         by_id={r["id"]:r for r in records}
         self.assertEqual(by_id["PL-022-2026"]["role"],"apresentador")
         self.assertIsNone(by_id["PL-076-2026"]["person"])
         self.assertTrue(all("vote" not in r and "attendance" not in r for r in records))
+
+    def test_news_timeline(self):
+        rows=project()["news_records"]
+        r=next(x for x in rows if x["id"]=="PL-022-2026")
+        self.assertEqual(len(r["timeline"]),2)
+        self.assertEqual([e["date"] for e in r["timeline"]],["2026-03-03","2026-03-24"])
+        self.assertEqual([e["status"] for e in r["timeline"]],["apresentação noticiada","aprovação noticiada"])
+        self.assertEqual([e["role"] for e in r["timeline"]],["apresentador","vereador"])
+        self.assertEqual(len({e["source"] for e in r["timeline"]}),2)
+        self.assertEqual(sum(len(r["timeline"]) for r in rows),13)
+        self.assertTrue(all("vote" not in e and "law_in_force" not in e for r in rows for e in r["timeline"]))
+        loan=next(x for x in rows if x["id"]=="PLC-018-2025")
+        self.assertEqual(loan["role"],"executivo")
+        self.assertIsNone(loan["person"])
+
+    def test_news_timeline_fail_closed(self):
+        root=Path(__file__).resolve().parents[1]
+        people={p["id"]:p["name"] for p in project()["people"]}
+        raw=json.loads((root/"data/legislative-news-evidence-2026.json").read_text())
+        r=next(x for x in raw["records"] if x["id"]=="PL-022-2026")
+        with tempfile.TemporaryDirectory() as tmp:
+            dest=Path(tmp);(dest/"data").mkdir()
+            path=dest/"data/legislative-news-evidence-2026.json"
+            for bad in [[],[dict(r["followups"][0],source="https://example.org/fake")],[dict(r["followups"][0],status="sanção")]]:
+                changed=json.loads(json.dumps(raw))
+                next(x for x in changed["records"] if x["id"]=="PL-022-2026")["followups"]=bad
+                path.write_text(json.dumps(changed))
+                with self.assertRaises(ValueError):
+                    news_projection(dest,people)
 
     def test_news_notes(self):
         notes=project()["news_notes"]

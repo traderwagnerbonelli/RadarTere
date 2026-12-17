@@ -21,3 +21,15 @@ class NewsMonitorTest(unittest.TestCase):
             self.assertEqual(d["candidate_posts"][0]["candidate_ids"],["PL-010-2026"])
             self.assertNotIn("Texto que não deve ser copiado",json.dumps(d))
             with self.assertRaises(ValueError):inventory(root,fetch=lambda n:([post],2,1,"a"*64),delay=0)
+    def test_followup_not_flagged_as_unknown_number(self):
+        with tempfile.TemporaryDirectory() as t:
+            root=Path(t);(root/"data").mkdir()
+            first="https://camarateresopolis.com.br/primeira/"
+            second="https://camarateresopolis.com.br/segunda/"
+            (root/"data/legislative-news-evidence-2026.json").write_text(json.dumps({"records":[{"id":"PL-022-2026","source":first,"followups":[{"source":second}]}]}))
+            (root/"data/legislative-news-notes.json").write_text('{"records":[]}')
+            post={"id":1,"date":"2026-03-24T12:00:00","modified":"2026-03-24T12:00:00","link":second,"title":{"rendered":"PL 022/2026"},"content":{"rendered":"PL 023/2026"}}
+            d=inventory(root,fetch=lambda n:([post],1,1,"a"*64),delay=0)
+            r=d["candidate_posts"][0]
+            self.assertTrue(r["reviewed_source"])
+            self.assertEqual(r["unreviewed_number_signals"],["PL-023-2026"])
