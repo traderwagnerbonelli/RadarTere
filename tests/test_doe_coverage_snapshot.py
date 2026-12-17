@@ -8,12 +8,16 @@ class CoverageSnapshot(unittest.TestCase):
         catalog=json.loads((ROOT/"site/data/doe-catalog.json").read_text())
         coverage=json.loads((ROOT/"site/data/doe-triage-coverage.json").read_text())
         self.assertEqual(set(coverage["entries"]),{e["url"] for e in catalog["entries"]})
-        self.assertEqual(len(coverage["entries"]),185)
-        self.assertEqual(sum(e["pages"] for e in coverage["entries"].values()),229)
-        self.assertEqual(coverage["candidate_pages"],3)
+        from collector.doe_update import validate
+        summary=validate(catalog,coverage)
+        self.assertGreaterEqual(summary["documents"],185)
+        self.assertGreaterEqual(summary["pages"],229)
+        self.assertGreaterEqual(summary["candidate_pages"],3)
+        original=[e for e in coverage["entries"].values() if e["run"] in {"49854333995","49860829499"}]
+        self.assertEqual((len(original),sum(e["pages"] for e in original)),(185,229))
         for e in coverage["entries"].values():
             self.assertRegex(e["sha256"],r"^[0-9a-f]{64}$")
-            self.assertIn(e["run"],{"49854333995","49860829499"})
+            self.assertRegex(e["run"],r"^\d+$")
             self.assertEqual(set(e),{"sha256","pages","run"})
     def test_aggregate_review(self):
         data=json.loads((ROOT/"data/payroll-aggregate-review.json").read_text())

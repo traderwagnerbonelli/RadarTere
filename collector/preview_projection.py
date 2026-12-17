@@ -3,6 +3,11 @@ import json
 from pathlib import Path
 from urllib.parse import urlsplit
 
+try:
+    from .doe_update import validate as validate_gazette
+except ImportError:
+    from doe_update import validate as validate_gazette
+
 ROOT=Path(__file__).resolve().parents[1]
 CAM="camarateresopolis.com.br"
 GEO="dados.teresopolis.rj.gov.br"
@@ -191,6 +196,4 @@ def project(root=ROOT):
                    "source":url(geo["catalog"],GEO),"resource":url(geo["csv"]["url"],GEO),"sha256":geo["csv"]["sha256"],
                    "cep_inconsistency":geo["csv"]["cep_localidade_inconsistency"],"scope":"Rótulos postais, não limites oficiais nem pedidos."},
             "annual_budget":budget_projection(root),"payroll":{"source":url(p["source"],FIN),"scope":p["scope"],"years":years},
-            "gazette":{"years":[{"year":2025,"entries":106,"source":"https://camarateresopolis.com.br/diario-oficial-2025/"},
-                                  {"year":2026,"entries":79,"source":"https://camarateresopolis.com.br/diario-oficial-2026/"}],
-                       "run":run_url("https://github.com/traderwagnerbonelli/RadarTere/actions/runs/49818991862")}}
+            "gazette":validate_gazette(read(root,"site/data/doe-catalog.json"),read(root,"site/data/doe-triage-coverage.json"))}

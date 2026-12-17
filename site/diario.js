@@ -34,8 +34,9 @@
     el('doe-page').textContent=pages?'Página '+(page+1)+' de '+pages:'';
     el('doe-prev').disabled=page===0;el('doe-next').disabled=page+1>=pages;
   }
-  fetch('data/doe-catalog.json?v=01').then(r=>{if(!r.ok)throw Error('Catálogo indisponível');return r.json()}).then(d=>{
+  fetch('data/doe-catalog.json?v=13').then(r=>{if(!r.ok)throw Error('Catálogo indisponível');return r.json()}).then(d=>{
     entries=d.entries;
+    if(/^https:\/\/github\.com\/traderwagnerbonelli\/RadarTere\/actions\/runs\/\d+$/.test(d.run))el('doe-run').href=d.run;
     for(const index of [...d.indexes].sort((a,b)=>b.year-a.year)){
       const option=create('option',String(index.year));option.value=String(index.year);inputs[0].append(option);
       const li=create('li',''),a=create('a',index.year+' — '+index.count+' entradas');a.href=safe(index.url);
@@ -46,10 +47,10 @@
     el('doe-prev').addEventListener('click',()=>{page--;render()});
     el('doe-next').addEventListener('click',()=>{page++;render()});
     render();
-    fetch('data/doe-triage-coverage.json?v=09').then(r=>{if(!r.ok)throw Error();return r.json()}).then(a=>{
+    fetch('data/doe-triage-coverage.json?v=13').then(r=>{if(!r.ok)throw Error();return r.json()}).then(a=>{
       if(a.documents!==entries.length||Object.keys(a.entries).length!==entries.length||!entries.every(e=>a.entries[e.url]))throw Error();
       coverage=a.entries;
-      el('doe-triage').textContent=a.documents+' PDFs processados · '+a.pages+' páginas com texto · '+a.candidate_pages+' páginas sinalizadas para revisão. Não comprova integridade jurídica, completude de atos ou ausência de atividades.';
+      el('doe-triage').textContent=a.documents+' PDFs processados · '+a.pages+' páginas com texto · '+a.candidate_pages+' páginas sinalizadas pela busca textual. Não comprova integridade jurídica, completude de atos ou ausência de atividades.';
       for(const run of a.runs){const link=create('a','Triagem de '+date(run.start)+' a '+date(run.end));link.href=run.run;const li=create('li','');li.append(link);el('doe-triage-runs').append(li)}
       render();
     }).catch(()=>{el('doe-triage').textContent='Relatório de triagem temporariamente indisponível. O catálogo permanece acessível.'});

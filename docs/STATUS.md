@@ -36,3 +36,7 @@
 - [Primeiro monitor](https://github.com/traderwagnerbonelli/RadarTere/actions/runs/50124861231): 185 entradas inalteradas, uma nova, nenhuma removida ou com URL alterada. Pesquisa histórica inicial interrompida por ambiguidades do catálogo de 2024; adaptador agora preserva variantes na janela pesquisada. Nova execução necessária.
 
 - Hashes de três PDFs do balanço recuperados com sucesso e vinculados à prévia. Monitor confirmou edição 78/2026 (16/12), ainda pendente de incorporação ao catálogo revisado.
+
+## 17/12/2026 — v0.11
+- Pesquisa histórica jul–out/2024: [execução 50125271901](https://github.com/traderwagnerbonelli/RadarTere/actions/runs/50125271901), 28/28 PDFs lidos, nenhuma página candidata; nenhum resultado comprova ausência ou valor de subsídio. A folha individual permanece bloqueada.
+- Catálogo DOE: atualização incremental automática de metadados e hashes, teste e versionamento, com bloqueio de alteração/remoção e falha. Novos textos não são classificados automaticamente como atividades. Primeira execução de atualização e publicação em validação.

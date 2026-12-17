@@ -8,3 +8,6 @@ O núcleo do portal deve consumir um esquema comum, independente da origem. Adap
 6. Publicar apenas após validação e preservar versão anterior em falhas. Não extrapolar totais de amostras.
 7. Configurar canal de correções, licença do código e direitos de imagens antes da divulgação definitiva.
 O adaptador SAPL e a configuração genérica ainda são projetos, não funcionalidades concluídas.
+
+## Rotina incremental de catálogo
+O adaptador DOE de Teresópolis usa `collector/doe_update.py`, índices anuais e GitHub Actions. Para replicar, ajustar domínios oficiais, esquema e legislação de referência, testar parser, validar uma primeira amostra completa, definir limites de coleta, manter catálogo versionado e rejeitar remoções e alterações de URL. A rotina não é um adaptador universal; não pressupõe que o DOE contenha todas as proposições. O workflow usa permissão de escrita restrita à etapa de persistência de dois arquivos de metadados no repositório, sem credenciais de portais oficiais.

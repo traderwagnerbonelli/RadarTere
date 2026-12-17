@@ -16,8 +16,8 @@
 - Base estruturada de proposições, atas, votos e históricos de exercício, por fonte oficial; coletor ainda não validado.
 - Auditoria independente de folha, janeiro/2025 e dezembro/2026, distinção entre salário-base e pagamento.
 - Contagem de pedidos distintos por bairro e critérios de recorrência.
-- Execuções periódicas: confirmar monitor de catálogo e folha; publicação automática de fatos não liberada.
+- Execuções periódicas: confirmar publicação incremental de metadados DOE e coleta de folha; publicação automática de fatos legislativos não liberada.
 - Licença de código e direitos de arquivos de terceiros antes de distribuição formal como software livre.
 
 ## Operação
-A prévia é construída e publicada por GitHub Actions após testes. A execução de monitoramento gera artefatos de alterações; novas informações precisam de revisão antes da publicação. Em falha, preservar a versão anterior. O README contém referências e instruções para replicação. O pedido LAI está preparado e não foi submetido.
+A prévia é construída e publicada por GitHub Actions após testes. A execução de monitoramento gera artefatos; a rotina incremental publica apenas novas entradas do catálogo DOE após validação técnica. Fatos legislativos e valores da folha exigem revisão. Em falha, preservar a versão anterior. O README contém referências e instruções para replicação. O pedido LAI está preparado e não foi submetido.

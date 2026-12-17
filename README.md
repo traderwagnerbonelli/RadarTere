@@ -29,3 +29,5 @@ A prévia usa GitHub Pages; CI valida os arquivos antes do deploy. Existe workfl
 Código publicamente visível; licença de código aberto formal ainda pendente. Fotografias e documentos de terceiros não estão automaticamente licenciados pelo projeto.
 
 O monitor semanal de diferenças do Diário Oficial registra novas entradas, remoções e alterações de URL comparadas ao catálogo revisado. Artefatos não são fatos publicados; revisão exigida. Busca histórica de atos de subsídio separada do acervo da legislatura.
+
+Atualização incremental DOE: agendamento semanal na rotina de publicação, metadados e hashes apenas. O coletor identifica inclusões em índices oficiais; exige texto extraído de PDFs e bloqueia divergências. CI testa antes de persistir e publicar catálogo. Não publica proposições nem valores do coletor financeiro. Consulte [metodologia](docs/DIARIO_OFICIAL.md).
