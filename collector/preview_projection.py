@@ -108,10 +108,10 @@ def budget_projection(root):
         raise ValueError("Balanço fora do escopo conciliado")
     if b["authorized_cents"]-b["committed_cents"]!=b["remaining_authorization_cents"] or not 0<=b["personnel_and_charges_paid_cents"]<=b["paid_cents"]<=b["liquidated_cents"]<=b["committed_cents"]:
         raise ValueError("Balanço inconsistente")
-    sources=[{"title":"Anexo 02 — despesas por categorias econômicas","url":"https://camarateresopolis.com.br/wp-content/uploads/2026/09/item-04-Anexo-2-despesa.pdf","page":1},{"title":"Anexo 11 — comparativo da despesa autorizada com a realizada","url":"https://camarateresopolis.com.br/wp-content/uploads/2026/09/item-06-Anexo-11.pdf","page":2},{"title":"Anexo 12 — balanço orçamentário (31/12/2025)","url":"https://camarateresopolis.com.br/wp-content/uploads/2026/09/item-08-Anexo-12.pdf","page":2}]
+    sources=[{"title":"Anexo 02 — despesas por categorias econômicas","url":"https://camarateresopolis.com.br/wp-content/uploads/2026/09/item-04-Anexo-2-despesa.pdf","page":1,"sha256":"4349310555615c876866869e1f5a3559b9153e7f4a55a4924c60b1ef693f4604"},{"title":"Anexo 11 — comparativo da despesa autorizada com a realizada","url":"https://camarateresopolis.com.br/wp-content/uploads/2026/09/item-06-Anexo-11.pdf","page":2,"sha256":"da951338ea12db3aad398874695109ead0c29a19089f7c088c1ba98336db4a8b"},{"title":"Anexo 12 — balanço orçamentário (31/12/2025)","url":"https://camarateresopolis.com.br/wp-content/uploads/2026/09/item-08-Anexo-12.pdf","page":2,"sha256":"6682ad7d57ec512c3e7e53a65da52c6cb9eac9ec5db05e2396eaabbfeebe9687"}]
     if b["sources"]!=sources:
         raise ValueError("Anexos divergentes")
-    return {**{k:b[k] for k in ("year","entity","scope","checked",*fields)},"sources":[dict(s,url=url(s["url"],CAM)) for s in sources]}
+    return {**{k:b[k] for k in ("year","entity","scope","checked",*fields)},"hash_run":run_url(b["hash_run"]),"sources":[dict(s,url=url(s["url"],CAM)) for s in sources]}
 
 def project(root=ROOT):
     roster=read(root,"site/data/vereadores.json")["records"]

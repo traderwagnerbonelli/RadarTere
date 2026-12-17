@@ -34,3 +34,5 @@
 - Balanço anual 2025: três anexos oficiais com exercício e entidade confirmados, despesas empenhadas, liquidadas e pagas apresentadas separadamente da folha; sem inferência de salário individual.
 
 - [Primeiro monitor](https://github.com/traderwagnerbonelli/RadarTere/actions/runs/50124861231): 185 entradas inalteradas, uma nova, nenhuma removida ou com URL alterada. Pesquisa histórica inicial interrompida por ambiguidades do catálogo de 2024; adaptador agora preserva variantes na janela pesquisada. Nova execução necessária.
+
+- Hashes de três PDFs do balanço recuperados com sucesso e vinculados à prévia. Monitor confirmou edição 78/2026 (16/12), ainda pendente de incorporação ao catálogo revisado.

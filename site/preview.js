@@ -12,7 +12,7 @@
     const a=el(parent,'a',label);a.href=u.href;return a;
   }
   function navPerson(parent,p){return link(parent,'ficha.html?id='+encodeURIComponent(p.id),p.name,true)}
-  const data=()=>fetch('data/preview-evidence.json?v=11',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Dados indisponíveis');return r.json()});
+  const data=()=>fetch('data/preview-evidence.json?v=12',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Dados indisponíveis');return r.json()});
   function dossier(parent,d){
     const a=el(parent,'article',null,'card');
     el(a,'span',d.type,'eyebrow');el(a,'h2',d.id+' — '+d.title);
@@ -124,7 +124,8 @@
     }
     el(box,'p','Dotação atualizada: '+money(b.authorized_cents)+' · Despesa liquidada: '+money(b.liquidated_cents)+' · Saldo da dotação: '+money(b.remaining_authorization_cents)+'.');
     el(box,'p',b.scope,'notice');
-    for(const s of b.sources){const p=el(box,'p');link(p,s.url+'#page='+s.page,s.title+' · página '+s.page)}
+    for(const s of b.sources){const p=el(box,'p');link(p,s.url+'#page='+s.page,s.title+' · página '+s.page);const detail=el(box,'details');el(detail,'summary','Hash do PDF');el(detail,'p','SHA-256: '+s.sha256,'hash')}
+    link(box,b.hash_run,'Execução de verificação dos arquivos');
     el(box,'p','Conferência documental em '+date(b.checked)+'. Valores históricos do balanço; não são uma auditoria de legalidade.','muted');
     const years=d.payroll.years;
     const n=years.reduce((a,y)=>a+y.months.length,0),rows=years.reduce((a,y)=>a+y.rows,0);

@@ -80,3 +80,5 @@ class PreviewProjectionTest(unittest.TestCase):
         self.assertEqual(b["authorized_cents"]-b["committed_cents"],b["remaining_authorization_cents"])
         self.assertNotIn("paid_cents",d["payroll"])
         self.assertEqual(len(b["sources"]),3)
+        self.assertTrue(all(len(s["sha256"])==64 for s in b["sources"]))
+        self.assertTrue(b["hash_run"].endswith("/50125271901"))
