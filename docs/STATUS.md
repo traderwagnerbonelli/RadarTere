@@ -30,3 +30,7 @@
 - Dez referências numeradas em notícias (incluindo requerimento de apoio e projeto de 2024 lido em 2025); três referências sem número, separadas dos totais, incluindo sugestão na Beiralinha. Todas com fonte oficial.
 - Monitor semanal de diferenças do catálogo oficial (novas entradas, removidas, URL alterada), com artefato para revisão. Não publica alterações automaticamente. Busca histórica de atos de subsídio em julho–outubro de 2024 em execução inicial; sem confirmação do ato aplicável.
 - Prévia de teste público: não representa uma auditoria integral. Consultar [roteiro de homologação](HOMOLOGACAO.md).
+
+- Balanço anual 2025: três anexos oficiais com exercício e entidade confirmados, despesas empenhadas, liquidadas e pagas apresentadas separadamente da folha; sem inferência de salário individual.
+
+- [Primeiro monitor](https://github.com/traderwagnerbonelli/RadarTere/actions/runs/50124861231): 185 entradas inalteradas, uma nova, nenhuma removida ou com URL alterada. Pesquisa histórica inicial interrompida por ambiguidades do catálogo de 2024; adaptador agora preserva variantes na janela pesquisada. Nova execução necessária.

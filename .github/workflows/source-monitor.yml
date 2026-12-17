@@ -44,3 +44,19 @@ jobs:
           name: subsidy-candidates-2024
           path: audit/subsidy-candidates.json
           if-no-files-found: warn
+  budget:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python collector/source_monitor.py budget audit/budget-hashes.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: budget-hashes-2025
+          path: audit/budget-hashes.json
+          if-no-files-found: warn

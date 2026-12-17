@@ -71,3 +71,12 @@ class PreviewProjectionTest(unittest.TestCase):
         self.assertIn("protocolo e aprovação não comprovados",b["kind"])
         self.assertEqual(b["people"][0]["role"],"sugestão")
         self.assertTrue(all(r["id"].startswith("nota-") for r in notes))
+
+    def test_annual_budget_is_not_payroll(self):
+        d=project();b=d["annual_budget"]
+        self.assertEqual(b["paid_cents"],2660637238)
+        self.assertEqual(b["committed_cents"],2700205910)
+        self.assertEqual(b["personnel_and_charges_paid_cents"],2402314794)
+        self.assertEqual(b["authorized_cents"]-b["committed_cents"],b["remaining_authorization_cents"])
+        self.assertNotIn("paid_cents",d["payroll"])
+        self.assertEqual(len(b["sources"]),3)

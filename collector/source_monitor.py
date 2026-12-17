@@ -6,10 +6,11 @@ import re
 import subprocess
 import tempfile
 import time
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.error import HTTPError
-from doe_index import fetch, parse_index
+from urllib.parse import urljoin, urlsplit
+from doe_index import fetch, parse_index, allowed, Links, TITLE, MONTHS
 
 ROOT=Path(__file__).resolve().parents[1]
 def key(e):
@@ -56,6 +57,7 @@ def monitor(path):
     report={"checked":datetime.now(timezone.utc).isoformat(),"baseline":baseline["retrieved_at"],"scope":"Metadados de índice oficial; alterações aguardam revisão. Não comprova publicação de ato ou vigência.","indexes":[{"year":i["year"],"url":i["url"],"sha256":i["sha256"],"count":len(i["entries"])} for i in indexes],**changes}
     write(path,report)
     print("Monitoramento: "+json.dumps({k:len(v) if isinstance(v,list) else v for k,v in changes.items()}),flush=True)
+    for e in changes['added']: print('NOVA '+e['date']+' '+e['url'],flush=True)
 
 def subsidy_candidates(pages):
     from doe_triage import normalize
@@ -73,10 +75,47 @@ def subsidy_candidates(pages):
             results.append({"page":n,"tags":tags})
     return results,blank
 
+def historical_entries(html,source):
+    # O arquivo de 2024 tem edições ambíguas fora da janela. Preservar variantes,
+    # não escolher silenciosamente um PDF. Apenas a janela histórica é examinada.
+    p=Links();p.feed(html);entries={};unexpected=0
+    for href,label in p.links:
+        if not label.lower().startswith("doe - edição"): continue
+        m=TITLE.fullmatch(label)
+        if not m:
+            unexpected+=1;continue
+        edition, volume, kind, day, month, year=m.groups()
+        if int(year)!=2024 or month.lower() not in MONTHS:
+            unexpected+=1;continue
+        dt=date(2024,MONTHS[month.lower()],int(day)).isoformat()
+        if not "2024-07-01"<=dt<="2024-10-31":continue
+        u=urljoin(source,href)
+        if not allowed(u) or not urlsplit(u).path.lower().endswith(".pdf"):
+            unexpected+=1;continue
+        e={"edition":int(edition),"date":dt,"kind":kind.lower(),"url":u,"index_url":source}
+        entries[(key(e),u)]=e
+    rows=sorted(entries.values(),key=lambda e:(key(e),e["url"]))
+    variants=len(rows)-len({key(e) for e in rows})
+    return rows,variants,unexpected
+
+def budget_hashes(path):
+    data=json.loads((ROOT/"data/annual-budget-2025.json").read_text())
+    checks=[]
+    for source in data["sources"]:
+        raw,final,mime=fetch(source["url"],15_000_000)
+        if not raw.startswith(b"%PDF-"):raise ValueError("Fonte não retornou PDF")
+        h=hashlib.sha256(raw).hexdigest()
+        checks.append({"url":source["url"],"final":final,"bytes":len(raw),"sha256":h})
+        print(source["url"]+" SHA-256 "+h,flush=True)
+        time.sleep(2)
+    write(path,{"scope":"Hashes de PDFs de balanço anual; não valida conteúdo ou vigência","checks":checks})
+
 def archive(path):
-    i=scan_year(2024)
-    # Busca inicial no trimestre próximo à eleição, sem afirmar prazo jurídico.
-    entries=sorted([e for e in i["entries"] if "2024-07-01"<=e["date"]<="2024-10-31"],key=key)
+    source="https://camarateresopolis.com.br/diario-oficial-2024/"
+    raw,final,mime=fetch(source,8_000_000)
+    if mime!="text/html":raise ValueError("Índice não retornou HTML")
+    i={"year":2024,"url":final,"sha256":hashlib.sha256(raw).hexdigest()}
+    entries,variants,unexpected=historical_entries(raw.decode("utf-8-sig"),final)
     if not entries or len(entries)>50:
         raise ValueError("Janela histórica vazia ou excessiva")
     scanned=[];failures=[];consecutive=0
@@ -100,14 +139,14 @@ def archive(path):
             failures.append(dict(e,error=type(exc).__name__,http_status=code))
             consecutive+=1
             if code in (401,403,429,503) or consecutive>=3:break
-    report={"scope":"Janela 01/07–31/10/2024; pistas de texto, sem OCR, não valida vigência nem ausência de ato.","index":{k:i[k] for k in ("year","url","sha256")},"selected":len(entries),"read":len(scanned),"candidate_pages":sum(len(e["candidate_pages"]) for e in scanned),"results":scanned,"failures":failures,"not_attempted":len(entries)-len(scanned)-len(failures)}
+    report={"scope":"Janela 01/07–31/10/2024; pistas de texto, sem OCR, não valida vigência nem ausência de ato.","index":{k:i[k] for k in ("year","url","sha256")},"selected":len(entries),"variants_in_window":variants,"unrecognized_index_labels":unexpected,"read":len(scanned),"candidate_pages":sum(len(e["candidate_pages"]) for e in scanned),"results":scanned,"failures":failures,"not_attempted":len(entries)-len(scanned)-len(failures)}
     write(path,report)
     print("RESUMO "+json.dumps({k:report[k] for k in ("selected","read","candidate_pages","not_attempted")}),flush=True)
     if len(scanned)!=len(entries):raise SystemExit("Triagem histórica incompleta")
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
-    p.add_argument("mode",choices=["monitor","archive"])
+    p.add_argument("mode",choices=["monitor","archive","budget"])
     p.add_argument("output",type=Path)
     args=p.parse_args()
-    (monitor if args.mode=="monitor" else archive)(args.output)
+    {"monitor":monitor,"archive":archive,"budget":budget_hashes}[args.mode](args.output)

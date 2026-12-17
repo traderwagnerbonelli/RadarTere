@@ -2,7 +2,7 @@ import sys
 import unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"collector"))
-from source_monitor import compare, subsidy_candidates
+from source_monitor import compare, subsidy_candidates, historical_entries
 
 def e(n,url):
     return dict(date="2026-12-08",edition=n,kind="regular",url=url)
@@ -23,3 +23,9 @@ class MonitorTest(unittest.TestCase):
         self.assertEqual([r["page"] for r in rows],[1,4])
         self.assertIn("anos_2025_e_2028",rows[0]["tags"])
         self.assertEqual(blank,[2])
+
+    def test_historical_variants(self):
+        source="https://camarateresopolis.com.br/diario-oficial-2024/"
+        html='<a href="/a.pdf">DOE - Edição 01 Ano 7 - Regular | 01 DE JULHO DE 2024</a><a href="/b.pdf">DOE - Edição 01 Ano 7 - Regular | 01 DE JULHO DE 2024</a><a href="/c.pdf">DOE - Edição 01 Ano 7 - Regular | 01 DE JANEIRO DE 2024</a>'
+        rows,variants,unexpected=historical_entries(html,source)
+        self.assertEqual((len(rows),variants,unexpected),(2,1,0))

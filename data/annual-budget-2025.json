@@ -1,0 +1,29 @@
+{
+  "year": 2025,
+  "entity": "Câmara Municipal de Teresópolis",
+  "scope": "Balanço orçamentário anual da Câmara inteira. Não é folha exclusiva dos vereadores, nem total da legislatura.",
+  "sources": [
+    {
+      "title": "Anexo 02 — despesas por categorias econômicas",
+      "url": "https://camarateresopolis.com.br/wp-content/uploads/2026/09/item-04-Anexo-2-despesa.pdf",
+      "page": 1
+    },
+    {
+      "title": "Anexo 11 — comparativo da despesa autorizada com a realizada",
+      "url": "https://camarateresopolis.com.br/wp-content/uploads/2026/09/item-06-Anexo-11.pdf",
+      "page": 2
+    },
+    {
+      "title": "Anexo 12 — balanço orçamentário (31/12/2025)",
+      "url": "https://camarateresopolis.com.br/wp-content/uploads/2026/09/item-08-Anexo-12.pdf",
+      "page": 2
+    }
+  ],
+  "authorized_cents": 2731789211,
+  "committed_cents": 2700205910,
+  "liquidated_cents": 2660637238,
+  "paid_cents": 2660637238,
+  "personnel_and_charges_paid_cents": 2402314794,
+  "remaining_authorization_cents": 31583301,
+  "checked": "2026-12-17"
+}

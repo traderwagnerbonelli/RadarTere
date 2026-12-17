@@ -8,7 +8,7 @@
 | Proposições | Buscar 197, 001, Amanda e Alto; conferir origem e diferença entre minuta, pauta e notícia. |
 | Bairros | Buscar Alto e Beiralinha; distinguir menção, sugestão e pedido formal. Sem ranking não validado. |
 | DOE | Filtrar por ano, mês, número e tipo; abrir PDF, hash e execução de coleta. |
-| Financeiro | Conferir calendário 2025/2026, significado de competência ausente e acesso ao portal oficial. Não interpretar salário-base como pagamento. |
+| Financeiro | Conferir calendário 2025/2026, significado de competência ausente e acesso ao portal oficial. Conferir despesas empenhadas, pagas e pessoal/encargos nos Anexos 02, 11 e 12. Não interpretar despesas institucionais como remuneração parlamentar. |
 | Correções | Registrar URL, identificador e inconsistência em [Issues](https://github.com/traderwagnerbonelli/RadarTere/issues); não anexar identificadores privados. |
 | Responsividade | Testar celular, teclado, contraste e navegação; comunicar falhas. |
 

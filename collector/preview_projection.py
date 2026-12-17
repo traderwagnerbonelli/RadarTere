@@ -100,6 +100,19 @@ def news_projection(root,people):
         raise ValueError("Relatos ausentes ou duplicados")
     return rows
 
+def budget_projection(root):
+    b=read(root,"data/annual-budget-2025.json")
+    fields=("authorized_cents","committed_cents","liquidated_cents","paid_cents","personnel_and_charges_paid_cents","remaining_authorization_cents")
+    expected=(2731789211,2700205910,2660637238,2660637238,2402314794,31583301)
+    if b["year"]!=2025 or b["entity"]!="Câmara Municipal de Teresópolis" or tuple(b[f] for f in fields)!=expected or not all(type(b[f]) is int for f in fields):
+        raise ValueError("Balanço fora do escopo conciliado")
+    if b["authorized_cents"]-b["committed_cents"]!=b["remaining_authorization_cents"] or not 0<=b["personnel_and_charges_paid_cents"]<=b["paid_cents"]<=b["liquidated_cents"]<=b["committed_cents"]:
+        raise ValueError("Balanço inconsistente")
+    sources=[{"title":"Anexo 02 — despesas por categorias econômicas","url":"https://camarateresopolis.com.br/wp-content/uploads/2026/09/item-04-Anexo-2-despesa.pdf","page":1},{"title":"Anexo 11 — comparativo da despesa autorizada com a realizada","url":"https://camarateresopolis.com.br/wp-content/uploads/2026/09/item-06-Anexo-11.pdf","page":2},{"title":"Anexo 12 — balanço orçamentário (31/12/2025)","url":"https://camarateresopolis.com.br/wp-content/uploads/2026/09/item-08-Anexo-12.pdf","page":2}]
+    if b["sources"]!=sources:
+        raise ValueError("Anexos divergentes")
+    return {**{k:b[k] for k in ("year","entity","scope","checked",*fields)},"sources":[dict(s,url=url(s["url"],CAM)) for s in sources]}
+
 def project(root=ROOT):
     roster=read(root,"site/data/vereadores.json")["records"]
     people={ident(r["profile_url"]):r["name"] for r in roster}
@@ -177,7 +190,7 @@ def project(root=ROOT):
             "geo":{"labels":labels,"rows":geo["csv"]["rows"],"blank":geo["csv"]["blank_bairro"],
                    "source":url(geo["catalog"],GEO),"resource":url(geo["csv"]["url"],GEO),"sha256":geo["csv"]["sha256"],
                    "cep_inconsistency":geo["csv"]["cep_localidade_inconsistency"],"scope":"Rótulos postais, não limites oficiais nem pedidos."},
-            "payroll":{"source":url(p["source"],FIN),"scope":p["scope"],"years":years},
+            "annual_budget":budget_projection(root),"payroll":{"source":url(p["source"],FIN),"scope":p["scope"],"years":years},
             "gazette":{"years":[{"year":2025,"entries":106,"source":"https://camarateresopolis.com.br/diario-oficial-2025/"},
                                   {"year":2026,"entries":79,"source":"https://camarateresopolis.com.br/diario-oficial-2026/"}],
                        "run":run_url("https://github.com/traderwagnerbonelli/RadarTere/actions/runs/49818991862")}}
