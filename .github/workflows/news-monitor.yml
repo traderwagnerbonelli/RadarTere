@@ -1,0 +1,28 @@
+name: Inventariar sinais legislativos em notícias oficiais
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'collector/news_monitor.py'
+      - '.github/workflows/news-monitor.yml'
+      - 'tests/test_news_monitor.py'
+  schedule:
+    - cron: '0 8 * * 4'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_news_monitor.py -v
+      - run: python collector/news_monitor.py audit/news-candidates.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: news-candidates
+          path: audit/news-candidates.json

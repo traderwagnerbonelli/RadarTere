@@ -43,3 +43,6 @@
 
 - Nove referências da notícia institucional de 06/10/2026 incorporadas em seção sem número; cinco localidades mencionadas; não representam pedidos formalizados nem fatos confirmados independentemente.
 - Primeira execução incremental 50140211678 leu a nova edição 78 e produziu 186 metadados/230 páginas localmente; teste antigo com total fixo bloqueou o commit e publicação. Corrigida a asserção para admitir apenas expansão consistente, com preservação do acervo histórico. Nova tentativa.
+
+- [Execução incremental 50140568616](https://github.com/traderwagnerbonelli/RadarTere/actions/runs/50140568616) concluída: 186 entradas, 230 páginas, 95 testes, commit automático dos dois arquivos `80e4818d`, deploy aprovado. Agendamento semanal configurado (primeira execução automática por calendário ainda não observada).
+- Fila semanal de sinais em notícias da API pública WordPress: paginação, hash da resposta, identificadores candidatos e links oficiais; primeira execução real pendente. Não é API de processo legislativo.
