@@ -71,6 +71,20 @@ def session_projection(root, people):
 # Vínculos verificados nas notícias oficiais de 03/03 e 28/04/2026.
 NEWS_RULES={"PL-010-2026":["2026-03-03","executivo",None,"aprovação noticiada",[]],"PL-017-2026":["2026-03-03","vereador","professora-amanda","apresentação noticiada",[]],"PL-018-2026":["2026-03-03","vereador","professora-amanda","apresentação noticiada",[]],"PL-022-2026":["2026-03-03","apresentador","hygor-faraco","apresentação noticiada",[]],"PLC-007-2026":["2026-04-28","vereador","mauricio-lopes","aprovação noticiada",["Alto"]],"PL-074-2026":["2026-04-28","vereador","luciano-santos","aprovação noticiada",[]],"PL-075-2026":["2026-04-28","vereador","paulinho-nogueira","aprovação noticiada",[]],"PL-076-2026":["2026-04-28","não informado",None,"aprovação noticiada",["Alto"]]}
 NEWS_SOURCES={"2026-03-03":"https://camarateresopolis.com.br/camara-de-teresopolis-aprova-reajuste-salarial-dos-servidores-e-debate-educacao-saude-e-obras/","2026-04-28":"https://camarateresopolis.com.br/camara-aprova-por-unanimidade-revogacao-da-lei-dos-20-andares-e-celebra-chegada-da-radioterapia-a-teresopolis/"}
+NEWS_RULES.update({"REQ-APOIO-001-2026":["2026-02-26","vereador","professora-amanda","aprovação noticiada",[]],"PLC-009-2024":["2025-05-21","executivo",None,"leitura noticiada",[]]})
+NEWS_SOURCES.update({"2026-02-26":"https://camarateresopolis.com.br/camara-de-teresopolis-debate-aguas-da-imperatriz-catadores-saude-e-seguranca-no-transito-na-3a-sessao-de-2026/","2025-05-21":"https://camarateresopolis.com.br/camara-de-teresopolis-aprova-projetos-nas-areas-de-saude-educacao-e-inclusao-social/"})
+
+def notes_projection(root,people):
+    expected={"nota-2026-02-26-aguas":["2026-02-26","requerimento aprovado segundo notícia; número não informado",[{"id":"hygor-faraco","role":"apresentação"}],[]],"nota-2025-05-21-tereprev":["2025-05-21","requerimento conjunto aprovado segundo notícia; número não informado",[{"id":"professora-amanda","role":"autoria informada"},{"id":"rangel","role":"autoria informada"},{"id":"paulinho-nogueira","role":"autoria informada"}],[]],"nota-2025-05-21-beiralinha":["2025-05-21","sugestão noticiada; protocolo e aprovação não comprovados",[{"id":"mauricio-lopes","role":"sugestão"}],["Beiralinha"]]}
+    results=[]
+    for r in read(root,"data/legislative-news-notes.json")["records"]:
+        if r["id"] not in expected or [r["date"],r["kind"],r["people"],r["localities"]]!=expected[r["id"]] or r["source"]!=NEWS_SOURCES[r["date"]]:
+            raise ValueError("Referência sem número fora do escopo revisado")
+        results.append({"id":r["id"],"date":r["date"],"title":r["title"],"kind":r["kind"],"people":[dict(a,name=people[a["id"]]) for a in r["people"]],"localities":r["localities"],"source":url(r["source"],CAM)})
+    if len(results)!=len(expected) or {r["id"] for r in results}!=set(expected):
+        raise ValueError("Referências ausentes ou duplicadas")
+    return results
+
 def news_projection(root,people):
     raw=read(root,"data/legislative-news-evidence-2026.json")
     rows=[]
@@ -156,10 +170,10 @@ def project(root=ROOT):
                       "sha256":y["sha256"],"identity_status":y["identity_status"]})
     if [(y["year"],y["months"],y["rows"]) for y in years]!=[(2025,list(range(2,13)),231),(2026,list(range(1,12)),231)]:
         raise ValueError("Cobertura difere da conciliação registrada")
-    return {"checked":"2026-12-16","people":[{"id":i,"name":n} for i,n in people.items()],
+    return {"checked":"2026-12-17","people":[{"id":i,"name":n} for i,n in people.items()],
             "historical_profile":{"id":"vereador-toto-online","name":"Totó Online",
                                   "source":"https://camarateresopolis.com.br/toto-online-assume-mandato-na-camara-de-teresopolis-em-sessao-com-criticas-a-enel-e-fiscalizacao-de-rodovias/"},
-            "mandate_events":events,"dossiers":[dossier],"sessions":[session_projection(root,people)],"news_records":news_projection(root,people),
+            "mandate_events":events,"dossiers":[dossier],"sessions":[session_projection(root,people)],"news_records":news_projection(root,people),"news_notes":notes_projection(root,people),
             "geo":{"labels":labels,"rows":geo["csv"]["rows"],"blank":geo["csv"]["blank_bairro"],
                    "source":url(geo["catalog"],GEO),"resource":url(geo["csv"]["url"],GEO),"sha256":geo["csv"]["sha256"],
                    "cep_inconsistency":geo["csv"]["cep_localidade_inconsistency"],"scope":"Rótulos postais, não limites oficiais nem pedidos."},

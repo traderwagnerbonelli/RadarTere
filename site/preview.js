@@ -12,7 +12,7 @@
     const a=el(parent,'a',label);a.href=u.href;return a;
   }
   function navPerson(parent,p){return link(parent,'ficha.html?id='+encodeURIComponent(p.id),p.name,true)}
-  const data=()=>fetch('data/preview-evidence.json?v=09',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Dados indisponíveis');return r.json()});
+  const data=()=>fetch('data/preview-evidence.json?v=10',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Dados indisponíveis');return r.json()});
   function dossier(parent,d){
     const a=el(parent,'article',null,'card');
     el(a,'span',d.type,'eyebrow');el(a,'h2',d.id+' — '+d.title);
@@ -54,6 +54,12 @@
     el(a,'p','Relato institucional, sem íntegra, ata nominal ou comprovação de sanção/vigência nesta amostra.','muted');
     link(a,r.source,'Notícia oficial da Câmara');return a;
   }
+  function noteCard(parent,r){
+    const a=el(parent,'article',null,'card');el(a,'span','Notícia institucional · '+date(r.date),'eyebrow');el(a,'h3',r.title);el(a,'p',r.kind);
+    for(const person of r.people){const q=el(a,'p',person.role+': ');navPerson(q,person)}
+    if(r.localities.length)el(a,'p','Localidade citada: '+r.localities.join(', '));
+    el(a,'p','Referência sem número oficial nesta fonte; não é contabilizada como pedido formal distinto.','muted');link(a,r.source,'Notícia oficial da Câmara');return a;
+  }
   function home(d){
     get('home-doe').textContent=fmt(d.gazette.years.reduce((n,y)=>n+y.entries,0));
     get('home-months').textContent=fmt(d.payroll.years.reduce((n,y)=>n+y.months.length,0));
@@ -78,6 +84,9 @@
       const reports=d.news_records.filter(r=>norm([r.id,r.title,r.person?.name,r.role,r.date,date(r.date),...r.localities].join(' ')).includes(norm(q.value)));
       get('news-status').textContent=reports.length+' referência(s) numerada(s) em notícias; não é total de proposições.';
       reports.forEach(r=>newsCard(news,r));
+      const notes=get('note-results');notes.replaceChildren();
+      const found=d.news_notes.filter(r=>norm([r.title,r.kind,r.date,date(r.date),...r.people.map(p=>p.name),...r.localities].join(' ')).includes(norm(q.value)));
+      get('note-status').textContent=found.length+' referência(s) sem número nesta amostra.';found.forEach(r=>noteCard(notes,r));
     }
     q.addEventListener('input',render);render();
   }
@@ -94,6 +103,8 @@
       const reports=d.news_records.filter(r=>r.localities.some(l=>norm(l).includes(norm(q.value))));
       get('geo-news-status').textContent=reports.length+' referência(s) em notícias institucionais, não pedidos de obras.';
       reports.forEach(r=>newsCard(news,r));
+      const notes=d.news_notes.filter(r=>r.localities.some(l=>norm(l).includes(norm(q.value))));
+      get('geo-news-status').textContent=reports.length+' referência(s) numerada(s) e '+notes.length+' sem número em notícias; não é total de pedidos.';notes.forEach(r=>noteCard(news,r));
       for(const x of local){
         const a=el(results,'article',null,'card');el(a,'h3',x.loc.label);el(a,'p',x.dossier.id+' — '+x.dossier.title+' · '+x.loc.group);
         el(a,'p',x.loc.postal_match?'Rótulo conciliado exatamente com cadastro postal após normalização.':'Rótulo não conciliado exatamente com cadastro postal; não inferimos equivalência.','muted');
@@ -124,7 +135,7 @@
     const b=get('doe-summary');for(const y of d.gazette.years){const p=el(b,'p');el(p,'strong',fmt(y.entries)+' entradas — '+y.year+' · ');link(p,y.source,'Consultar índice anual')}
     link(b,d.gazette.run,'Execução de inventário');
   }
-  window.RadarPreview={data,el,link,date,dossier,norm,navPerson,sessionCard,newsCard};
+  window.RadarPreview={data,el,link,date,dossier,norm,navPerson,sessionCard,newsCard,noteCard};
   const target=[['home-doe',home],['doc-results',docs],['geo-labels',geo],['fin-calendar',finance],['doe-summary',transpar]].find(([id])=>get(id));
   if(target)data().then(target[1]).catch(()=>{const selected=['home-status','doc-status','geo-status','fin-status','doe-summary'].find(id=>get(id));if(selected)get(selected).textContent='Evidência temporariamente indisponível. Consulte os documentos oficiais.'});
 })();

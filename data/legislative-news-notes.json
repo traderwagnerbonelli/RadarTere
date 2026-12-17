@@ -1,0 +1,57 @@
+{
+  "scope": "Referências sem número; identificadores internos de notícia, não protocolos. Não contar como pedidos distintos nem como atividade certificada.",
+  "records": [
+    {
+      "id": "nota-2026-02-26-aguas",
+      "date": "2026-02-26",
+      "title": "Informações sobre cronograma de obras e recomposição de pavimento",
+      "kind": "requerimento aprovado segundo notícia; número não informado",
+      "people": [
+        {
+          "id": "hygor-faraco",
+          "role": "apresentação"
+        }
+      ],
+      "localities": [],
+      "source": "https://camarateresopolis.com.br/camara-de-teresopolis-debate-aguas-da-imperatriz-catadores-saude-e-seguranca-no-transito-na-3a-sessao-de-2026/"
+    },
+    {
+      "id": "nota-2025-05-21-tereprev",
+      "date": "2025-05-21",
+      "title": "Informações sobre a situação do TerePrev",
+      "kind": "requerimento conjunto aprovado segundo notícia; número não informado",
+      "people": [
+        {
+          "id": "professora-amanda",
+          "role": "autoria informada"
+        },
+        {
+          "id": "rangel",
+          "role": "autoria informada"
+        },
+        {
+          "id": "paulinho-nogueira",
+          "role": "autoria informada"
+        }
+      ],
+      "localities": [],
+      "source": "https://camarateresopolis.com.br/camara-de-teresopolis-aprova-projetos-nas-areas-de-saude-educacao-e-inclusao-social/"
+    },
+    {
+      "id": "nota-2025-05-21-beiralinha",
+      "date": "2025-05-21",
+      "title": "Sugestão de requerimento para reforma do Centro Comunitário da Beiralinha",
+      "kind": "sugestão noticiada; protocolo e aprovação não comprovados",
+      "people": [
+        {
+          "id": "mauricio-lopes",
+          "role": "sugestão"
+        }
+      ],
+      "localities": [
+        "Beiralinha"
+      ],
+      "source": "https://camarateresopolis.com.br/camara-de-teresopolis-aprova-projetos-nas-areas-de-saude-educacao-e-inclusao-social/"
+    }
+  ]
+}

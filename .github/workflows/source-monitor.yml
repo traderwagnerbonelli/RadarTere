@@ -1,0 +1,46 @@
+name: Monitorar alterações oficiais e pesquisar subsídio
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'collector/source_monitor.py'
+      - '.github/workflows/source-monitor.yml'
+      - 'tests/test_source_monitor.py'
+  schedule:
+    - cron: '15 7 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  index:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python collector/source_monitor.py monitor audit/doe-changes.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: doe-changes
+          path: audit/doe-changes.json
+          if-no-files-found: warn
+  historical:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - run: python collector/source_monitor.py archive audit/subsidy-candidates.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: subsidy-candidates-2024
+          path: audit/subsidy-candidates.json
+          if-no-files-found: warn

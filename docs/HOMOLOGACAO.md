@@ -1,0 +1,23 @@
+# Homologação técnica — Radar Terê
+
+[Prévia](https://traderwagnerbonelli.github.io/RadarTere/). Iniciativa independente, não um portal oficial da Câmara.
+
+| Verificar | Critério |
+|---|---|
+| Cadastro e ficha | Abrir perfil institucional; conferir nome, foto, partido, fonte e histórico datado. |
+| Proposições | Buscar 197, 001, Amanda e Alto; conferir origem e diferença entre minuta, pauta e notícia. |
+| Bairros | Buscar Alto e Beiralinha; distinguir menção, sugestão e pedido formal. Sem ranking não validado. |
+| DOE | Filtrar por ano, mês, número e tipo; abrir PDF, hash e execução de coleta. |
+| Financeiro | Conferir calendário 2025/2026, significado de competência ausente e acesso ao portal oficial. Não interpretar salário-base como pagamento. |
+| Correções | Registrar URL, identificador e inconsistência em [Issues](https://github.com/traderwagnerbonelli/RadarTere/issues); não anexar identificadores privados. |
+| Responsividade | Testar celular, teclado, contraste e navegação; comunicar falhas. |
+
+## Pendências que impedem declarar cobertura integral
+- Base estruturada de proposições, atas, votos e históricos de exercício, por fonte oficial; coletor ainda não validado.
+- Auditoria independente de folha, janeiro/2025 e dezembro/2026, distinção entre salário-base e pagamento.
+- Contagem de pedidos distintos por bairro e critérios de recorrência.
+- Execuções periódicas: confirmar monitor de catálogo e folha; publicação automática de fatos não liberada.
+- Licença de código e direitos de arquivos de terceiros antes de distribuição formal como software livre.
+
+## Operação
+A prévia é construída e publicada por GitHub Actions após testes. A execução de monitoramento gera artefatos de alterações; novas informações precisam de revisão antes da publicação. Em falha, preservar a versão anterior. O README contém referências e instruções para replicação. O pedido LAI está preparado e não foi submetido.

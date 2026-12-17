@@ -25,3 +25,8 @@
 - Triagem automatizada integral do catálogo de 185 PDFs (229 páginas, três páginas candidatas, sem falhas), com manifesto verificável por edição. Não equivale à cobertura integral de atividades parlamentares.
 - Oito referências numeradas de duas notícias da Câmara, isoladas da base primária; duas menções ao Alto sem contagem de pedidos.
 - Revisão agregada financeira fora de `site/`: 22 competências coletadas, 462 registros, soma parcial em centavos; janeiro/2025 e dezembro/2026 sem referência identificada. Auditoria independente e publicação de valores seguem bloqueadas.
+
+## 17/12/2026 — v0.10
+- Dez referências numeradas em notícias (incluindo requerimento de apoio e projeto de 2024 lido em 2025); três referências sem número, separadas dos totais, incluindo sugestão na Beiralinha. Todas com fonte oficial.
+- Monitor semanal de diferenças do catálogo oficial (novas entradas, removidas, URL alterada), com artefato para revisão. Não publica alterações automaticamente. Busca histórica de atos de subsídio em julho–outubro de 2024 em execução inicial; sem confirmação do ato aplicável.
+- Prévia de teste público: não representa uma auditoria integral. Consultar [roteiro de homologação](HOMOLOGACAO.md).

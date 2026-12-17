@@ -56,10 +56,18 @@ class PreviewProjectionTest(unittest.TestCase):
 
     def test_news_scope(self):
         records=project()["news_records"]
-        self.assertEqual(len(records),8)
-        self.assertEqual(sum(r["role"]=="vereador" for r in records),5)
+        self.assertEqual(len(records),10)
+        self.assertEqual(sum(r["role"]=="vereador" for r in records),6)
         self.assertEqual(sum("Alto" in r["localities"] for r in records),2)
         by_id={r["id"]:r for r in records}
         self.assertEqual(by_id["PL-022-2026"]["role"],"apresentador")
         self.assertIsNone(by_id["PL-076-2026"]["person"])
         self.assertTrue(all("vote" not in r and "attendance" not in r for r in records))
+
+    def test_news_notes(self):
+        notes=project()["news_notes"]
+        self.assertEqual(len(notes),3)
+        b=next(r for r in notes if r["localities"]==["Beiralinha"])
+        self.assertIn("protocolo e aprovação não comprovados",b["kind"])
+        self.assertEqual(b["people"][0]["role"],"sugestão")
+        self.assertTrue(all(r["id"].startswith("nota-") for r in notes))

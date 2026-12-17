@@ -19,6 +19,7 @@ Em Teresópolis, ainda não foi confirmado um sistema legislativo estruturado eq
 - [Replicação em outras cidades](docs/REPLICACAO.md)
 - [Minuta LAI](docs/PEDIDO_LAI.md)
 - [Estado](docs/STATUS.md)
+- [Roteiro de homologação](docs/HOMOLOGACAO.md)
 
 ## Execução
 `python -m http.server 8000 --directory site`
@@ -26,3 +27,5 @@ Em Teresópolis, ainda não foi confirmado um sistema legislativo estruturado eq
 `python collector/probe.py` (sondagem, não publicação).
 A prévia usa GitHub Pages; CI valida os arquivos antes do deploy. Existe workflow mensal de diagnóstico da folha, agendado para dia 20; não publica valores individuais. Um workflow semanal inventaria o Diário Oficial, também sem publicação automática. A coleta legislativa integral ainda não está implementada.
 Código publicamente visível; licença de código aberto formal ainda pendente. Fotografias e documentos de terceiros não estão automaticamente licenciados pelo projeto.
+
+O monitor semanal de diferenças do Diário Oficial registra novas entradas, remoções e alterações de URL comparadas ao catálogo revisado. Artefatos não são fatos publicados; revisão exigida. Busca histórica de atos de subsídio separada do acervo da legislatura.

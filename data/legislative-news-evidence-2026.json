@@ -84,6 +84,26 @@
         "Alto"
       ],
       "source": "https://camarateresopolis.com.br/camara-aprova-por-unanimidade-revogacao-da-lei-dos-20-andares-e-celebra-chegada-da-radioterapia-a-teresopolis/"
+    },
+    {
+      "id": "REQ-APOIO-001-2026",
+      "title": "Apoio ao Senado em matéria de proteção de crianças",
+      "date": "2026-02-26",
+      "role": "vereador",
+      "person": "professora-amanda",
+      "status": "aprovação noticiada",
+      "localities": [],
+      "source": "https://camarateresopolis.com.br/camara-de-teresopolis-debate-aguas-da-imperatriz-catadores-saude-e-seguranca-no-transito-na-3a-sessao-de-2026/"
+    },
+    {
+      "id": "PLC-009-2024",
+      "title": "Correção do número de vagas com gratificação de secretário geral de escola",
+      "date": "2025-05-21",
+      "role": "executivo",
+      "person": null,
+      "status": "leitura noticiada",
+      "localities": [],
+      "source": "https://camarateresopolis.com.br/camara-de-teresopolis-aprova-projetos-nas-areas-de-saude-educacao-e-inclusao-social/"
     }
   ]
 }

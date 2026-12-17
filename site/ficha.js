@@ -1,7 +1,7 @@
 'use strict';
 (async()=>{
   const api=window.RadarPreview,get=id=>document.getElementById(id),wanted=new URLSearchParams(location.search).get('id');
-  const {el,link,date,dossier,sessionCard,newsCard}=api;
+  const {el,link,date,dossier,sessionCard,newsCard,noteCard}=api;
   const status=get('status'),profile=get('profile'),activities=get('activities'),mandates=get('mandates'),localities=get('localities'),mentions=get('session-mentions'),news=get('profile-news');
   try{
     const res=await fetch('data/vereadores.json?v=06',{cache:'no-store'});if(!res.ok)throw Error();
@@ -43,6 +43,7 @@
     const reports=d.news_records.filter(r=>r.person?.id===wanted);
     if(!reports.length)el(news,'p','Nenhum registro atribuído nesta amostra de notícias, sem inferir ausência de atividade.');
     reports.forEach(r=>newsCard(news,r));
+    const notes=d.news_notes.filter(r=>r.people.some(p=>p.id===wanted));notes.forEach(r=>noteCard(get('profile-notes'),r));if(!notes.length)el(get('profile-notes'),'p','Nenhuma referência sem número associada nesta amostra.');
     const docs=d.dossiers.filter(x=>x.authors.some(a=>a.id===wanted));
     if(!docs.length){el(activities,'p','Nenhum dossiê associado nesta amostra. Isso não significa ausência de atividade parlamentar.');el(localities,'p','Nenhuma referência territorial associada nesta amostra.');}
     for(const doc of docs){
