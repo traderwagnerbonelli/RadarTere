@@ -191,6 +191,171 @@
       ],
       "localities": [],
       "source": "https://camarateresopolis.com.br/camara-debate-aplicacao-das-emendas-parlamentares-e-atendimento-da-saude-e-servicos-publicos/"
+    },
+    {
+      "id": "nota-2025-03-06-agua-quente-requerimento",
+      "date": "2025-03-06",
+      "title": "Solicitação de providências e informações sobre a infestação de moscas relatada em Água Quente",
+      "kind": "requerimento aprovado segundo notícia; número não informado",
+      "people": [
+        {
+          "id": "fabinho-file",
+          "role": "apresentação"
+        }
+      ],
+      "localities": [
+        "Água Quente"
+      ],
+      "source": "https://camarateresopolis.com.br/vereadores-cobram-providencias-sobre-infestacao-de-moscas-em-agua-quente/"
+    },
+    {
+      "id": "nota-2025-03-06-agua-quente-fiscalizacao",
+      "date": "2025-03-06",
+      "title": "Cobrança de fiscalização ambiental na região de Água Quente",
+      "kind": "manifestação noticiada; não comprova protocolo nem ocorrência alegada",
+      "people": [
+        {
+          "id": "rangel",
+          "role": "cobrança"
+        }
+      ],
+      "localities": [
+        "Água Quente"
+      ],
+      "source": "https://camarateresopolis.com.br/vereadores-cobram-providencias-sobre-infestacao-de-moscas-em-agua-quente/"
+    },
+    {
+      "id": "nota-2025-03-06-agua-quente-turismo",
+      "date": "2025-03-06",
+      "title": "Manifestação sobre reflexos relatados no turismo da região de Água Quente",
+      "kind": "manifestação noticiada; não comprova protocolo nem ocorrência alegada",
+      "people": [
+        {
+          "id": "cacau-reporter",
+          "role": "manifestação"
+        }
+      ],
+      "localities": [
+        "Água Quente"
+      ],
+      "source": "https://camarateresopolis.com.br/vereadores-cobram-providencias-sobre-infestacao-de-moscas-em-agua-quente/"
+    },
+    {
+      "id": "nota-2025-03-06-agua-quente-forca-tarefa",
+      "date": "2025-03-06",
+      "title": "Proposta de ação integrada dos órgãos públicos no debate sobre Água Quente",
+      "kind": "sugestão noticiada; protocolo e aprovação não comprovados",
+      "people": [
+        {
+          "id": "paulinho-nogueira",
+          "role": "sugestão"
+        }
+      ],
+      "localities": [
+        "Água Quente"
+      ],
+      "source": "https://camarateresopolis.com.br/vereadores-cobram-providencias-sobre-infestacao-de-moscas-em-agua-quente/"
+    },
+    {
+      "id": "nota-2025-03-06-agua-quente-oficios",
+      "date": "2025-03-06",
+      "title": "Sugestão de encaminhamento de ofícios a órgãos federais sobre Água Quente",
+      "kind": "sugestão noticiada; protocolo e aprovação não comprovados",
+      "people": [
+        {
+          "id": "dr-raimundo-amorim",
+          "role": "sugestão"
+        }
+      ],
+      "localities": [
+        "Água Quente"
+      ],
+      "source": "https://camarateresopolis.com.br/vereadores-cobram-providencias-sobre-infestacao-de-moscas-em-agua-quente/"
+    },
+    {
+      "id": "nota-2026-03-05-cruzeiro",
+      "date": "2026-03-05",
+      "title": "Relato de manutenção viária no Cruzeiro, atribuída a pedido de Dudu do Resgate",
+      "kind": "relato noticiado; pedido original e execução não comprovados",
+      "people": [
+        {
+          "id": "bruninho-almeida",
+          "role": "manifestação"
+        },
+        {
+          "id": "dudu-do-resgate",
+          "role": "pedido atribuído no relato"
+        }
+      ],
+      "localities": [
+        "Cruzeiro"
+      ],
+      "source": "https://camarateresopolis.com.br/camara-de-teresopolis-debate-cemiterio-municipal-cafe-popular-esporte-e-recuperacao-de-estradas-em-sessao-ordinaria/"
+    },
+    {
+      "id": "nota-2026-03-05-imbui-vargem",
+      "date": "2026-03-05",
+      "title": "Relato de obras viárias no Imbiú e na estrada da Vila do Hélio em Vargem Grande",
+      "kind": "manifestação noticiada; não comprova execução ou conclusão de obras",
+      "people": [
+        {
+          "id": "bruninho-almeida",
+          "role": "manifestação"
+        }
+      ],
+      "localities": [
+        "Imbiú",
+        "Vargem Grande"
+      ],
+      "source": "https://camarateresopolis.com.br/camara-de-teresopolis-debate-cemiterio-municipal-cafe-popular-esporte-e-recuperacao-de-estradas-em-sessao-ordinaria/"
+    },
+    {
+      "id": "nota-2026-03-05-canoas-prata-varginha",
+      "date": "2026-03-05",
+      "title": "Comunicação de previsão de manutenção viária em Canoas, Prata e Varginha",
+      "kind": "manifestação noticiada; não comprova execução ou conclusão de obras",
+      "people": [
+        {
+          "id": "paulinho-nogueira",
+          "role": "manifestação"
+        }
+      ],
+      "localities": [
+        "Canoas",
+        "Prata",
+        "Varginha"
+      ],
+      "source": "https://camarateresopolis.com.br/camara-de-teresopolis-debate-cemiterio-municipal-cafe-popular-esporte-e-recuperacao-de-estradas-em-sessao-ordinaria/"
+    },
+    {
+      "id": "nota-2026-03-05-meudon-cameras",
+      "date": "2026-03-05",
+      "title": "Solicitação de integração do monitoramento da praça do Jardim Meudon ao sistema da Polícia Militar",
+      "kind": "pedido noticiado; número e resultado não informados",
+      "people": [
+        {
+          "id": "andre-do-gas",
+          "role": "apresentação"
+        }
+      ],
+      "localities": [
+        "Jardim Meudon"
+      ],
+      "source": "https://camarateresopolis.com.br/camara-de-teresopolis-debate-cemiterio-municipal-cafe-popular-esporte-e-recuperacao-de-estradas-em-sessao-ordinaria/"
+    },
+    {
+      "id": "nota-2026-03-24-crefito-apoio",
+      "date": "2026-03-24",
+      "title": "Solicitação de apoio institucional à valorização de fisioterapeutas e terapeutas ocupacionais",
+      "kind": "pedido noticiado; documento de apoio emitido não comprovado",
+      "people": [
+        {
+          "id": "hygor-faraco",
+          "role": "apresentação"
+        }
+      ],
+      "localities": [],
+      "source": "https://camarateresopolis.com.br/camara-de-teresopolis-recebe-mobilizacao-do-crefito-e-vereador-pede-apoio-formal-a-valorizacao-de-fisioterapeutas-e-terapeutas-ocupacionais/"
     }
   ]
 }

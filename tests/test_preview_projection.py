@@ -56,7 +56,7 @@ class PreviewProjectionTest(unittest.TestCase):
 
     def test_news_scope(self):
         records=project()["news_records"]
-        self.assertEqual(len(records),10)
+        self.assertEqual(len(records),11)
         self.assertEqual(sum(r["role"]=="vereador" for r in records),6)
         self.assertEqual(sum("Alto" in r["localities"] for r in records),2)
         by_id={r["id"]:r for r in records}
@@ -66,7 +66,7 @@ class PreviewProjectionTest(unittest.TestCase):
 
     def test_news_notes(self):
         notes=project()["news_notes"]
-        self.assertEqual(len(notes),12)
+        self.assertEqual(len(notes),22)
         october=[r for r in notes if r['date']=='2026-10-06']
         self.assertEqual(len(october),9)
         self.assertEqual({l for r in october for l in r['localities']},{'Canoas','Bonsucesso','Caleme','Posse','Vargem Grande'})
@@ -75,6 +75,11 @@ class PreviewProjectionTest(unittest.TestCase):
         self.assertIn("protocolo e aprovação não comprovados",b["kind"])
         self.assertEqual(b["people"][0]["role"],"sugestão")
         self.assertTrue(all(r["id"].startswith("nota-") for r in notes))
+        agua=[r for r in notes if "Água Quente" in r["localities"]]
+        self.assertEqual(len(agua),5)
+        self.assertEqual(sum(r["kind"].startswith("requerimento aprovado") for r in agua),1)
+        self.assertEqual(sum("Canoas" in r["localities"] for r in notes),2)
+        self.assertEqual(sum(r["id"]=="PL-022-2026" for r in project()["news_records"]),1)
 
     def test_annual_budget_is_not_payroll(self):
         d=project();b=d["annual_budget"]
@@ -86,3 +91,4 @@ class PreviewProjectionTest(unittest.TestCase):
         self.assertEqual(len(b["sources"]),3)
         self.assertTrue(all(len(s["sha256"])==64 for s in b["sources"]))
         self.assertTrue(b["hash_run"].endswith("/50125271901"))
+
