@@ -66,7 +66,11 @@ class PreviewProjectionTest(unittest.TestCase):
 
     def test_news_notes(self):
         notes=project()["news_notes"]
-        self.assertEqual(len(notes),3)
+        self.assertEqual(len(notes),12)
+        october=[r for r in notes if r['date']=='2026-10-06']
+        self.assertEqual(len(october),9)
+        self.assertEqual({l for r in october for l in r['localities']},{'Canoas','Bonsucesso','Caleme','Posse','Vargem Grande'})
+        self.assertEqual(sum('Posse' in r['localities'] for r in october),3)
         b=next(r for r in notes if r["localities"]==["Beiralinha"])
         self.assertIn("protocolo e aprovação não comprovados",b["kind"])
         self.assertEqual(b["people"][0]["role"],"sugestão")

@@ -52,6 +52,145 @@
         "Beiralinha"
       ],
       "source": "https://camarateresopolis.com.br/camara-de-teresopolis-aprova-projetos-nas-areas-de-saude-educacao-e-inclusao-social/"
+    },
+    {
+      "id": "nota-2026-10-06-emendas",
+      "date": "2026-10-06",
+      "title": "Informações sobre emendas parlamentares dos exercícios 2025 e 2026",
+      "kind": "requerimento apresentado segundo notícia; número e resultado não informados",
+      "people": [
+        {
+          "id": "professora-amanda",
+          "role": "apresentação"
+        }
+      ],
+      "localities": [],
+      "source": "https://camarateresopolis.com.br/camara-debate-aplicacao-das-emendas-parlamentares-e-atendimento-da-saude-e-servicos-publicos/"
+    },
+    {
+      "id": "nota-2026-10-06-manilhas",
+      "date": "2026-10-06",
+      "title": "Pedido de informações sobre aquisição, estoque e fornecimento de manilhas; Canoas citada na manifestação",
+      "kind": "pedido de informação noticiado; número e resultado não informados",
+      "people": [
+        {
+          "id": "rangel",
+          "role": "apresentação"
+        }
+      ],
+      "localities": [
+        "Canoas"
+      ],
+      "source": "https://camarateresopolis.com.br/camara-debate-aplicacao-das-emendas-parlamentares-e-atendimento-da-saude-e-servicos-publicos/"
+    },
+    {
+      "id": "nota-2026-10-06-bonsucesso",
+      "date": "2026-10-06",
+      "title": "Cobrança sobre atendimento de ambulância em Bonsucesso",
+      "kind": "manifestação noticiada; não comprova protocolo nem ocorrência alegada",
+      "people": [
+        {
+          "id": "fidel-faria",
+          "role": "manifestação"
+        }
+      ],
+      "localities": [
+        "Bonsucesso"
+      ],
+      "source": "https://camarateresopolis.com.br/camara-debate-aplicacao-das-emendas-parlamentares-e-atendimento-da-saude-e-servicos-publicos/"
+    },
+    {
+      "id": "nota-2026-10-06-caleme-posse",
+      "date": "2026-10-06",
+      "title": "Manifestação sobre obras e anúncio de unidades de saúde no Caleme e na Posse",
+      "kind": "manifestação noticiada; não comprova execução ou conclusão de obras",
+      "people": [
+        {
+          "id": "vereador-toto-online",
+          "role": "manifestação"
+        }
+      ],
+      "localities": [
+        "Caleme",
+        "Posse"
+      ],
+      "source": "https://camarateresopolis.com.br/camara-debate-aplicacao-das-emendas-parlamentares-e-atendimento-da-saude-e-servicos-publicos/"
+    },
+    {
+      "id": "nota-2026-10-06-posse-saude",
+      "date": "2026-10-06",
+      "title": "Manifestação sobre investimentos em saúde para moradores da Posse",
+      "kind": "manifestação noticiada; não comprova pedido protocolado ou execução",
+      "people": [
+        {
+          "id": "paulinho-nogueira",
+          "role": "manifestação"
+        }
+      ],
+      "localities": [
+        "Posse"
+      ],
+      "source": "https://camarateresopolis.com.br/camara-debate-aplicacao-das-emendas-parlamentares-e-atendimento-da-saude-e-servicos-publicos/"
+    },
+    {
+      "id": "nota-2026-10-06-vargem-grande",
+      "date": "2026-10-06",
+      "title": "Relato sobre fornecimento de energia em Vargem Grande",
+      "kind": "manifestação noticiada; não comprova protocolo nem ocorrência alegada",
+      "people": [
+        {
+          "id": "bruninho-almeida",
+          "role": "manifestação"
+        }
+      ],
+      "localities": [
+        "Vargem Grande"
+      ],
+      "source": "https://camarateresopolis.com.br/camara-debate-aplicacao-das-emendas-parlamentares-e-atendimento-da-saude-e-servicos-publicos/"
+    },
+    {
+      "id": "nota-2026-10-06-posse-estrada",
+      "date": "2026-10-06",
+      "title": "Cobrança de fiscalização em intervenções na estrada de acesso à Posse",
+      "kind": "manifestação noticiada; não comprova protocolo nem ocorrência alegada",
+      "people": [
+        {
+          "id": "rangel",
+          "role": "cobrança"
+        }
+      ],
+      "localities": [
+        "Posse"
+      ],
+      "source": "https://camarateresopolis.com.br/camara-debate-aplicacao-das-emendas-parlamentares-e-atendimento-da-saude-e-servicos-publicos/"
+    },
+    {
+      "id": "nota-2026-10-06-recomecar-mulher",
+      "date": "2026-10-06",
+      "title": "Proposta de programa de microcrédito Recomeçar Mulher",
+      "kind": "encaminhamento a comissões noticiado; número não informado",
+      "people": [
+        {
+          "id": "marcia-valentim",
+          "role": "autoria informada"
+        }
+      ],
+      "localities": [],
+      "source": "https://camarateresopolis.com.br/camara-debate-aplicacao-das-emendas-parlamentares-e-atendimento-da-saude-e-servicos-publicos/"
+    },
+    {
+      "id": "nota-2026-10-06-relacionamentos",
+      "date": "2026-10-06",
+      "title": "Proposta de semana de conscientização sobre relacionamentos saudáveis",
+      "kind": "encaminhamento a comissões noticiado; número não informado",
+      "people": [
+        {
+          "id": "paulinho-nogueira",
+          "role": "autoria informada"
+        }
+      ],
+      "localities": [],
+      "source": "https://camarateresopolis.com.br/camara-debate-aplicacao-das-emendas-parlamentares-e-atendimento-da-saude-e-servicos-publicos/"
     }
   ]
 }

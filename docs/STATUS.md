@@ -40,3 +40,6 @@
 ## 17/12/2026 — v0.11
 - Pesquisa histórica jul–out/2024: [execução 50125271901](https://github.com/traderwagnerbonelli/RadarTere/actions/runs/50125271901), 28/28 PDFs lidos, nenhuma página candidata; nenhum resultado comprova ausência ou valor de subsídio. A folha individual permanece bloqueada.
 - Catálogo DOE: atualização incremental automática de metadados e hashes, teste e versionamento, com bloqueio de alteração/remoção e falha. Novos textos não são classificados automaticamente como atividades. Primeira execução de atualização e publicação em validação.
+
+- Nove referências da notícia institucional de 06/10/2026 incorporadas em seção sem número; cinco localidades mencionadas; não representam pedidos formalizados nem fatos confirmados independentemente.
+- Primeira execução incremental 50140211678 leu a nova edição 78 e produziu 186 metadados/230 páginas localmente; teste antigo com total fixo bloqueou o commit e publicação. Corrigida a asserção para admitir apenas expansão consistente, com preservação do acervo histórico. Nova tentativa.
