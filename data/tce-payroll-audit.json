@@ -1,0 +1,325 @@
+{
+  "scope": "Agregado SIGFIS da categoria Agente Político da unidade Câmara; remuneração conforme campo da API, sem identidade ou comprovação de pagamento. Coincidência numérica não prova equivalência contábil ao salário-base do CSV.",
+  "unit": "CAMARA TERESOPOLIS",
+  "group": "Agente Político",
+  "documentation": "https://dados.tcerj.tc.br/api/v1/docs",
+  "years": [
+    {
+      "year": 2025,
+      "source": "https://dados.tcerj.tc.br/api/v1/situacao_funcional?ano=2025&municipio=Teres%C3%B3polis&inicio=0&limite=1000",
+      "sha256": "a25c6b99ca4a64460dfe744ca4225707ec1f0a0813422718ce1aa9ee41100bb0",
+      "returned_rows": 131,
+      "monthly": [
+        {
+          "competence": "2025-01",
+          "quantity": 21,
+          "remuneration_cents": 18939900
+        },
+        {
+          "competence": "2025-02",
+          "quantity": 21,
+          "remuneration_cents": 18939900
+        },
+        {
+          "competence": "2025-03",
+          "quantity": 21,
+          "remuneration_cents": 18939900
+        },
+        {
+          "competence": "2025-04",
+          "quantity": 21,
+          "remuneration_cents": 18939900
+        },
+        {
+          "competence": "2025-05",
+          "quantity": 21,
+          "remuneration_cents": 18939900
+        },
+        {
+          "competence": "2025-06",
+          "quantity": 21,
+          "remuneration_cents": 18939900
+        },
+        {
+          "competence": "2025-07",
+          "quantity": 21,
+          "remuneration_cents": 18939900
+        },
+        {
+          "competence": "2025-08",
+          "quantity": 21,
+          "remuneration_cents": 18452205
+        },
+        {
+          "competence": "2025-09",
+          "quantity": 21,
+          "remuneration_cents": 18939900
+        },
+        {
+          "competence": "2025-10",
+          "quantity": 21,
+          "remuneration_cents": 18939900
+        },
+        {
+          "competence": "2025-11",
+          "quantity": 21,
+          "remuneration_cents": 18939900
+        },
+        {
+          "competence": "2025-12",
+          "quantity": 21,
+          "remuneration_cents": 18939900
+        }
+      ],
+      "comparison": [
+        {
+          "competence": "2025-01",
+          "tce_quantity": 21,
+          "tce_remuneration_cents": 18939900,
+          "csv_records": null,
+          "csv_salary_base_cents": null,
+          "comparison": "somente_tce"
+        },
+        {
+          "competence": "2025-02",
+          "tce_quantity": 21,
+          "tce_remuneration_cents": 18939900,
+          "csv_records": 21,
+          "csv_salary_base_cents": 18939900,
+          "comparison": "coincidencia_numerica"
+        },
+        {
+          "competence": "2025-03",
+          "tce_quantity": 21,
+          "tce_remuneration_cents": 18939900,
+          "csv_records": 21,
+          "csv_salary_base_cents": 18939900,
+          "comparison": "coincidencia_numerica"
+        },
+        {
+          "competence": "2025-04",
+          "tce_quantity": 21,
+          "tce_remuneration_cents": 18939900,
+          "csv_records": 21,
+          "csv_salary_base_cents": 18939900,
+          "comparison": "coincidencia_numerica"
+        },
+        {
+          "competence": "2025-05",
+          "tce_quantity": 21,
+          "tce_remuneration_cents": 18939900,
+          "csv_records": 21,
+          "csv_salary_base_cents": 18939900,
+          "comparison": "coincidencia_numerica"
+        },
+        {
+          "competence": "2025-06",
+          "tce_quantity": 21,
+          "tce_remuneration_cents": 18939900,
+          "csv_records": 21,
+          "csv_salary_base_cents": 18939900,
+          "comparison": "coincidencia_numerica"
+        },
+        {
+          "competence": "2025-07",
+          "tce_quantity": 21,
+          "tce_remuneration_cents": 18939900,
+          "csv_records": 21,
+          "csv_salary_base_cents": 18939900,
+          "comparison": "coincidencia_numerica"
+        },
+        {
+          "competence": "2025-08",
+          "tce_quantity": 21,
+          "tce_remuneration_cents": 18452205,
+          "csv_records": 21,
+          "csv_salary_base_cents": 18729457,
+          "comparison": "divergencia_numerica"
+        },
+        {
+          "competence": "2025-09",
+          "tce_quantity": 21,
+          "tce_remuneration_cents": 18939900,
+          "csv_records": 21,
+          "csv_salary_base_cents": 18939900,
+          "comparison": "coincidencia_numerica"
+        },
+        {
+          "competence": "2025-10",
+          "tce_quantity": 21,
+          "tce_remuneration_cents": 18939900,
+          "csv_records": 21,
+          "csv_salary_base_cents": 18939900,
+          "comparison": "coincidencia_numerica"
+        },
+        {
+          "competence": "2025-11",
+          "tce_quantity": 21,
+          "tce_remuneration_cents": 18939900,
+          "csv_records": 21,
+          "csv_salary_base_cents": 18939900,
+          "comparison": "coincidencia_numerica"
+        },
+        {
+          "competence": "2025-12",
+          "tce_quantity": 21,
+          "tce_remuneration_cents": 18939900,
+          "csv_records": 21,
+          "csv_salary_base_cents": 18939900,
+          "comparison": "coincidencia_numerica"
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "source": "https://dados.tcerj.tc.br/api/v1/situacao_funcional?ano=2026&municipio=Teres%C3%B3polis&inicio=0&limite=1000",
+      "sha256": "fb5e42dcdce22749a18c31f208819ae742a1948f934eb2c87dc7503e3aa3fcba",
+      "returned_rows": 114,
+      "monthly": [
+        {
+          "competence": "2026-01",
+          "quantity": 21,
+          "remuneration_cents": 18939900
+        },
+        {
+          "competence": "2026-02",
+          "quantity": 21,
+          "remuneration_cents": 18939900
+        },
+        {
+          "competence": "2026-03",
+          "quantity": 21,
+          "remuneration_cents": 18939900
+        },
+        {
+          "competence": "2026-04",
+          "quantity": 21,
+          "remuneration_cents": 18939900
+        },
+        {
+          "competence": "2026-05",
+          "quantity": 21,
+          "remuneration_cents": 18939900
+        },
+        {
+          "competence": "2026-06",
+          "quantity": 21,
+          "remuneration_cents": 18939900
+        },
+        {
+          "competence": "2026-07",
+          "quantity": 21,
+          "remuneration_cents": 18939900
+        },
+        {
+          "competence": "2026-08",
+          "quantity": 21,
+          "remuneration_cents": 18939900
+        },
+        {
+          "competence": "2026-09",
+          "quantity": 21,
+          "remuneration_cents": 18939900
+        },
+        {
+          "competence": "2026-10",
+          "quantity": 21,
+          "remuneration_cents": 18939900
+        }
+      ],
+      "comparison": [
+        {
+          "competence": "2026-01",
+          "tce_quantity": 21,
+          "tce_remuneration_cents": 18939900,
+          "csv_records": 21,
+          "csv_salary_base_cents": 18939900,
+          "comparison": "coincidencia_numerica"
+        },
+        {
+          "competence": "2026-02",
+          "tce_quantity": 21,
+          "tce_remuneration_cents": 18939900,
+          "csv_records": 21,
+          "csv_salary_base_cents": 18939900,
+          "comparison": "coincidencia_numerica"
+        },
+        {
+          "competence": "2026-03",
+          "tce_quantity": 21,
+          "tce_remuneration_cents": 18939900,
+          "csv_records": 21,
+          "csv_salary_base_cents": 18939900,
+          "comparison": "coincidencia_numerica"
+        },
+        {
+          "competence": "2026-04",
+          "tce_quantity": 21,
+          "tce_remuneration_cents": 18939900,
+          "csv_records": 21,
+          "csv_salary_base_cents": 18939900,
+          "comparison": "coincidencia_numerica"
+        },
+        {
+          "competence": "2026-05",
+          "tce_quantity": 21,
+          "tce_remuneration_cents": 18939900,
+          "csv_records": 21,
+          "csv_salary_base_cents": 18939900,
+          "comparison": "coincidencia_numerica"
+        },
+        {
+          "competence": "2026-06",
+          "tce_quantity": 21,
+          "tce_remuneration_cents": 18939900,
+          "csv_records": 21,
+          "csv_salary_base_cents": 18939900,
+          "comparison": "coincidencia_numerica"
+        },
+        {
+          "competence": "2026-07",
+          "tce_quantity": 21,
+          "tce_remuneration_cents": 18939900,
+          "csv_records": 21,
+          "csv_salary_base_cents": 18939900,
+          "comparison": "coincidencia_numerica"
+        },
+        {
+          "competence": "2026-08",
+          "tce_quantity": 21,
+          "tce_remuneration_cents": 18939900,
+          "csv_records": 21,
+          "csv_salary_base_cents": 18939900,
+          "comparison": "coincidencia_numerica"
+        },
+        {
+          "competence": "2026-09",
+          "tce_quantity": 21,
+          "tce_remuneration_cents": 18939900,
+          "csv_records": 21,
+          "csv_salary_base_cents": 18939900,
+          "comparison": "coincidencia_numerica"
+        },
+        {
+          "competence": "2026-10",
+          "tce_quantity": 21,
+          "tce_remuneration_cents": 18939900,
+          "csv_records": 21,
+          "csv_salary_base_cents": 18939900,
+          "comparison": "coincidencia_numerica"
+        },
+        {
+          "competence": "2026-11",
+          "tce_quantity": null,
+          "tce_remuneration_cents": null,
+          "csv_records": 21,
+          "csv_salary_base_cents": 18939900,
+          "comparison": "somente_csv"
+        }
+      ]
+    }
+  ],
+  "validated_for_publication": false,
+  "run": "https://github.com/traderwagnerbonelli/RadarTere/actions/runs/50204860559",
+  "checked": "2026-12-17"
+}

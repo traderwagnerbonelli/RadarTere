@@ -4,7 +4,7 @@
   const norm=x=>String(x??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
   const fmt=x=>Number(x).toLocaleString('pt-BR');
   const date=x=>String(x).split('-').reverse().join('/');
-  const allowed=new Set(['camarateresopolis.com.br','dados.teresopolis.rj.gov.br','contabilidadeteresopolis.oppcloud.com.br','github.com']);
+  const allowed=new Set(['camarateresopolis.com.br','dados.teresopolis.rj.gov.br','contabilidadeteresopolis.oppcloud.com.br','github.com','dados.tcerj.tc.br']);
   function el(parent,tag,text,cls){const e=document.createElement(tag);if(text!==null&&text!==undefined)e.textContent=text;if(cls)e.className=cls;parent.append(e);return e}
   function link(parent,href,label,internal=false){
     const u=new URL(href,location.href);
@@ -12,7 +12,7 @@
     const a=el(parent,'a',label);a.href=u.href;return a;
   }
   function navPerson(parent,p){return link(parent,'ficha.html?id='+encodeURIComponent(p.id),p.name,true)}
-  const data=()=>fetch('data/preview-evidence.json?v=14',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Dados indisponíveis');return r.json()});
+  const data=()=>fetch('data/preview-evidence.json?v=15',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Dados indisponíveis');return r.json()});
   function dossier(parent,d){
     const a=el(parent,'article',null,'card');
     el(a,'span',d.type,'eyebrow');el(a,'h2',d.id+' — '+d.title);
@@ -145,6 +145,24 @@
       el(a,'p',fmt(y.rows)+' registros pessoa-competência · Identidade: '+y.identity_status);
       link(a,y.evidence,'Execução de auditoria');
       const details=el(a,'details');el(details,'summary','Hash do CSV');el(details,'p','SHA-256: '+y.sha256,'hash');
+    }
+    const audit=d.tce_payroll, tce=get('fin-tce');
+    if(audit&&tce){
+      const statusLabels={coincidencia_numerica:'Coincidência numérica',divergencia_numerica:'Divergência numérica',somente_tce:'Apenas TCE-RJ',somente_csv:'Apenas CSV da Câmara'};
+      const all=audit.years.flatMap(y=>y.months);
+      const summary=el(tce,'div',null,'grid');
+      for(const [key,label] of Object.entries(statusLabels)){const a=el(summary,'article',null,'card');el(a,'div',fmt(all.filter(r=>r.status===key).length),'metric');el(a,'h3',label)}
+      for(const y of audit.years){
+        const a=el(tce,'section',null,'calendar-year');el(a,'h3',String(y.year));
+        const list=el(a,'ul');
+        for(let m=1;m<=12;m++){
+          const key=y.year+'-'+String(m).padStart(2,'0'),r=y.months.find(r=>r.competence===key);
+          el(list,'li',names[m-1]+' — '+(r?statusLabels[r.status]:'Não localizada nas duas fontes'));
+        }
+        link(a,y.source,'Consultar agregados da API oficial · '+y.year);
+        const detail=el(a,'details');el(detail,'summary','Hash da resposta');el(detail,'p','SHA-256: '+y.sha256,'hash');
+      }
+      el(tce,'p',audit.scope,'notice');link(tce,audit.documentation,'Documentação da API do TCE-RJ');el(tce,'span',' · ');link(tce,audit.run,'Execução de conferência');
     }
     get('fin-status').textContent='Atualização da evidência: '+date(d.checked)+'. O calendário não cobre exercícios futuros.';
   }

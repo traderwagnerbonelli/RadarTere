@@ -129,6 +129,35 @@ def news_projection(root,people):
         raise ValueError("Relatos ausentes ou duplicados")
     return rows
 
+def tce_payroll_projection(root):
+    """Publica a cobertura cruzada, nunca os valores nem uma folha nominal."""
+    try:
+        from .tce_payroll import compare,query
+    except ImportError:
+        from tce_payroll import compare,query
+    raw=read(root,"data/tce-payroll-audit.json")
+    local=read(root,"data/payroll-aggregate-review.json")
+    if raw["validated_for_publication"] is not False or raw["unit"]!="CAMARA TERESOPOLIS" or raw["group"]!="Agente Político" or raw["checked"]!="2026-12-17":
+        raise ValueError("Escopo de auditoria TCE alterado")
+    expected=[(2025,131,"a25c6b99ca4a64460dfe744ca4225707ec1f0a0813422718ce1aa9ee41100bb0",list(range(1,13))),(2026,114,"fb5e42dcdce22749a18c31f208819ae742a1948f934eb2c87dc7503e3aa3fcba",list(range(1,11)))]
+    if len(raw["years"])!=2:raise ValueError("Exercícios TCE divergentes")
+    result=[]
+    for y,(year,count,sha,months) in zip(raw["years"],expected):
+        if (y["year"],y["returned_rows"],y["sha256"],y["source"])!=(year,count,sha,query(year)):
+            raise ValueError("Proveniência TCE divergente")
+        if [r["competence"] for r in y["monthly"]]!=[f"{year}-{m:02}" for m in months]:
+            raise ValueError("Cobertura TCE divergente")
+        if any(r["quantity"]!=21 or type(r["remuneration_cents"]) is not int or r["remuneration_cents"]<=0 for r in y["monthly"]):
+            raise ValueError("Agregado TCE inválido")
+        calculated=compare(y,next(x for x in local["years"] if x["year"]==str(year)))
+        if calculated!=y["comparison"]:raise ValueError("Comparação TCE divergente")
+        result.append({"year":year,"source":url(y["source"],"dados.tcerj.tc.br"),"sha256":sha,"months":[{"competence":r["competence"],"status":r["comparison"]} for r in calculated]})
+    statuses={r["competence"]:r["status"] for y in result for r in y["months"]}
+    if len(statuses)!=23 or {k:v for k,v in statuses.items() if v!="coincidencia_numerica"}!={"2025-01":"somente_tce","2025-08":"divergencia_numerica","2026-11":"somente_csv"}:
+        raise ValueError("Resultado de conferência não revisado")
+    return {"checked":raw["checked"],"run":run_url(raw["run"]),"documentation":url(raw["documentation"],"dados.tcerj.tc.br"),"years":result,
+            "scope":"Comparação numérica entre remuneração agregada SIGFIS da categoria Agente Político (Câmara) e salário-base mensal do CSV. Não estabelece equivalência contábil, identidade nominal ou pagamento efetivo. Não preenche lacunas do CSV."}
+
 def budget_projection(root):
     b=read(root,"data/annual-budget-2025.json")
     fields=("authorized_cents","committed_cents","liquidated_cents","paid_cents","personnel_and_charges_paid_cents","remaining_authorization_cents")
@@ -219,6 +248,6 @@ def project(root=ROOT):
             "geo":{"labels":labels,"rows":geo["csv"]["rows"],"blank":geo["csv"]["blank_bairro"],
                    "source":url(geo["catalog"],GEO),"resource":url(geo["csv"]["url"],GEO),"sha256":geo["csv"]["sha256"],
                    "cep_inconsistency":geo["csv"]["cep_localidade_inconsistency"],"scope":"Rótulos postais, não limites oficiais nem pedidos."},
-            "annual_budget":budget_projection(root),"payroll":{"source":url(p["source"],FIN),"scope":p["scope"],"years":years},
+            "annual_budget":budget_projection(root),"tce_payroll":tce_payroll_projection(root),"payroll":{"source":url(p["source"],FIN),"scope":p["scope"],"years":years},
             "gazette":validate_gazette(read(root,"site/data/doe-catalog.json"),read(root,"site/data/doe-triage-coverage.json"))}
 
