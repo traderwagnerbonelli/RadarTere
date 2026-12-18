@@ -1,5 +1,11 @@
 name: Atualizar diagnóstico mensal da folha
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'collector/payroll_crosscheck.py'
+      - 'tests/test_payroll_crosscheck.py'
+      - '.github/workflows/payroll-monthly.yml'
   workflow_dispatch:
   schedule:
     # Dia 20, 03:00 em Brasília (06:00 UTC), para dar tempo à publicação oficial.
@@ -12,7 +18,7 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -28,12 +34,13 @@ jobs:
           mkdir -p diagnostics
           year=$(TZ=America/Sao_Paulo date +%Y)
           month=$(TZ=America/Sao_Paulo date +%m)
-          python -m collector.payroll_history "${year}-01" | tee "diagnostics/payroll-${year}.jsonl"
-          if [ "$month" = "01" ] && [ "$year" -gt 2025 ]; then
-            sleep 20
-            prior=$((year-1))
-            python -m collector.payroll_history "${prior}-01" | tee "diagnostics/payroll-${prior}.jsonl"
+          if [ "$month" = "01" ]; then
+            year=$((year-1))
           fi
+          if [ "$year" -lt 2025 ]; then exit 1; fi
+          if [ "$year" -gt 2028 ]; then year=2028; fi
+          python -m collector.payroll_history "${year}-01" | tee "diagnostics/payroll-${year}.jsonl"
+          python -m collector.payroll_crosscheck "${year}" "diagnostics/payroll-${year}.jsonl" "diagnostics/crosscheck-${year}.json"
       - uses: actions/upload-artifact@v4
         if: success()
         with:
