@@ -21,9 +21,39 @@
     internal(out,'transparencia.html','Consultar fontes, limites e cobertura');
   }
   get('method-button').addEventListener('click',()=>open('Como ler os cards?',method));
+  function resultList(out,rows){
+    const controls=el(out,'section',null,'record-controls');
+    const topicBar=el(controls,'div',null,'topic-bar');topicBar.setAttribute('role','group');topicBar.setAttribute('aria-label','Filtrar por assunto');
+    const topics=[...new Set(rows.map(r=>r.theme))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+    let selected='', buttons=[];
+    for(const topic of ['',...topics]){
+      const btn=el(topicBar,'button',(topic||'Todos')+' ('+rows.filter(r=>!topic||r.theme===topic).length+')','topic-button');
+      btn.type='button';btn.setAttribute('aria-pressed',String(!topic));buttons.push({btn,topic});btn.addEventListener('click',()=>{selected=topic;buttons.forEach(x=>x.btn.setAttribute('aria-pressed',String(x.topic===selected)));refresh()});
+    }
+    const fields=el(controls,'div',null,'record-fields');
+    const label=el(fields,'label','Buscar nesta lista');const q=el(label,'input');q.type='search';q.placeholder='Assunto, bairro, número...';
+    const typeLabel=el(fields,'label','Tipo de registro');const kind=el(typeLabel,'select');const all=el(kind,'option','Todos os tipos');all.value='';
+    for(const t of [...new Set(rows.map(r=>r.kind))].sort()){const opt=el(kind,'option',t);opt.value=t}
+    const status=el(out,'p',null,'results-status');status.setAttribute('role','status');
+    const list=el(out,'div',null,'record-list');
+    function refresh(){
+      const selectedRows=model.evidenceFilter(rows,selected,kind.value,q.value);
+      status.textContent=selectedRows.length+' de '+rows.length+' registros exibidos nesta amostra.';
+      list.replaceChildren();
+      if(!selectedRows.length)el(list,'p','Nenhum registro correspondente nesta amostra.','muted');
+      for(const r of selectedRows){
+        const a=el(list,'article',null,'record-item');
+        const meta=el(a,'div',null,'record-meta');el(meta,'span',r.theme,'record-topic');el(meta,'span',date(r.date));el(meta,'span',r.number||'Nº não informado');
+        el(a,'h3',r.title);el(a,'p',r.kind+' · '+r.detail);
+        if(r.localities.length)el(a,'p','Localidades: '+r.localities.join(', '),'record-localities');
+        const links=el(a,'div',null,'record-links');for(const item of r.links){const anchor=official(links,item.url,item.label+' ↗');if(anchor){anchor.target='_blank';anchor.rel='noopener noreferrer'}}
+      }
+    }
+    q.addEventListener('input',refresh);kind.addEventListener('change',refresh);refresh();
+  }
   function detail(p,kind){
     const wanted=model.id(p),v=model.person(d,wanted);
-    const labels={activity:'Atuação documentada',attendance:'Presença em sessões',pay:'Remuneração',vote:'Votos nominais',history:'Histórico documentado'};
+    const labels={activity:'Atuação documentada',local:'Referências nos bairros',projects:'Projetos de lei numerados',attendance:'Presença em sessões',pay:'Remuneração',vote:'Votos nominais',history:'Histórico documentado'};
     open(p.name+' · '+labels[kind],out=>{
       if(kind==='attendance'||kind==='vote'){
         el(out,'p','Não validado','metric');
@@ -37,15 +67,10 @@
         }
         internal(out,'financeiro.html','Consultar auditoria financeira e balanço');
       }else if(!v){el(out,'p','Evidências temporariamente indisponíveis; consulte as fontes oficiais.','notice')}
-      else if(kind==='activity'){
-        el(out,'p','Referências vinculadas nesta amostra — não equivalem à produtividade total. A autoria, a apresentação e a manifestação são distinguidas.','notice');
-        el(out,'h3','Identificações numeradas: '+v.numbered);
-        v.docs.forEach(r=>dossier(out,r));v.reports.forEach(r=>newsCard(out,r));
-        if(!v.numbered)el(out,'p','Nenhuma identificação numerada localizada nesta amostra.');
-        el(out,'h3','Referências sem número: '+v.notes.length);v.notes.forEach(r=>noteCard(out,r));
-        if(!v.notes.length)el(out,'p','Nenhuma referência sem número localizada nesta amostra.');
-        el(out,'h3','Manifestações em pauta: '+v.sessions.length);v.sessions.forEach(({s,i,mentions})=>sessionCard(out,s,[{...i,mentions}]));
-        if(!v.sessions.length)el(out,'p','Nenhuma manifestação localizada nesta amostra.');
+      else if(['activity','local','projects'].includes(kind)){
+        el(out,'p','Amostra de documentos e notícias oficiais, não o total de pedidos ou de trabalho. Os assuntos são classificados pelo Radar; o link identifica a fonte disponível.','notice');
+        const rows=model.viewRows(model.activityRows(v,wanted),kind);
+        resultList(out,rows);
       }else{
         const rows=model.history(v,wanted);
         el(out,'p','Cronologia das ocorrências documentadas. Não comprova presença, mandato contínuo ou total de trabalho.','notice');
@@ -66,10 +91,16 @@
     try{const u=new URL(p.photo_url);if(u.protocol==='https:'&&u.hostname==='camarateresopolis.com.br'){const img=el(portrait,'img');img.alt='';img.loading='lazy';img.decoding='async';img.onerror=()=>img.remove();img.src=u.href}}catch{}
     const info=el(top,'div');el(info,'h3',p.name);el(info,'p',p.party+(p.office?' · '+p.office:''));
     const m=el(a,'div',null,'stats'),v=model.person(d,model.id(p));
-    stat(m,p,'activity','Atuação',v&&v.numbered?String(v.numbered)+' ref.':v&&(v.notes.length||v.sessions.length)?'Outros relatos':v?'Não localizado':'Indisponível',v?(v.notes.length+' sem nº · '+v.sessions.length+' em pauta'):'Amostra documental',!v||!v.numbered);
+    const records=model.activityRows(v,model.id(p));
+    stat(m,p,'activity','Atuação',v?(records.length?records.length+' registros':'Não localizado'):'Indisponível','Nesta amostra',!v||!records.length);
     stat(m,p,'attendance','Presença','Não validado','Sessões e frequência',true);
     stat(m,p,'pay','Remuneração','Não validado','Mensal e legislatura',true);
     stat(m,p,'vote','Votos','Não validado','Votação nominal',true);
+    const quick=el(a,'div',null,'record-shortcuts');
+    for(const [scope,label] of [['local','Referências nos bairros'],['projects','Projetos de lei numerados']]){
+      const count=model.viewRows(records,scope).length;
+      const btn=el(quick,'button',null,'record-shortcut');btn.type='button';el(btn,'span',label);el(btn,'strong',v&&count?String(count):'—');el(btn,'span','↗');btn.setAttribute('aria-label',p.name+' — '+label+': '+(v?(count||'nenhum localizado na amostra'):'indisponível'));btn.addEventListener('click',()=>detail(p,scope));
+    }
     const bottom=el(a,'div',null,'person-bottom'),button=el(bottom,'button','Ver histórico ↗','dash-button');button.type='button';button.addEventListener('click',()=>detail(p,'history'));official(bottom,p.profile_url,'Perfil oficial ↗');
   }
   function render(){
@@ -84,9 +115,9 @@
     e.preventDefault();const query=get('district-query').value.trim();if(!query||!d)return;
     const v=model.district(d,query);
     open('Localidade: '+query,out=>{
-      el(out,'p',v.docs.length+' minuta(s), '+v.reports.length+' referência(s) numerada(s) e '+v.notes.length+' relato(s) sem número. São menções territoriais, não um total de pedidos ou obras.','notice');
-      if(!v.docs.length&&!v.reports.length&&!v.notes.length)el(out,'p','Nenhuma correspondência nesta amostra. Isso não implica que nunca houve solicitações.');
-      v.docs.forEach(x=>dossier(out,x));v.reports.forEach(x=>newsCard(out,x));v.notes.forEach(x=>noteCard(out,x));internal(out,'bairros.html','Consultar cadastro de localidades e fontes');
+      el(out,'p','Menções territoriais em documentos e notícias oficiais. Não representam a quantidade de pedidos formais ou obras executadas.','notice');
+      resultList(out,model.activityRows(v));
+      internal(out,'bairros.html','Consultar cadastro de localidades e fontes');
     });
   });
   get('budget-button').addEventListener('click',()=>{if(!d)return;const b=d.annual_budget;open('Dinheiro público · balanço de '+b.year,out=>{

@@ -95,7 +95,15 @@ class PreviewProjectionTest(unittest.TestCase):
 
     def test_news_notes(self):
         notes=project()["news_notes"]
-        self.assertEqual(len(notes),22)
+        self.assertEqual(len(notes),31)
+        march=[r for r in notes if r["date"]=="2026-03-03"]
+        self.assertEqual(len(march),7)
+        both=next(r for r in march if r["id"]=="nota-2026-03-03-pavimento")
+        self.assertEqual({p["id"] for p in both["people"]},{"paulinho-nogueira","andre-do-gas"})
+        self.assertEqual(set(both["localities"]),{"Centro","Pimenteiras","Tenente Luiz Meireles"})
+        self.assertIn("não comprovados",both["kind"])
+        honor=next(r for r in notes if r["id"]=="nota-2026-04-28-minuto-silencio")
+        self.assertIn("não equivale a moção",honor["kind"])
         october=[r for r in notes if r['date']=='2026-10-06']
         self.assertEqual(len(october),9)
         self.assertEqual({l for r in october for l in r['localities']},{'Canoas','Bonsucesso','Caleme','Posse','Vargem Grande'})

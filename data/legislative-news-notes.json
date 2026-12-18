@@ -356,6 +356,147 @@
       ],
       "localities": [],
       "source": "https://camarateresopolis.com.br/camara-de-teresopolis-recebe-mobilizacao-do-crefito-e-vereador-pede-apoio-formal-a-valorizacao-de-fisioterapeutas-e-terapeutas-ocupacionais/"
+    },
+    {
+      "id": "nota-2026-03-03-cuidadores",
+      "date": "2026-03-03",
+      "title": "Indicação sobre continuidade dos contratos de cuidadores nas escolas municipais",
+      "kind": "indicação noticiada; número, protocolo e resultado não informados",
+      "people": [
+        {
+          "id": "diego-barbosa",
+          "role": "apresentação"
+        }
+      ],
+      "localities": [],
+      "source": "https://camarateresopolis.com.br/camara-de-teresopolis-aprova-reajuste-salarial-dos-servidores-e-debate-educacao-saude-e-obras/"
+    },
+    {
+      "id": "nota-2026-03-03-fontes",
+      "date": "2026-03-03",
+      "title": "Solicitação de sinalização da qualidade da água das fontes",
+      "kind": "solicitação verbal noticiada; não comprova protocolo ou execução",
+      "people": [
+        {
+          "id": "hygor-faraco",
+          "role": "solicitação verbal"
+        }
+      ],
+      "localities": [],
+      "source": "https://camarateresopolis.com.br/camara-de-teresopolis-aprova-reajuste-salarial-dos-servidores-e-debate-educacao-saude-e-obras/"
+    },
+    {
+      "id": "nota-2026-03-03-praca-olimpica",
+      "date": "2026-03-03",
+      "title": "Solicitação de vistoria e laudo de segurança em imóvel na Praça Olímpica",
+      "kind": "apelo noticiado; número, protocolo e resultado não informados",
+      "people": [
+        {
+          "id": "dr-raimundo-amorim",
+          "role": "solicitação"
+        }
+      ],
+      "localities": [
+        "Praça Olímpica"
+      ],
+      "source": "https://camarateresopolis.com.br/camara-de-teresopolis-aprova-reajuste-salarial-dos-servidores-e-debate-educacao-saude-e-obras/"
+    },
+    {
+      "id": "nota-2026-03-03-sao-pedro",
+      "date": "2026-03-03",
+      "title": "Informe sobre atendimento móvel de saúde no São Pedro",
+      "kind": "informe noticiado; o registro não comprova autoria do serviço nem sua execução",
+      "people": [
+        {
+          "id": "marcia-valentim",
+          "role": "informe"
+        }
+      ],
+      "localities": [
+        "São Pedro"
+      ],
+      "source": "https://camarateresopolis.com.br/camara-de-teresopolis-aprova-reajuste-salarial-dos-servidores-e-debate-educacao-saude-e-obras/"
+    },
+    {
+      "id": "nota-2026-03-03-br495",
+      "date": "2026-03-03",
+      "title": "Relato de ofício ao DNIT sobre interdição da BR-495 e caminhos alternativos",
+      "kind": "manifestação noticiada; ofício e execução não comprovados",
+      "people": [
+        {
+          "id": "cacau-reporter",
+          "role": "relato de envio de ofício"
+        }
+      ],
+      "localities": [
+        "Santa Rita",
+        "Vale do Cuiabá"
+      ],
+      "source": "https://camarateresopolis.com.br/camara-de-teresopolis-aprova-reajuste-salarial-dos-servidores-e-debate-educacao-saude-e-obras/"
+    },
+    {
+      "id": "nota-2026-03-03-pavimento",
+      "date": "2026-03-03",
+      "title": "Cobrança sobre pavimento após intervenções da concessionária no Centro, Pimenteiras e Tenente Luiz Meireles",
+      "kind": "manifestação conjunta noticiada; número, protocolo e execução não comprovados",
+      "people": [
+        {
+          "id": "paulinho-nogueira",
+          "role": "cobrança"
+        },
+        {
+          "id": "andre-do-gas",
+          "role": "cobrança"
+        }
+      ],
+      "localities": [
+        "Centro",
+        "Pimenteiras",
+        "Tenente Luiz Meireles"
+      ],
+      "source": "https://camarateresopolis.com.br/camara-de-teresopolis-aprova-reajuste-salarial-dos-servidores-e-debate-educacao-saude-e-obras/"
+    },
+    {
+      "id": "nota-2026-03-03-contrapartidas",
+      "date": "2026-03-03",
+      "title": "Defesa de contrapartidas municipais em intervenções da concessionária de água",
+      "kind": "manifestação noticiada; não comprova protocolo ou execução",
+      "people": [
+        {
+          "id": "rangel",
+          "role": "manifestação"
+        }
+      ],
+      "localities": [],
+      "source": "https://camarateresopolis.com.br/camara-de-teresopolis-aprova-reajuste-salarial-dos-servidores-e-debate-educacao-saude-e-obras/"
+    },
+    {
+      "id": "nota-2026-04-28-endometriose",
+      "date": "2026-04-28",
+      "title": "Solicitação de serviço municipal de cirurgia de endometriose",
+      "kind": "solicitação noticiada; número, protocolo e resultado não informados",
+      "people": [
+        {
+          "id": "dr-raimundo-amorim",
+          "role": "solicitação"
+        }
+      ],
+      "localities": [],
+      "source": "https://camarateresopolis.com.br/camara-aprova-por-unanimidade-revogacao-da-lei-dos-20-andares-e-celebra-chegada-da-radioterapia-a-teresopolis/"
+    },
+    {
+      "id": "nota-2026-04-28-minuto-silencio",
+      "date": "2026-04-28",
+      "title": "Pedido de minuto de silêncio em memória de três falecidos",
+      "kind": "homenagem em plenário noticiada; não equivale a moção formal numerada",
+      "people": [
+        {
+          "id": "paulinho-nogueira",
+          "role": "solicitação"
+        }
+      ],
+      "localities": [],
+      "source": "https://camarateresopolis.com.br/camara-aprova-por-unanimidade-revogacao-da-lei-dos-20-andares-e-celebra-chegada-da-radioterapia-a-teresopolis/"
     }
   ]
 }

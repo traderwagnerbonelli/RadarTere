@@ -31,6 +31,85 @@
     const term=norm(q);if(!d||!term)return {docs:[],reports:[],notes:[]};
     return {docs:d.dossiers.filter(x=>x.localities.some(l=>norm(l.label).includes(term))),reports:d.news_records.filter(r=>r.localities.some(l=>norm(l).includes(term))),notes:d.news_notes.filter(r=>r.localities.some(l=>norm(l).includes(term)))};
   }
-  const api={norm,id,person,history,district};
+  // Editorial topics, reviewed against the cited record, not official classifications.
+  const themes={
+  "nota-2026-02-26-aguas": "Água e saneamento",
+  "nota-2025-05-21-tereprev": "Gestão e fiscalização",
+  "nota-2025-05-21-beiralinha": "Equipamentos comunitários",
+  "nota-2026-10-06-emendas": "Gestão e fiscalização",
+  "nota-2026-10-06-manilhas": "Água e saneamento",
+  "nota-2026-10-06-bonsucesso": "Saúde",
+  "nota-2026-10-06-caleme-posse": "Saúde e infraestrutura",
+  "nota-2026-10-06-posse-saude": "Saúde",
+  "nota-2026-10-06-vargem-grande": "Energia e iluminação",
+  "nota-2026-10-06-posse-estrada": "Vias e trânsito",
+  "nota-2026-10-06-recomecar-mulher": "Assistência e inclusão",
+  "nota-2026-10-06-relacionamentos": "Assistência e inclusão",
+  "nota-2025-03-06-agua-quente-requerimento": "Meio ambiente",
+  "nota-2025-03-06-agua-quente-fiscalizacao": "Meio ambiente",
+  "nota-2025-03-06-agua-quente-turismo": "Turismo e economia",
+  "nota-2025-03-06-agua-quente-forca-tarefa": "Meio ambiente",
+  "nota-2025-03-06-agua-quente-oficios": "Meio ambiente",
+  "nota-2026-03-05-cruzeiro": "Vias e trânsito",
+  "nota-2026-03-05-imbui-vargem": "Vias e trânsito",
+  "nota-2026-03-05-canoas-prata-varginha": "Vias e trânsito",
+  "nota-2026-03-05-meudon-cameras": "Segurança",
+  "nota-2026-03-24-crefito-apoio": "Saúde",
+  "nota-2026-03-03-cuidadores": "Educação",
+  "nota-2026-03-03-fontes": "Água e saneamento",
+  "nota-2026-03-03-praca-olimpica": "Segurança",
+  "nota-2026-03-03-sao-pedro": "Saúde",
+  "nota-2026-03-03-br495": "Vias e trânsito",
+  "nota-2026-03-03-pavimento": "Vias e trânsito",
+  "nota-2026-03-03-contrapartidas": "Água e saneamento",
+  "nota-2026-04-28-endometriose": "Saúde",
+  "nota-2026-04-28-minuto-silencio": "Homenagens",
+  "PL-197-2025": "Turismo e economia",
+  "PL-010-2026": "Gestão e fiscalização",
+  "PL-017-2026": "Gestão e fiscalização",
+  "PL-018-2026": "Gestão e fiscalização",
+  "PL-022-2026": "Turismo e economia",
+  "PLC-007-2026": "Urbanismo",
+  "PL-074-2026": "Saúde",
+  "PL-075-2026": "Saúde",
+  "PL-076-2026": "Turismo e economia",
+  "REQ-APOIO-001-2026": "Assistência e inclusão",
+  "PLC-009-2024": "Educação",
+  "PL-029-2026": "Meio ambiente",
+  "PLC-018-2025": "Gestão e fiscalização"
+};
+  const theme=id=>themes[id]??'Outros assuntos';
+  function activityRows(p,wanted){
+    if(!p)return [];
+    const rows=new Map();
+    function add(r){
+      const previous=rows.get(r.key);
+      if(previous){previous.links.push(...r.links);previous.detail+=' · '+r.detail;previous.localities=[...new Set([...previous.localities,...r.localities])];return}
+      rows.set(r.key,r);
+    }
+    for(const r of p.docs){
+      add({key:'number:'+r.id,title:r.title,number:r.id,date:r.session_date,kind:'Projeto numerado',theme:theme(r.id),
+        localities:r.localities.map(x=>x.label),people:r.authors.map(x=>x.name),detail:'Minuta vinculada ao projeto · '+r.limit,links:[{url:r.pdf,label:'Abrir minuta oficial'},{url:r.source,label:'Abrir notícia na Câmara'}]});
+    }
+    for(const r of p.reports){
+      const events=(r.timeline??[r]).filter(e=>!wanted||e.person?.id===wanted);
+      if(!events.length)continue;
+      const selected=events.at(-1),roles=events.map(e=>e.date.split('-').reverse().join('/')+' — '+(e.person?e.person.name+' ('+(e.role==='vereador'?'autoria informada':'apresentação atribuída')+')':'Autoria '+e.role)+' · '+e.status);
+      add({key:'number:'+r.id,title:r.title,number:r.id,date:selected.date,kind:/^PL(C)?-/.test(r.id)?'Projeto numerado':'Outra referência numerada',theme:theme(r.id),localities:r.localities,people:events.map(e=>e.person?.name).filter(Boolean),
+        detail:roles.join('; ')+'. Notícia institucional; íntegra, voto nominal, sanção ou vigência não comprovados nesta amostra.',
+        links:events.map(e=>({url:e.source,label:'Abrir notícia na Câmara · '+e.date.split('-').reverse().join('/')}))});
+    }
+    for(const r of p.notes){
+      const people=r.people.filter(x=>!wanted||x.id===wanted);
+      add({key:'note:'+r.id,title:r.title,number:null,date:r.date,kind:'Relato sem número',theme:theme(r.id),localities:r.localities,people:people.map(x=>x.name),detail:people.map(x=>x.name+' — '+x.role).join('; ')+' · '+r.kind,links:[{url:r.source,label:'Abrir notícia na Câmara'}]});
+    }
+    for(const {s,i,mentions} of p.sessions??[]){
+      add({key:'session:'+s.date+':'+i.id,title:i.title,number:i.id,date:s.date,kind:'Manifestação em pauta',theme:theme(i.id),localities:[],people:mentions.map(m=>m.name),detail:'Autoria da matéria: '+i.author_type+'. '+mentions.map(m=>m.name+' — '+m.description).join('; ')+'. Não é autoria, frequência ou voto nominal.',links:[{url:s.agenda_pdf+'#page='+s.page,label:'Abrir pauta oficial'},{url:s.news,label:'Abrir notícia na Câmara'}]});
+    }
+    return [...rows.values()].sort((a,b)=>b.date.localeCompare(a.date)||a.title.localeCompare(b.title,'pt-BR'));
+  }
+  const evidenceFilter=(rows,topic='',kind='',q='')=>rows.filter(r=>(!topic||r.theme===topic)&&(!kind||r.kind===kind)&&norm([r.title,r.number,r.detail,...r.localities,...r.people].join(' ')).includes(norm(q)));
+  const viewRows=(rows,scope)=>scope==='local'?rows.filter(r=>r.localities.length):scope==='projects'?rows.filter(r=>r.kind==='Projeto numerado'):rows;
+  const api={norm,id,person,history,district,activityRows,evidenceFilter,viewRows};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DashboardModel=api;
 })(globalThis);

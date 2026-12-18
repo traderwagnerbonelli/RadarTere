@@ -31,6 +31,24 @@ assert.equal(model.district(d,'').notes.length,0);
 assert.equal(model.person(null,'x'),null);
 assert.equal(model.person(d,'unknown').numbered,0);
 assert.equal(model.person(d,'unknown').notes.length,0);
+const andre=model.activityRows(model.person(d,'andre-do-gas'),'andre-do-gas');
+assert.equal(model.viewRows(andre,'local').length,2);
+assert.equal(model.evidenceFilter(andre,'Vias e trânsito','','pimenteiras').length,1);
+assert.equal(model.evidenceFilter(andre,'Segurança','','').length,1);
+assert.equal(model.viewRows(andre,'projects').length,0);
+const hr=model.activityRows(hygor,'hygor-faraco');
+assert.equal(hr.filter(r=>r.number==='PL-022-2026').length,1);
+assert.equal(hr.find(r=>r.number==='PL-022-2026').links.length,2);
+assert.equal(model.evidenceFilter(andre,'','Relato sem número','').length,andre.length);
+const water=model.activityRows(agua);
+assert.equal(water.length,5);
+assert.equal(model.evidenceFilter(water,'Meio ambiente').length,4);
+assert.ok(water.every(r=>r.links.every(l=>l.url.startsWith('https://camarateresopolis.com.br/'))));
+const piment=model.activityRows(model.district(d,'Pimenteiras'));
+assert.equal(piment.length,1);
+assert.equal(piment[0].people.length,2);
+assert.equal(piment[0].number,null);
+assert.equal(model.evidenceFilter(water,'Não existe').length,0);
 """
         roster=json.loads((ROOT/"site/data/vereadores.json").read_text(encoding="utf-8"))
         subprocess.run(["node","-e",script], input=json.dumps({"d":project(),"roster":roster}), text=True, cwd=ROOT, check=True)
