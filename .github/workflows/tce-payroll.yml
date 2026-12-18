@@ -1,0 +1,28 @@
+name: Cruzar agregados de remuneração TCE-RJ
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'collector/tce_payroll.py'
+      - 'tests/test_tce_payroll.py'
+      - '.github/workflows/tce-payroll.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_tce_payroll.py -v
+      - run: python -m collector.tce_payroll diagnostics/tce-payroll.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tce-payroll-audit
+          path: diagnostics/tce-payroll.json
+          retention-days: 90
+          if-no-files-found: error
