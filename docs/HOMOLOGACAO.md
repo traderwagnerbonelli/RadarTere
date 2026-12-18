@@ -21,3 +21,6 @@
 
 ## Operação
 A prévia é construída e publicada por GitHub Actions após testes. A execução de monitoramento gera artefatos; a rotina incremental publica apenas novas entradas do catálogo DOE após validação técnica. Fatos legislativos e valores da folha exigem revisão. Em falha, preservar a versão anterior. O README contém referências e instruções para replicação. O pedido LAI está preparado e não foi submetido.
+
+## Monitoramento mensal do TCE-RJ — 17/12/2026
+Conferência programada para dia 23 às 04h de Brasília (7h UTC), após a coleta SIP do dia 20. O monitor consulta exercícios iniciados da legislatura 2025–2028 (em janeiro, até o último exercício encerrado), compara cada agregado com a última referência revisada e classifica competências novas, não retornadas, alteradas e inalteradas. Mudança de hash sem alteração nos agregados é registrada separadamente; não implica mudança financeira. Compara somente com o CSV revisado disponível no repositório, não com o último artefato automático não revisado. Exercícios sem CSV revisado são marcados como tais. Artefato agregado, sem dados nominais; permissão somente leitura, sem publicar ou alterar a base. A primeira execução em horário agendado ainda precisa ser observada.

@@ -56,3 +56,6 @@
 
 ## 17/12/2026 — auditoria cruzada TCE-RJ
 [Execução 50204860559](https://github.com/traderwagnerbonelli/RadarTere/actions/runs/50204860559) bem-sucedida. Fonte SIGFIS agregada: 22 competências da Câmara identificadas (12 em 2025 e 10 em 2026); 21 competências em comum com CSV, 20 coincidentes e uma divergente (agosto/2025). Janeiro/2025 apenas TCE, novembro/2026 apenas CSV, dezembro/2026 nenhuma. Matriz pública de cobertura sem valores; não comprova equivalência de rubricas ou pagamento nem resolve exercício nominal.
+
+## Monitoramento mensal do TCE-RJ — 17/12/2026
+Conferência programada para dia 23 às 04h de Brasília (7h UTC), após a coleta SIP do dia 20. O monitor consulta exercícios iniciados da legislatura 2025–2028 (em janeiro, até o último exercício encerrado), compara cada agregado com a última referência revisada e classifica competências novas, não retornadas, alteradas e inalteradas. Mudança de hash sem alteração nos agregados é registrada separadamente; não implica mudança financeira. Compara somente com o CSV revisado disponível no repositório, não com o último artefato automático não revisado. Exercícios sem CSV revisado são marcados como tais. Artefato agregado, sem dados nominais; permissão somente leitura, sem publicar ou alterar a base. A primeira execução em horário agendado ainda precisa ser observada.

@@ -6,13 +6,19 @@ on:
       - 'collector/tce_payroll.py'
       - 'tests/test_tce_payroll.py'
       - '.github/workflows/tce-payroll.yml'
+  schedule:
+    # Dia 23, 04h em Brasília, separado da coleta SIP do dia 20.
+    - cron: '0 7 23 * *'
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: tce-payroll-audit
+  cancel-in-progress: false
 jobs:
   audit:
     runs-on: ubuntu-24.04
-    timeout-minutes: 6
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -22,7 +28,7 @@ jobs:
       - run: python -m collector.tce_payroll diagnostics/tce-payroll.json
       - uses: actions/upload-artifact@v4
         with:
-          name: tce-payroll-audit
+          name: tce-payroll-audit-${{ github.run_id }}
           path: diagnostics/tce-payroll.json
           retention-days: 90
           if-no-files-found: error

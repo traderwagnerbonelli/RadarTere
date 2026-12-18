@@ -5,6 +5,8 @@ import json
 import re
 import time
 from decimal import Decimal
+from datetime import date, datetime, timedelta
+from zoneinfo import ZoneInfo
 from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request, build_opener, HTTPRedirectHandler
@@ -21,7 +23,7 @@ class NoRedirect(HTTPRedirectHandler):
         raise ValueError("Redirecionamento inesperado")
 
 def query(year):
-    if year not in (2025,2026):raise ValueError("Exercício fora do piloto")
+    if type(year) is not int or not 2025<=year<=2028:raise ValueError("Exercício fora da legislatura")
     return BASE+"?"+urlencode({"ano":year,"municipio":"Teresópolis","inicio":0,"limite":LIMIT})
 
 def fetch(year):
@@ -62,8 +64,13 @@ def parse(raw,year):
 def compare(tce,local):
     year=str(tce["year"])
     if year!=local["year"]:raise ValueError("Exercícios diferentes")
-    a={r["competence"]:r for r in tce["monthly"]}
-    b={r["competence"]:r for r in local["monthly"] if r["records"] is not None}
+    a=keyed(tce["monthly"],int(year))
+    b={k:r for k,r in keyed(local["monthly"],int(year)).items() if r["records"] is not None}
+    for r in local["monthly"]:
+        if (r["records"] is None)!=(r["base_total_cents"] is None):
+            raise ValueError("CSV com competência incompleta")
+        if r["records"] is not None and (type(r["records"]) is not int or r["records"]<=0 or type(r["base_total_cents"]) is not int or r["base_total_cents"]<0):
+            raise ValueError("CSV fora do esquema monetário")
     out=[]
     for month in sorted(a.keys()|b.keys()):
         x,y=a.get(month),b.get(month)
@@ -71,18 +78,79 @@ def compare(tce,local):
         out.append({"competence":month,"tce_quantity":x["quantity"] if x else None,"tce_remuneration_cents":x["remuneration_cents"] if x else None,"csv_records":y["records"] if y else None,"csv_salary_base_cents":y["base_total_cents"] if y else None,"comparison":status})
     return out
 
-def main(output):
-    local=json.loads((ROOT/"data/payroll-aggregate-review.json").read_text())
+def keyed(rows,year):
+    out={}
+    for r in rows:
+        key=r["competence"]
+        if not re.fullmatch(fr"{year}-(0[1-9]|1[0-2])",key) or key in out:
+            raise ValueError("Competência duplicada ou fora do exercício")
+        out[key]=r
+    return out
+
+def indexed_years(doc):
+    result={}
+    for r in doc["years"]:
+        year=int(r["year"])
+        if year in result or not 2025<=year<=2028:
+            raise ValueError("Exercício duplicado ou fora da legislatura")
+        keyed(r["monthly"],year)
+        result[year]=r
+    return result
+
+def changes(current,baseline):
+    """Compara somente agregados, nunca transforma diferença em irregularidade."""
+    year=current["year"]
+    old=keyed(baseline["monthly"],year) if baseline else {}
+    new=keyed(current["monthly"],year)
+    rows=[]
+    for month in sorted(old.keys()|new.keys()):
+        a,b=old.get(month),new.get(month)
+        if a is None:state="nova_competencia"
+        elif b is None:state="competencia_nao_retornada"
+        elif (a["quantity"],a["remuneration_cents"])!=(b["quantity"],b["remuneration_cents"]):state="agregado_alterado"
+        else:state="inalterado"
+        rows.append({"competence":month,"status":state,"review_required":state!="inalterado"})
+    return {"baseline_sha256":baseline["sha256"] if baseline else None,
+            "response_hash_changed":current["sha256"]!=baseline["sha256"] if baseline else None,
+            "months":rows}
+
+def collect(root,fetcher=fetch,today=None,delay=2):
+    today=today or datetime.now(ZoneInfo("America/Sao_Paulo")).date()
+    if today<date(2025,2,1):raise ValueError("Data anterior à primeira competência fechada")
+    local=indexed_years(json.loads((root/"data/payroll-aggregate-review.json").read_text()))
+    baseline=json.loads((root/"data/tce-payroll-audit.json").read_text())
+    if baseline["unit"]!=UNIT or baseline["group"]!=GROUP or baseline["validated_for_publication"] is not False:
+        raise ValueError("Referência revisada fora do escopo")
+    previous=indexed_years(baseline)
+    # Em janeiro, o último mês encerrado pertence ao exercício anterior.
+    last_closed=today.replace(day=1)-timedelta(days=1)
+    last_year=min(last_closed.year,2028)
+    if any(y>last_year for y in previous):raise ValueError("Relógio anterior à referência")
     years=[]
-    for i,year in enumerate((2025,2026)):
-        if i:time.sleep(2)
-        report=parse(fetch(year),year)
-        report["comparison"]=compare(report,next(y for y in local["years"] if y["year"]==str(year)))
+    for i,year in enumerate(range(2025,last_year+1)):
+        if i:time.sleep(delay)
+        report=parse(fetcher(year),year)
+        if any(r["competence"]>today.strftime("%Y-%m") for r in report["monthly"]):
+            raise ValueError("Competência futura inesperada")
+        report["comparison"]=compare(report,local[year]) if year in local else []
+        report["csv_review_available"]=year in local
+        report["changes"]=changes(report,previous.get(year))
         years.append(report)
-    result={"scope":"Agregado SIGFIS da categoria Agente Político da unidade Câmara; remuneração conforme campo da API, sem identidade ou comprovação de pagamento. Coincidência numérica não prova equivalência contábil ao salário-base do CSV.","unit":UNIT,"group":GROUP,"documentation":DOCS,"years":years,"validated_for_publication":False}
+    return {"scope":"Agregado SIGFIS da categoria Agente Político da unidade Câmara; remuneração conforme campo da API, sem identidade ou comprovação de pagamento. Comparação com CSV revisado, não necessariamente atual. Mudanças exigem revisão e não modificam a prévia.",
+            "checked":today.isoformat(),"unit":UNIT,"group":GROUP,"documentation":DOCS,"years":years,
+            "baseline_run":baseline["run"],"baseline_checked":baseline["checked"],"validated_for_publication":False}
+
+def main(output):
+    result=collect(ROOT)
     output.parent.mkdir(parents=True,exist_ok=True)
     output.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n")
     print(json.dumps(result,ensure_ascii=False))
+    for y in result["years"]:
+        statuses=y["changes"]["months"]
+        pending=[r for r in statuses if r["review_required"]]
+        print(f"TCE {y['year']}: {len(statuses)-len(pending)} inalteradas; {len(pending)} para revisão; hash alterado: {y['changes']['response_hash_changed']}")
+        for r in pending:print(f"REVISAR {r['competence']} {r['status']}")
+        if not y["csv_review_available"]:print(f"REVISAR {y['year']} sem CSV revisado para confronto")
 
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("output",type=Path);main(p.parse_args().output)
