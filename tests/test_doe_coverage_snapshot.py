@@ -23,10 +23,13 @@ class CoverageSnapshot(unittest.TestCase):
         data=json.loads((ROOT/"data/payroll-aggregate-review.json").read_text())
         rows=[m for y in data["years"] for m in y["monthly"]]
         self.assertEqual(len(rows),24)
-        self.assertEqual(sum(m["records"] or 0 for m in rows),462)
-        self.assertEqual({m["competence"] for m in rows if m["records"] is None},{"2025-01","2026-12"})
-        self.assertEqual(sum(m["base_total_cents"] or 0 for m in rows),416467357)
-        self.assertEqual(data["partial_base_total_cents"],416467357)
+        self.assertEqual(sum(m["records"] or 0 for m in rows),483)
+        self.assertEqual({m["competence"] for m in rows if m["records"] is None},{"2025-01"})
+        self.assertEqual(sum(m["base_total_cents"] or 0 for m in rows),435407257)
+        self.assertEqual(data["partial_base_total_cents"],435407257)
+        historical=[m for m in rows if m["competence"]!="2026-12"]
+        self.assertEqual(sum(m["base_total_cents"] or 0 for m in historical),416467357)
+        self.assertEqual(sum(m["records"] or 0 for m in historical),462)
         self.assertFalse(data["validated_for_publication"])
         self.assertFalse(data["independent_document_audit"])
         self.assertFalse((ROOT/"site/data/payroll-aggregate-review.json").exists())
