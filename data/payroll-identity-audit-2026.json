@@ -1,0 +1,98 @@
+{
+  "monthly_identity_coverage": [
+    {
+      "competence": "2026-01",
+      "records": 21,
+      "exact_candidate_name_matches": 21,
+      "unmatched": 0,
+      "ambiguous": 0
+    },
+    {
+      "competence": "2026-02",
+      "records": 21,
+      "exact_candidate_name_matches": 21,
+      "unmatched": 0,
+      "ambiguous": 0
+    },
+    {
+      "competence": "2026-03",
+      "records": 21,
+      "exact_candidate_name_matches": 21,
+      "unmatched": 0,
+      "ambiguous": 0
+    },
+    {
+      "competence": "2026-04",
+      "records": 21,
+      "exact_candidate_name_matches": 21,
+      "unmatched": 0,
+      "ambiguous": 0
+    },
+    {
+      "competence": "2026-05",
+      "records": 21,
+      "exact_candidate_name_matches": 21,
+      "unmatched": 0,
+      "ambiguous": 0
+    },
+    {
+      "competence": "2026-06",
+      "records": 21,
+      "exact_candidate_name_matches": 21,
+      "unmatched": 0,
+      "ambiguous": 0
+    },
+    {
+      "competence": "2026-07",
+      "records": 21,
+      "exact_candidate_name_matches": 21,
+      "unmatched": 0,
+      "ambiguous": 0
+    },
+    {
+      "competence": "2026-08",
+      "records": 21,
+      "exact_candidate_name_matches": 21,
+      "unmatched": 0,
+      "ambiguous": 0
+    },
+    {
+      "competence": "2026-09",
+      "records": 21,
+      "exact_candidate_name_matches": 21,
+      "unmatched": 0,
+      "ambiguous": 0
+    },
+    {
+      "competence": "2026-10",
+      "records": 21,
+      "exact_candidate_name_matches": 21,
+      "unmatched": 0,
+      "ambiguous": 0
+    },
+    {
+      "competence": "2026-11",
+      "records": 21,
+      "exact_candidate_name_matches": 21,
+      "unmatched": 0,
+      "ambiguous": 0
+    },
+    {
+      "competence": "2026-12",
+      "records": 21,
+      "exact_candidate_name_matches": 21,
+      "unmatched": 0,
+      "ambiguous": 0
+    }
+  ],
+  "matched_distinct_profiles": 22,
+  "registrations_with_name_conflict": 0,
+  "profiles_with_multiple_registrations": 0,
+  "candidate_source": "https://cdn.tse.jus.br/estatistica/sead/odsele/consulta_cand/consulta_cand_2024.zip",
+  "candidate_source_sha256": "c4a17512b3927ce932fe5548d76c986c63fe0fbe1a9a01f7f2f4a1aad0d84a49",
+  "tenure_audit_complete": false,
+  "validated_for_publication": false,
+  "csv_sha256": "f1ce8722f6f385ebbc2c3204a711754b509edb8b54b75f1d61674c8500df4c43",
+  "run": "https://github.com/traderwagnerbonelli/RadarTere/actions/runs/50206151565",
+  "checked": "2026-12-17"
+}

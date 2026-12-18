@@ -75,9 +75,9 @@
     },
     {
       "year": "2026",
-      "sha256": "ff1000fbbe6cc5e84e85d85a08b8467f6adfafe5ce75f6f157f1a0e30a9c833c",
-      "run": "https://github.com/traderwagnerbonelli/RadarTere/actions/runs/49715642660",
-      "job": "153146560500",
+      "sha256": "f1ce8722f6f385ebbc2c3204a711754b509edb8b54b75f1d61674c8500df4c43",
+      "run": "https://github.com/traderwagnerbonelli/RadarTere/actions/runs/50206151565",
+      "job": "154839011474",
       "monthly": [
         {
           "competence": "2026-01",
@@ -136,12 +136,12 @@
         },
         {
           "competence": "2026-12",
-          "records": null,
-          "base_total_cents": null
+          "records": 21,
+          "base_total_cents": 18939900
         }
       ],
-      "partial_base_total_cents": 208338900
+      "partial_base_total_cents": 227278800
     }
   ],
-  "partial_base_total_cents": 416467357
+  "partial_base_total_cents": 435407257
 }

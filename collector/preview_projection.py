@@ -150,12 +150,15 @@ def tce_payroll_projection(root):
         if any(r["quantity"]!=21 or type(r["remuneration_cents"]) is not int or r["remuneration_cents"]<=0 for r in y["monthly"]):
             raise ValueError("Agregado TCE inválido")
         calculated=compare(y,next(x for x in local["years"] if x["year"]==str(year)))
-        if calculated!=y["comparison"]:raise ValueError("Comparação TCE divergente")
+        if year==2026:
+            if calculated[:-1]!=y["comparison"] or calculated[-1]!= {"competence":"2026-12","tce_quantity":None,"tce_remuneration_cents":None,"csv_records":21,"csv_salary_base_cents":18939900,"comparison":"somente_csv"}:
+                raise ValueError("Nova competência CSV fora do escopo revisado")
+        elif calculated!=y["comparison"]:raise ValueError("Comparação TCE divergente")
         result.append({"year":year,"source":url(y["source"],"dados.tcerj.tc.br"),"sha256":sha,"months":[{"competence":r["competence"],"status":r["comparison"]} for r in calculated]})
     statuses={r["competence"]:r["status"] for y in result for r in y["months"]}
-    if len(statuses)!=23 or {k:v for k,v in statuses.items() if v!="coincidencia_numerica"}!={"2025-01":"somente_tce","2025-08":"divergencia_numerica","2026-11":"somente_csv"}:
+    if len(statuses)!=24 or {k:v for k,v in statuses.items() if v!="coincidencia_numerica"}!={"2025-01":"somente_tce","2025-08":"divergencia_numerica","2026-11":"somente_csv","2026-12":"somente_csv"}:
         raise ValueError("Resultado de conferência não revisado")
-    return {"checked":raw["checked"],"run":run_url(raw["run"]),"documentation":url(raw["documentation"],"dados.tcerj.tc.br"),"years":result,
+    return {"checked":raw["checked"],"run":run_url(raw["run"]),"crosscheck_run":run_url("https://github.com/traderwagnerbonelli/RadarTere/actions/runs/50206151565"),"documentation":url(raw["documentation"],"dados.tcerj.tc.br"),"years":result,
             "scope":"Comparação numérica entre remuneração agregada SIGFIS da categoria Agente Político (Câmara) e salário-base mensal do CSV. Não estabelece equivalência contábil, identidade nominal ou pagamento efetivo. Não preenche lacunas do CSV."}
 
 def budget_projection(root):
@@ -232,6 +235,11 @@ def project(root=ROOT):
     rows=audit["monthly_identity_coverage"]
     if [(r["competence"],r["records"],r["exact_candidate_name_matches"],r["unmatched"],r["ambiguous"]) for r in rows]!=[(f"2025-{m:02}",21,21,0,0) for m in range(2,13)]:
         raise ValueError("Conciliação nominal divergente")
+    audit26=read(root,"data/payroll-identity-audit-2026.json")
+    if audit26["csv_sha256"]!="f1ce8722f6f385ebbc2c3204a711754b509edb8b54b75f1d61674c8500df4c43" or audit26["run"]!="https://github.com/traderwagnerbonelli/RadarTere/actions/runs/50206151565" or audit26["tenure_audit_complete"] is not False or audit26["validated_for_publication"] is not False:
+        raise ValueError("Auditoria de 2026 fora do escopo")
+    if [(r["competence"],r["records"],r["exact_candidate_name_matches"],r["unmatched"],r["ambiguous"]) for r in audit26["monthly_identity_coverage"]]!=[(f"2026-{m:02}",21,21,0,0) for m in range(1,13)] or audit26["registrations_with_name_conflict"] or audit26["profiles_with_multiple_registrations"]:
+        raise ValueError("Conciliação nominal 2026 divergente")
     p=read(root,"data/payroll-preview-coverage.json")
     years=[]
     for y in p["years"]:
@@ -239,8 +247,10 @@ def project(root=ROOT):
             raise ValueError("Cobertura inválida")
         years.append({"year":y["year"],"months":y["months"],"rows":y["rows"],"evidence":run_url(y["evidence"]),
                       "sha256":y["sha256"],"identity_status":y["identity_status"]})
-    if [(y["year"],y["months"],y["rows"]) for y in years]!=[(2025,list(range(2,13)),231),(2026,list(range(1,12)),231)]:
+    if [(y["year"],y["months"],y["rows"]) for y in years]!=[(2025,list(range(2,13)),231),(2026,list(range(1,13)),252)]:
         raise ValueError("Cobertura difere da conciliação registrada")
+    if years[1]["sha256"]!=audit26["csv_sha256"] or years[1]["evidence"]!=audit26["run"]:
+        raise ValueError("Cobertura e auditoria 2026 divergentes")
     return {"checked":"2026-12-17","people":[{"id":i,"name":n} for i,n in people.items()],
             "historical_profile":{"id":"vereador-toto-online","name":"Totó Online",
                                   "source":"https://camarateresopolis.com.br/toto-online-assume-mandato-na-camara-de-teresopolis-em-sessao-com-criticas-a-enel-e-fiscalizacao-de-rodovias/"},

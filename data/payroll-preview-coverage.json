@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-16",
+  "checked": "2026-12-17",
   "kind": "folhas mensais de servidores ativos, cargo exato VEREADOR",
   "source": "https://contabilidadeteresopolis.oppcloud.com.br/transparenciacamara/?AcessoIndividual=LnkServidores",
   "years": [
@@ -36,12 +36,13 @@
         8,
         9,
         10,
-        11
+        11,
+        12
       ],
-      "rows": 231,
-      "evidence": "https://github.com/traderwagnerbonelli/RadarTere/actions/runs/49715642660",
-      "identity_status": "231 registros conciliados nominalmente; exercício contínuo não comprovado",
-      "sha256": "ff1000fbbe6cc5e84e85d85a08b8467f6adfafe5ce75f6f157f1a0e30a9c833c"
+      "rows": 252,
+      "evidence": "https://github.com/traderwagnerbonelli/RadarTere/actions/runs/50206151565",
+      "identity_status": "252 registros conciliados nominalmente; exercício contínuo não comprovado",
+      "sha256": "f1ce8722f6f385ebbc2c3204a711754b509edb8b54b75f1d61674c8500df4c43"
     }
   ],
   "scope": "Cobertura de aquisição de referências mensais; sem valores públicos, sem estimar meses ausentes, sem contagem de pessoas distintas ou comprovação de pagamento."

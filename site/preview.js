@@ -12,7 +12,7 @@
     const a=el(parent,'a',label);a.href=u.href;return a;
   }
   function navPerson(parent,p){return link(parent,'ficha.html?id='+encodeURIComponent(p.id),p.name,true)}
-  const data=()=>fetch('data/preview-evidence.json?v=15',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Dados indisponíveis');return r.json()});
+  const data=()=>fetch('data/preview-evidence.json?v=16',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Dados indisponíveis');return r.json()});
   function dossier(parent,d){
     const a=el(parent,'article',null,'card');
     el(a,'span',d.type,'eyebrow');el(a,'h2',d.id+' — '+d.title);
@@ -162,7 +162,7 @@
         link(a,y.source,'Consultar agregados da API oficial · '+y.year);
         const detail=el(a,'details');el(detail,'summary','Hash da resposta');el(detail,'p','SHA-256: '+y.sha256,'hash');
       }
-      el(tce,'p',audit.scope,'notice');link(tce,audit.documentation,'Documentação da API do TCE-RJ');el(tce,'span',' · ');link(tce,audit.run,'Execução de conferência');
+      el(tce,'p',audit.scope,'notice');link(tce,audit.documentation,'Documentação da API do TCE-RJ');el(tce,'span',' · ');link(tce,audit.run,'Execução da referência TCE');el(tce,'span',' · ');link(tce,audit.crosscheck_run,'Conferência recém-coletada');
     }
     get('fin-status').textContent='Atualização da evidência: '+date(d.checked)+'. O calendário não cobre exercícios futuros.';
   }

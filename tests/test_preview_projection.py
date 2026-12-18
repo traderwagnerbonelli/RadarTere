@@ -20,8 +20,8 @@ class PreviewProjectionTest(unittest.TestCase):
         data=project()
         self.assertEqual(len(data["mandate_events"]),5)
         self.assertEqual(len(data["geo"]["labels"]),97)
-        self.assertEqual(sum(len(y["months"]) for y in data["payroll"]["years"]),22)
-        self.assertEqual(sum(y["rows"] for y in data["payroll"]["years"]),462)
+        self.assertEqual(sum(len(y["months"]) for y in data["payroll"]["years"]),23)
+        self.assertEqual(sum(y["rows"] for y in data["payroll"]["years"]),483)
         self.assertNotIn("salary",json.dumps(data))
     def test_stage_keeps_original_gate(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -113,9 +113,9 @@ class PreviewProjectionTest(unittest.TestCase):
     def test_tce_coverage_only(self):
         audit=project()["tce_payroll"]
         rows=[r for y in audit["years"] for r in y["months"]]
-        self.assertEqual(len(rows),23)
+        self.assertEqual(len(rows),24)
         self.assertEqual(sum(r["status"]=="coincidencia_numerica" for r in rows),20)
-        self.assertEqual({r["competence"]:r["status"] for r in rows if r["status"]!="coincidencia_numerica"},{"2025-01":"somente_tce","2025-08":"divergencia_numerica","2026-11":"somente_csv"})
+        self.assertEqual({r["competence"]:r["status"] for r in rows if r["status"]!="coincidencia_numerica"},{"2025-01":"somente_tce","2025-08":"divergencia_numerica","2026-11":"somente_csv","2026-12":"somente_csv"})
         self.assertTrue(all(set(r)=={"competence","status"} for r in rows))
         self.assertNotIn("cents",json.dumps(audit))
         self.assertNotIn("quantity",json.dumps(audit))
