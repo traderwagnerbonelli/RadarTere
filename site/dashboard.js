@@ -13,7 +13,7 @@
   function method(out){
     el(out,'p','O Radar Terê apresenta fatos rastreáveis. O cadastro institucional não comprova exercício contínuo. Não produzimos notas, rankings ou juízos de eficiência.');
     for(const [heading,desc] of [
-      ['Atuação documentada','Identificações numeradas de proposições e minutas vinculadas à pessoa na evidência revisada. Cada identificação é contada uma vez. Relatos sem número e manifestações em sessão aparecem separadamente; não se somam como projetos ou pedidos.'],
+      ['Atuação documentada','A atuação reúne registros documentais de diversas naturezas. A seção por finalidade conta apenas proposições e atos explicitamente identificados, separando numerados e sem número no detalhe. Manifestações e sugestões não entram nessa contagem.'],
       ['Presença e votação','Somente atas, listas de presença e votações nominais verificadas permitem publicar frequências e votos. Notícias e manifestações não substituem esses registros.'],
       ['Remuneração','Os valores individuais mensais e acumulados da legislatura ainda aguardam validação de identidade, exercício e natureza contábil. O balanço de 2025 refere-se à Câmara inteira.'],
       ['Histórico','Linha cronológica dos fatos documentados nesta amostra; não representa todas as atividades realizadas.']
@@ -21,7 +21,7 @@
     internal(out,'transparencia.html','Consultar fontes, limites e cobertura');
   }
   get('method-button').addEventListener('click',()=>open('Como ler os cards?',method));
-  function resultList(out,rows){
+  function resultList(out,rows,{classified=false}={}){
     const controls=el(out,'section',null,'record-controls');
     const topicBar=el(controls,'div',null,'topic-bar');topicBar.setAttribute('role','group');topicBar.setAttribute('aria-label','Filtrar por assunto');
     const topics=[...new Set(rows.map(r=>r.theme))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
@@ -44,12 +44,46 @@
       for(const r of selectedRows){
         const a=el(list,'article',null,'record-item');
         const meta=el(a,'div',null,'record-meta');el(meta,'span',r.theme,'record-topic');el(meta,'span',date(r.date));el(meta,'span',r.number||'Nº não informado');
-        el(a,'h3',r.title);el(a,'p',r.kind+' · '+r.detail);
+        el(a,'h3',r.title);if(classified&&r.people.length)el(a,'p','Parlamentares: '+r.people.join(', '),'record-people');el(a,'p',r.kind+' · '+r.detail);
         if(r.localities.length)el(a,'p','Localidades: '+r.localities.join(', '),'record-localities');
         const links=el(a,'div',null,'record-links');for(const item of r.links){const anchor=official(links,item.url,item.label+' ↗');if(anchor){anchor.target='_blank';anchor.rel='noopener noreferrer'}}
       }
     }
     q.addEventListener('input',refresh);kind.addEventListener('change',refresh);refresh();
+  }
+  function categoryDetail(cat,p=null){
+    const rows=model.categoryRows(model.classifiedRows(d,p?model.id(p):null),cat.id);
+    open((p?p.name+' · ':'')+cat.label,out=>{
+      const n=rows.filter(r=>r.number).length;
+      el(out,'p',rows.length?rows.length+' ato(s) identificado(s) · '+n+' com número · '+(rows.length-n)+' sem número':'Nenhum ato identificado nesta amostra','metric');
+      el(out,'p','Amostra parcial de fontes oficiais, não o total da legislatura. A categoria é editorial. Uma matéria conjunta é contada uma vez no total geral, mas aparece em cada perfil vinculado. Não indica execução, aprovação ou eficiência.','notice');
+      if(rows.length)resultList(out,rows,{classified:true});else el(out,'p','A ausência de registro aqui não significa que o vereador ou a Câmara não tenha apresentado proposições.');
+      if(cat.id==='honor'&&!p){
+        const context=el(out,'section',null,'detail-group');
+        el(context,'h3','Outros números divulgados pela Câmara');
+        el(context,'p','São agraciados em cerimônias, não proposições individuais. Não foram somados aos atos acima.');
+        const list=el(context,'ul');
+        for(const [label,source] of [['54 personalidades e entidades agraciadas em 29/04/2025','https://camarateresopolis.com.br/camara-municipal-realiza-sessao-solene-de-homenagens-do-mes-de-abril/'],['85 agraciados na sessão de 03/07/2025','https://camarateresopolis.com.br/camara-de-teresopolis-celebra-134-anos-do-municipio-em-sessao-solene-com-homenagens/']]){
+          const li=el(list,'li',label+' · ');official(li,source,'Consultar Câmara ↗');
+        }
+      }
+      if(p)official(out,p.profile_url,'Perfil oficial na Câmara ↗');
+      internal(out,'propostas.html','Consultar demais registros e sessões');
+    });
+  }
+  function purposeSummary(){
+    const root=get('purpose-grid');if(!d)return;
+    const rows=model.classifiedRows(d);const numbered=rows.filter(r=>r.number).length;
+    get('purpose-coverage').textContent=rows.length+' atos identificados: '+numbered+' com número e '+(rows.length-numbered)+' sem número, em uma amostra de fontes oficiais. Não representa o total da Câmara.';
+    root.replaceChildren();
+    for(const cat of model.categories){
+      const matched=model.categoryRows(rows,cat.id);
+      const a=el(root,'article',null,'purpose-tile purpose-'+cat.id);
+      el(a,'h3',cat.label);el(a,'strong',matched.length?String(matched.length):'—','purpose-number');
+      el(a,'small',matched.length?'Identificados na amostra':'Sem ato identificado');
+      el(a,'p',cat.description);
+      const b=el(a,'button','Ver todas ↗','purpose-link');b.type='button';b.setAttribute('aria-label','Ver todas: '+cat.label);b.addEventListener('click',()=>categoryDetail(cat));
+    }
   }
   function detail(p,kind){
     const wanted=model.id(p),v=model.person(d,wanted);
@@ -111,6 +145,15 @@
       const count=model.viewRows(records,scope).length;
       const btn=el(quick,'button',null,'record-shortcut');btn.type='button';el(btn,'span',label);el(btn,'strong',v&&count?String(count):'—');el(btn,'span','↗');btn.setAttribute('aria-label',p.name+' — '+label+': '+(v?(count||'nenhum localizado na amostra'):'indisponível'));btn.addEventListener('click',()=>detail(p,scope));
     }
+    const purposes=el(a,'section',null,'person-purposes');
+    el(purposes,'h4','Proposições e atos por finalidade');
+    el(purposes,'p','Identificados na amostra · — = não localizado','purpose-note');
+    const classified=model.classifiedRows(d,model.id(p));
+    for(const cat of model.categories){
+      const count=model.categoryRows(classified,cat.id).length;
+      const b=el(purposes,'button',null,'purpose-row purpose-'+cat.id);b.type='button';b.setAttribute('aria-label',p.name+' — '+cat.label+': '+(d?(count?count+' identificados na amostra':'nenhum identificado na amostra'):'dados indisponíveis'));
+      el(b,'span',cat.label);el(b,'strong',count?String(count):'—');el(b,'span','›');b.disabled=!d;b.addEventListener('click',()=>categoryDetail(cat,p));
+    }
     const bottom=el(a,'div',null,'person-bottom'),button=el(bottom,'button','Ver histórico ↗','dash-button');button.type='button';button.addEventListener('click',()=>detail(p,'history'));official(bottom,p.profile_url,'Perfil oficial ↗');
   }
   function render(){
@@ -136,9 +179,9 @@
   })});
   const [rr,dd]=await Promise.allSettled([fetch('data/vereadores.json?v=06',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json()}),api.data()]);
   if(dd.status==='fulfilled'){
-    d=dd.value;get('budget-value').textContent=money(d.annual_budget.paid_cents);get('budget-button').disabled=false;get('district-button').disabled=false;get('checked').textContent='Evidências verificadas em '+date(d.checked)+'.';
+    d=dd.value;purposeSummary();get('budget-value').textContent=money(d.annual_budget.paid_cents);get('budget-button').disabled=false;get('district-button').disabled=false;get('checked').textContent='Evidências verificadas em '+date(d.checked)+'.';
     const historical=get('historical');historical.hidden=false;el(historical,'span','Ocorrência histórica fora do cadastro consultado: ');internal(historical,'ficha.html?id='+encodeURIComponent(d.historical_profile.id),d.historical_profile.name+' · ver documentos');
-  }else{get('checked').textContent='Evidências temporariamente indisponíveis. Consulte os documentos oficiais.'}
+  }else{get('purpose-coverage').textContent='Evidências indisponíveis nesta consulta.';get('checked').textContent='Evidências temporariamente indisponíveis. Consulte os documentos oficiais.'}
   if(rr.status==='fulfilled'){roster=rr.value;for(const p of [...new Set(roster.records.map(x=>x.party))].sort((a,b)=>a.localeCompare(b,'pt-BR'))){const opt=el(get('party-filter'),'option',p);opt.value=p}render()}
   else {get('roster-count').textContent='Cadastro indisponível';get('person-grid').textContent='Não foi possível carregar os perfis. Consulte a Câmara Municipal.';official(get('person-grid'),'https://camarateresopolis.com.br/vereadores/',' Cadastro oficial ↗')}
 })();

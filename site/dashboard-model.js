@@ -78,13 +78,14 @@
   "PL-029-2026": "Meio ambiente",
   "PLC-018-2025": "Gestão e fiscalização"
 };
+  for(const suffix of ['erika','adevaldo','andreia'])themes['nota-2025-02-20-congratulacoes-'+suffix]='Parabéns e congratulações';
   const theme=id=>themes[id]??'Outros assuntos';
   function activityRows(p,wanted){
     if(!p)return [];
     const rows=new Map();
     function add(r){
       const previous=rows.get(r.key);
-      if(previous){previous.links.push(...r.links);previous.detail+=' · '+r.detail;previous.localities=[...new Set([...previous.localities,...r.localities])];return}
+      if(previous){previous.links.push(...r.links);previous.detail+=' · '+r.detail;previous.localities=[...new Set([...previous.localities,...r.localities])];previous.people=[...new Set([...previous.people,...r.people])];return}
       rows.set(r.key,r);
     }
     for(const r of p.docs){
@@ -110,6 +111,42 @@
   }
   const evidenceFilter=(rows,topic='',kind='',q='')=>rows.filter(r=>(!topic||r.theme===topic)&&(!kind||r.kind===kind)&&norm([r.title,r.number,r.detail,...r.localities,...r.people].join(' ')).includes(norm(q)));
   const viewRows=(rows,scope)=>scope==='local'?rows.filter(r=>r.localities.length):scope==='projects'?rows.filter(r=>r.kind==='Projeto numerado'):rows;
-  const api={norm,id,person,history,district,activityRows,evidenceFilter,viewRows};
+  // Finalidade editorial, somente atos explicitamente identificados nas fontes revisadas.
+  // Menções, sugestões, manifestações e pedidos verbais não entram nesta contagem.
+  const categories=[
+    {id:'improvement',label:'Melhorias nos bairros e serviços',description:'Indicações de melhorias e serviços públicos.'},
+    {id:'oversight',label:'Fiscalização e cobranças',description:'Requerimentos de informação e fiscalização.'},
+    {id:'honor',label:'Homenagens',description:'Congratulações, títulos, nomes e datas honoríficas.'},
+    {id:'legislation',label:'Propostas de lei',description:'Projetos de lei e de lei complementar não honoríficos.'},
+    {id:'other',label:'Outras proposições',description:'Apoio, repúdio e demais matérias.'}
+  ];
+  const classified={
+    'PL-197-2025':'legislation','PL-017-2026':'legislation','PL-018-2026':'legislation',
+    'PL-022-2026':'legislation','PLC-007-2026':'legislation','PL-074-2026':'legislation',
+    'PL-075-2026':'legislation','PL-029-2026':'legislation','REQ-APOIO-001-2026':'other',
+    'nota-2026-03-03-cuidadores':'improvement',
+    'nota-2026-02-26-aguas':'oversight','nota-2025-05-21-tereprev':'oversight',
+    'nota-2026-10-06-emendas':'oversight','nota-2025-03-06-agua-quente-requerimento':'oversight',
+    'nota-2026-10-06-recomecar-mulher':'legislation','nota-2026-10-06-relacionamentos':'legislation',
+    'nota-2025-02-20-congratulacoes-erika':'honor','nota-2025-02-20-congratulacoes-adevaldo':'honor',
+    'nota-2025-02-20-congratulacoes-andreia':'honor'
+  };
+  function classifiedRows(d,wanted){
+    if(!d)return [];
+    const subset={
+      docs:d.dossiers.filter(r=>classified[r.id]&&(!wanted||r.authors.some(a=>a.id===wanted))),
+      reports:d.news_records.filter(r=>classified[r.id]&&(r.timeline??[r]).some(e=>e.person&&(!wanted||e.person.id===wanted)&&['vereador','apresentador'].includes(e.role))),
+      notes:d.news_notes.filter(r=>classified[r.id]&&(!wanted||r.people.some(p=>p.id===wanted)))
+    };
+    // When rendering the Câmara-wide aggregate, include only each unique item once.
+    return activityRows(subset,wanted).flatMap(r=>{
+      const key=r.key.slice(r.key.indexOf(':')+1),category=classified[key];
+      if(!category)return [];
+      const people=[...new Set(r.people)];
+      return [{...r,people,category,kind:r.number?(r.kind==='Projeto numerado'?'Projeto numerado':'Proposição numerada'):'Ato noticiado sem número'}];
+    });
+  }
+  const categoryRows=(rows,cat)=>rows.filter(r=>r.category===cat);
+  const api={norm,id,person,history,district,activityRows,evidenceFilter,viewRows,categories,classifiedRows,categoryRows};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DashboardModel=api;
 })(globalThis);

@@ -95,7 +95,10 @@ class PreviewProjectionTest(unittest.TestCase):
 
     def test_news_notes(self):
         notes=project()["news_notes"]
-        self.assertEqual(len(notes),31)
+        self.assertEqual(len(notes),34)
+        honors=[r for r in notes if r["id"].startswith("nota-2025-02-20-congratulacoes-")]
+        self.assertEqual(len(honors),3)
+        self.assertTrue(all(r["people"][0]["id"]=="dr-raimundo-amorim" and "número" in r["kind"] for r in honors))
         march=[r for r in notes if r["date"]=="2026-03-03"]
         self.assertEqual(len(march),7)
         both=next(r for r in march if r["id"]=="nota-2026-03-03-pavimento")
@@ -150,3 +153,32 @@ class ElectionProjectionTest(unittest.TestCase):
         self.assertEqual(next(r["votes_received"] for r in e["records"] if r["id"]=="vereador-toto-online"),780)
         self.assertTrue(all(set(r)=={"id","votes_received","zones"} for r in e["records"]))
         self.assertIn("Não são votos em plenário",e["scope"])
+
+class PurposePanelTest(unittest.TestCase):
+    def test_classification_counts_and_coauthors(self):
+        import shutil, subprocess
+        node=shutil.which("node")
+        if not node:
+            self.skipTest("Node.js indisponível")
+        root=Path(__file__).resolve().parents[1]
+        js="""
+const assert=require('node:assert/strict');
+const m=require('./site/dashboard-model.js');
+const d=JSON.parse(require('node:fs').readFileSync(0,'utf8'));
+const all=m.classifiedRows(d);
+assert.equal(all.length,19);
+assert.equal(all.filter(r=>r.number).length,9);
+assert.equal(new Set(all.map(r=>r.key)).size,all.length);
+assert.equal(m.categoryRows(all,'honor').length,3);
+assert.equal(m.categoryRows(m.classifiedRows(d,'dr-raimundo-amorim'),'honor').length,3);
+assert.equal(m.categoryRows(m.classifiedRows(d,'paulinho-nogueira'),'honor').length,0);
+assert.equal(m.categoryRows(all,'oversight').length,4);
+assert.equal(m.categoryRows(all,'improvement').length,1);
+assert.equal(all.filter(r=>r.number==='PL-022-2026').length,1);
+assert.equal(all.filter(r=>r.number==='PL-197-2025').length,1);
+assert.ok(m.classifiedRows(d,'rangel').some(r=>r.number==='PL-197-2025'));
+assert.ok(m.classifiedRows(d,'erika-marra').some(r=>r.number==='PL-197-2025'));
+assert.ok(!all.some(r=>r.key.startsWith('session:')||r.key.includes('minuto-silencio')||r.number==='PL-010-2026'));
+assert.ok(all.every(r=>r.links.length>0&&r.people.length>0));
+"""
+        subprocess.run([node,"-e",js],cwd=root,input=json.dumps(project()),text=True,check=True)
