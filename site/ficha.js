@@ -21,7 +21,9 @@
       el(card,'p','Convocação e posse documentadas; situação atual não determinada.');
       link(card,historical.source,'Notícia institucional da posse');
     }
-    el(card,'p','Presença e votação nominal: não validadas.');
+    const election=d?.election, result=election?.records.find(x=>x.id===wanted);
+    if(result){el(card,'h2','Votos recebidos em 2024');el(card,'p',result.votes_received.toLocaleString('pt-BR')+' votos no 1º turno','metric');el(card,'p',election.scope,'muted');link(card,election.catalog,'Fonte oficial TSE');}
+    el(card,'p','Presença e votação nominal em plenário: não validadas.');
     if(!d){[mandates,activities,localities,mentions,news].forEach(x=>el(x,'p','Evidência temporariamente indisponível.'));return}
     const people=Object.fromEntries(d.people.map(x=>[x.id,x.name]));
     const ev=d.mandate_events.filter(x=>x.person_ids.includes(wanted)||x.related_id===wanted).sort((a,b)=>a.date.localeCompare(b.date));

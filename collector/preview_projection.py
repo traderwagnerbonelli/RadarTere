@@ -179,6 +179,27 @@ def budget_projection(root):
         raise ValueError("Anexos divergentes")
     return {**{k:b[k] for k in ("year","entity","scope","checked",*fields)},"hash_run":run_url(b["hash_run"]),"sources":[dict(s,url=url(s["url"],CAM)) for s in sources]}
 
+def election_projection(root,people):
+    """Only audited official election votes, never parliamentary votes."""
+    import hashlib
+    path=root/"data/tse-votes-2024.json"
+    if hashlib.sha256(path.read_bytes()).hexdigest()!="8420f8b524041e44ba69ef4921919bcad76ad30c94274850e75755e2d463f920":
+        raise ValueError("Snapshot eleitoral fora da revisão")
+    raw=read(root,"data/tse-votes-2024.json")
+    if (raw["year"],raw["turn"],raw["municipality"],raw["field"],raw["local_rows"])!=(2024,1,"Teresópolis/RJ","QT_VOTOS_NOMINAIS",738):
+        raise ValueError("Escopo eleitoral divergente")
+    if raw["sha256"]!="46b12e024d821468ef319774d433175d41698108d978d0c86e6844450feee559" or raw["bytes"]!=48273771:
+        raise ValueError("Arquivo TSE divergente")
+    rows=raw["records"]
+    if len(rows)!=len(people) or {r["id"] for r in rows}!=set(people) or len({r["candidate_id"] for r in rows})!=len(rows):
+        raise ValueError("Perfis eleitorais divergentes")
+    if any(type(r["votes"]) is not int or r["votes"]<0 or r["zones"]!=[38,195] for r in rows):
+        raise ValueError("Contagem eleitoral inválida")
+    return {"year":2024,"turn":1,"checked":raw["checked"],"source":url(raw["source"],"cdn.tse.jus.br"),"catalog":url(raw["catalog"],"dadosabertos.tse.jus.br"),
+            "run":run_url(raw["run"]),"sha256":raw["sha256"],"field":raw["field"],
+            "scope":"Votos nominais recebidos na eleição municipal de 2024, somados nas zonas 38 e 195 de Teresópolis. Não são votos em plenário, nem comprovam situação atual do mandato.",
+            "records":[{"id":r["id"],"votes_received":r["votes"],"zones":r["zones"]} for r in rows]}
+
 def project(root=ROOT):
     roster=read(root,"site/data/vereadores.json")["records"]
     people={ident(r["profile_url"]):r["name"] for r in roster}
@@ -256,7 +277,7 @@ def project(root=ROOT):
         raise ValueError("Cobertura difere da conciliação registrada")
     if years[1]["sha256"]!=audit26["csv_sha256"] or years[1]["evidence"]!=audit26["run"]:
         raise ValueError("Cobertura e auditoria 2026 divergentes")
-    return {"checked":"2026-12-17","people":[{"id":i,"name":n} for i,n in people.items()],
+    return {"checked":"2026-12-21","election":election_projection(root,people),"people":[{"id":i,"name":n} for i,n in people.items()],
             "historical_profile":{"id":"vereador-toto-online","name":"Totó Online",
                                   "source":"https://camarateresopolis.com.br/toto-online-assume-mandato-na-camara-de-teresopolis-em-sessao-com-criticas-a-enel-e-fiscalizacao-de-rodovias/"},
             "mandate_events":events,"dossiers":[dossier],"sessions":[session_projection(root,people)],"news_records":news_projection(root,people),"news_notes":notes_projection(root,people),

@@ -1,0 +1,213 @@
+{
+  "source": "https://cdn.tse.jus.br/estatistica/sead/odsele/votacao_candidato_munzona/votacao_candidato_munzona_2024.zip",
+  "catalog": "https://dadosabertos.tse.jus.br/dataset/resultados-2024/resource/c5e1bff9-98f1-4d3b-b944-37cd22c84112",
+  "sha256": "46b12e024d821468ef319774d433175d41698108d978d0c86e6844450feee559",
+  "bytes": 48273771,
+  "checked": "2026-12-21",
+  "run": "https://github.com/traderwagnerbonelli/RadarTere/actions/runs/50901482699",
+  "municipality": "Teresópolis/RJ",
+  "year": 2024,
+  "turn": 1,
+  "field": "QT_VOTOS_NOMINAIS",
+  "local_rows": 738,
+  "records": [
+    {
+      "id": "andre-do-gas",
+      "candidate_id": "190001932011",
+      "votes": 1500,
+      "zones": [
+        38,
+        195
+      ]
+    },
+    {
+      "id": "bruninho-almeida",
+      "candidate_id": "190001899815",
+      "votes": 1521,
+      "zones": [
+        38,
+        195
+      ]
+    },
+    {
+      "id": "cacau-reporter",
+      "candidate_id": "190001898441",
+      "votes": 1397,
+      "zones": [
+        38,
+        195
+      ]
+    },
+    {
+      "id": "caio-pfister",
+      "candidate_id": "190001910821",
+      "votes": 815,
+      "zones": [
+        38,
+        195
+      ]
+    },
+    {
+      "id": "cale",
+      "candidate_id": "190002261553",
+      "votes": 963,
+      "zones": [
+        38,
+        195
+      ]
+    },
+    {
+      "id": "diego-barbosa",
+      "candidate_id": "190002252000",
+      "votes": 1174,
+      "zones": [
+        38,
+        195
+      ]
+    },
+    {
+      "id": "dr-raimundo-amorim",
+      "candidate_id": "190001898443",
+      "votes": 1326,
+      "zones": [
+        38,
+        195
+      ]
+    },
+    {
+      "id": "dudu-do-resgate",
+      "candidate_id": "190001898859",
+      "votes": 1528,
+      "zones": [
+        38,
+        195
+      ]
+    },
+    {
+      "id": "erika-marra",
+      "candidate_id": "190001899058",
+      "votes": 917,
+      "zones": [
+        38,
+        195
+      ]
+    },
+    {
+      "id": "fabinho-file",
+      "candidate_id": "190001931856",
+      "votes": 1648,
+      "zones": [
+        38,
+        195
+      ]
+    },
+    {
+      "id": "fidel-faria",
+      "candidate_id": "190001898455",
+      "votes": 1732,
+      "zones": [
+        38,
+        195
+      ]
+    },
+    {
+      "id": "hygor-faraco",
+      "candidate_id": "190002065075",
+      "votes": 944,
+      "zones": [
+        38,
+        195
+      ]
+    },
+    {
+      "id": "joao-miguel",
+      "candidate_id": "190001899826",
+      "votes": 934,
+      "zones": [
+        38,
+        195
+      ]
+    },
+    {
+      "id": "luciano-santos",
+      "candidate_id": "190001898851",
+      "votes": 1301,
+      "zones": [
+        38,
+        195
+      ]
+    },
+    {
+      "id": "marcia-valentim",
+      "candidate_id": "190001899827",
+      "votes": 1627,
+      "zones": [
+        38,
+        195
+      ]
+    },
+    {
+      "id": "mauricio-lopes",
+      "candidate_id": "190002155801",
+      "votes": 1416,
+      "zones": [
+        38,
+        195
+      ]
+    },
+    {
+      "id": "pastor-sandrinho",
+      "candidate_id": "190002261550",
+      "votes": 1290,
+      "zones": [
+        38,
+        195
+      ]
+    },
+    {
+      "id": "paulinho-nogueira",
+      "candidate_id": "190002261541",
+      "votes": 1641,
+      "zones": [
+        38,
+        195
+      ]
+    },
+    {
+      "id": "professora-amanda",
+      "candidate_id": "190002155797",
+      "votes": 943,
+      "zones": [
+        38,
+        195
+      ]
+    },
+    {
+      "id": "rangel",
+      "candidate_id": "190001932024",
+      "votes": 1806,
+      "zones": [
+        38,
+        195
+      ]
+    },
+    {
+      "id": "vereador-toto-online",
+      "candidate_id": "190001899059",
+      "votes": 780,
+      "zones": [
+        38,
+        195
+      ]
+    },
+    {
+      "id": "vitinho",
+      "candidate_id": "190002065610",
+      "votes": 1375,
+      "zones": [
+        38,
+        195
+      ]
+    }
+  ]
+}

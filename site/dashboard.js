@@ -53,9 +53,17 @@
   }
   function detail(p,kind){
     const wanted=model.id(p),v=model.person(d,wanted);
-    const labels={activity:'Atuação documentada',local:'Referências nos bairros',projects:'Projetos de lei numerados',attendance:'Presença em sessões',pay:'Remuneração',vote:'Votos nominais',history:'Histórico documentado'};
+    const labels={activity:'Atuação documentada',local:'Referências nos bairros',projects:'Projetos de lei numerados',attendance:'Presença em sessões',pay:'Remuneração',vote:'Votos em plenário',election:'Votos recebidos em 2024',history:'Histórico documentado'};
     open(p.name+' · '+labels[kind],out=>{
-      if(kind==='attendance'||kind==='vote'){
+      if(kind==='election'){
+        const e=d?.election,r=e?.records.find(x=>x.id===wanted);
+        if(!r){el(out,'p','Dados eleitorais indisponíveis nesta consulta.','notice');return}
+        el(out,'p',r.votes_received.toLocaleString('pt-BR')+' votos','metric');
+        el(out,'p',e.scope,'notice');
+        el(out,'p','1º turno · Zonas '+r.zones.join(' e ')+' · Conferência em '+date(e.checked));
+        const sources=el(out,'div',null,'source-links');official(sources,e.catalog,'Dados abertos TSE');official(sources,e.source,'Arquivo oficial CSV/ZIP');official(sources,e.run,'Execução de auditoria');
+        const dt=el(out,'details');el(dt,'summary','Rastreabilidade do arquivo');el(dt,'p','SHA-256: '+e.sha256,'hash');
+      }else if(kind==='attendance'||kind==='vote'){
         el(out,'p','Não validado','metric');
         el(out,'p',kind==='attendance'?'Não dispomos de listas de presença e de um total de sessões oficialmente conciliados para calcular a frequência. Um gráfico sem esses dados seria enganoso.':'Não dispomos de votos nominais auditados por proposição. Aprovação em notícia não identifica como cada vereador votou.','notice');
         internal(out,'transparencia.html','Consultar cobertura documental');
@@ -65,7 +73,7 @@
         if(d){const names=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];el(out,'h3','Cobertura da folha da Câmara (não individual)');
           for(const y of d.payroll.years){const box=el(out,'section',null,'calendar-year');el(box,'h3',y.year+' · '+y.months.length+' de 12 competências');const cal=el(box,'div',null,'months');names.forEach((n,i)=>{const yes=y.months.includes(i+1);const m=el(cal,'span',n+(yes?' ✓':''),'month'+(yes?' found':''));m.setAttribute('aria-label',n+': '+(yes?'referência localizada':'não localizada'))});official(box,y.evidence,'Execução de auditoria')}
         }
-        internal(out,'financeiro.html','Consultar auditoria financeira e balanço');
+        official(out,'https://contabilidadeteresopolis.oppcloud.com.br/transparenciacamara/?AcessoIndividual=LnkServidores','Consultar folha oficial na Câmara');el(out,'p');internal(out,'financeiro.html','Consultar auditoria financeira e balanço');
       }else if(!v){el(out,'p','Evidências temporariamente indisponíveis; consulte as fontes oficiais.','notice')}
       else if(['activity','local','projects'].includes(kind)){
         el(out,'p','Amostra de documentos e notícias oficiais, não o total de pedidos ou de trabalho. Os assuntos são classificados pelo Radar; o link identifica a fonte disponível.','notice');
@@ -95,8 +103,10 @@
     stat(m,p,'activity','Atuação',v?(records.length?records.length+' registros':'Não localizado'):'Indisponível','Nesta amostra',!v||!records.length);
     stat(m,p,'attendance','Presença','Não validado','Sessões e frequência',true);
     stat(m,p,'pay','Remuneração','Não validado','Mensal e legislatura',true);
-    stat(m,p,'vote','Votos','Não validado','Votação nominal',true);
+    stat(m,p,'vote','Votos em plenário','Não validado','Votação nominal',true);
     const quick=el(a,'div',null,'record-shortcuts');
+    const election=d?.election?.records.find(x=>x.id===model.id(p));
+    const eb=el(quick,'button',null,'record-shortcut');eb.type='button';el(eb,'span','Votos recebidos em 2024');el(eb,'strong',election?election.votes_received.toLocaleString('pt-BR'):'—');el(eb,'span','↗');eb.addEventListener('click',()=>detail(p,'election'));
     for(const [scope,label] of [['local','Referências nos bairros'],['projects','Projetos de lei numerados']]){
       const count=model.viewRows(records,scope).length;
       const btn=el(quick,'button',null,'record-shortcut');btn.type='button';el(btn,'span',label);el(btn,'strong',v&&count?String(count):'—');el(btn,'span','↗');btn.setAttribute('aria-label',p.name+' — '+label+': '+(v?(count||'nenhum localizado na amostra'):'indisponível'));btn.addEventListener('click',()=>detail(p,scope));

@@ -139,3 +139,14 @@ class PreviewProjectionTest(unittest.TestCase):
         self.assertTrue(all(len(s["sha256"])==64 for s in b["sources"]))
         self.assertTrue(b["hash_run"].endswith("/50125271901"))
 
+
+class ElectionProjectionTest(unittest.TestCase):
+    def test_election_snapshot(self):
+        d=project()
+        e=d["election"]
+        self.assertEqual(len(e["records"]),22)
+        self.assertEqual({r["id"] for r in e["records"]},{p["id"] for p in d["people"]})
+        self.assertEqual(next(r["votes_received"] for r in e["records"] if r["id"]=="andre-do-gas"),1500)
+        self.assertEqual(next(r["votes_received"] for r in e["records"] if r["id"]=="vereador-toto-online"),780)
+        self.assertTrue(all(set(r)=={"id","votes_received","zones"} for r in e["records"]))
+        self.assertIn("Não são votos em plenário",e["scope"])

@@ -4,7 +4,7 @@
   const norm=x=>String(x??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
   const fmt=x=>Number(x).toLocaleString('pt-BR');
   const date=x=>String(x).split('-').reverse().join('/');
-  const allowed=new Set(['camarateresopolis.com.br','dados.teresopolis.rj.gov.br','contabilidadeteresopolis.oppcloud.com.br','github.com','dados.tcerj.tc.br']);
+  const allowed=new Set(['camarateresopolis.com.br','dados.teresopolis.rj.gov.br','contabilidadeteresopolis.oppcloud.com.br','github.com','dados.tcerj.tc.br','dadosabertos.tse.jus.br','cdn.tse.jus.br']);
   function el(parent,tag,text,cls){const e=document.createElement(tag);if(text!==null&&text!==undefined)e.textContent=text;if(cls)e.className=cls;parent.append(e);return e}
   function link(parent,href,label,internal=false){
     const u=new URL(href,location.href);
@@ -12,7 +12,7 @@
     const a=el(parent,'a',label);a.href=u.href;return a;
   }
   function navPerson(parent,p){return link(parent,'ficha.html?id='+encodeURIComponent(p.id),p.name,true)}
-  const data=()=>fetch('data/preview-evidence.json?v=16',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Dados indisponíveis');return r.json()});
+  const data=()=>fetch('data/preview-evidence.json?v=17',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Dados indisponíveis');return r.json()});
   function dossier(parent,d){
     const a=el(parent,'article',null,'card');
     el(a,'span',d.type,'eyebrow');el(a,'h2',d.id+' — '+d.title);
