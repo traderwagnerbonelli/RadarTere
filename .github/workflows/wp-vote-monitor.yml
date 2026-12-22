@@ -1,4 +1,4 @@
-name: Monitor de votos em notícias oficiais
+name: Monitor legislativo de notícias oficiais
 on:
   workflow_dispatch:
   schedule:
@@ -7,6 +7,8 @@ on:
     paths:
       - 'collector/wp_vote_monitor.py'
       - 'tests/test_wp_vote_monitor.py'
+      - 'collector/wp_proposition_monitor.py'
+      - 'tests/test_wp_proposition_monitor.py'
       - '.github/workflows/wp-vote-monitor.yml'
 permissions:
   contents: read
@@ -23,9 +25,12 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -p 'test_wp_vote_monitor.py'
+      - run: python -m unittest discover -s tests -p 'test_wp_proposition_monitor.py'
       - run: python collector/wp_vote_monitor.py --output audit/wp-vote-monitor.json
       - uses: actions/upload-artifact@v4
         with:
           name: wp-vote-monitor
-          path: audit/wp-vote-monitor.json
+          path: |
+            audit/wp-vote-monitor.json
+            audit/wp-proposition-candidates.csv
           if-no-files-found: error

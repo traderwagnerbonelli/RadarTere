@@ -31,3 +31,5 @@ Código publicamente visível; licença de código aberto formal ainda pendente.
 O monitor semanal de diferenças do Diário Oficial registra novas entradas, remoções e alterações de URL comparadas ao catálogo revisado. Artefatos não são fatos publicados; revisão exigida. Busca histórica de atos de subsídio separada do acervo da legislatura.
 
 Atualização incremental DOE: agendamento semanal na rotina de publicação, metadados e hashes apenas. O coletor identifica inclusões em índices oficiais; exige texto extraído de PDFs e bloqueia divergências. CI testa antes de persistir e publicar catálogo. Não publica proposições nem valores do coletor financeiro. Consulte [metodologia](docs/DIARIO_OFICIAL.md).
+
+O monitor legislativo de notícias compara identificadores explícitos de matérias com as referências já revisadas. Exporta CSV de candidatos com URL e hashes, além do JSON de auditoria. Os identificadores candidatos não significam novos atos, nem são publicados automaticamente. A base oficial integral continua não localizada.

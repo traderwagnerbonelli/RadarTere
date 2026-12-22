@@ -48,7 +48,9 @@ def source_ok(url):
 def monitor():
     from wp_collect import collect
     from wp_probe import get
+    from wp_proposition_monitor import build_report, reviewed_pairs
     index=collect()
+    posts=[]
     rows=[]
     evidence=[]
     reviewed_source="https://camarateresopolis.com.br/camara-de-teresopolis-vota-projetos-e-reconhece-calamidade-financeira/"
@@ -63,6 +65,7 @@ def monitor():
                 raise ValueError("Publicação alterada, duplicada ou origem não permitida")
             seen.add(i)
             html=raw["content"]["rendered"]
+            posts.append({"post_id":i,"published":known[i]["published"],"modified":raw["modified"],"source":raw["link"],"html":html,"content_sha256":hashlib.sha256(html.encode("utf-8")).hexdigest(),"response_sha256":batch["sha256"]})
             terms=scan(html)
             if terms:
                 rows.append({"post_id":i,"published":known[i]["published"],"modified":raw["modified"],"source":raw["link"],"signals":terms,
@@ -75,7 +78,11 @@ def monitor():
         evidence.append({"url":batch["url"],"sha256":batch["sha256"]})
         time.sleep(3)
     print(f"API institucional: {index['total']} publicações; {len(rows)} candidatas a revisão; voto revisado: {reviewed}",flush=True)
-    return {"checked_at":datetime.now(timezone.utc).isoformat(),"scope":"Sinais textuais apenas. Não representam votos, sessões ou cobertura nominal. Não libera publicação.",
+    proposals=build_report(posts,reviewed_pairs())
+    print(f"Proposições: {proposals['unique_candidate_ids']} IDs candidatos, {proposals['unique_reference_pairs']} pares ID/fonte, {proposals['unreviewed_pairs']} pares pendentes; IDs candidatos novos: {proposals['unreviewed_ids']}",flush=True)
+    for pair in proposals['new_reference_pairs']:
+        print(f"Candidato: {pair['candidate_id']} · {pair['status']} · {pair['source']}",flush=True)
+    return {"proposition_triage":proposals,"checked_at":datetime.now(timezone.utc).isoformat(),"scope":"Sinais textuais apenas. Não representam votos, sessões ou cobertura nominal. Não libera publicação.",
             "posts_scanned":index["total"],"candidates":rows,"reviewed_source_check":reviewed,"index_evidence":index["evidence"],"content_evidence":evidence}
 
 if __name__=="__main__":
@@ -85,3 +92,5 @@ if __name__=="__main__":
     result=monitor()
     args.output.parent.mkdir(parents=True,exist_ok=True)
     args.output.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    from wp_proposition_monitor import save_csv
+    save_csv(result["proposition_triage"],args.output.with_name("wp-proposition-candidates.csv"))
