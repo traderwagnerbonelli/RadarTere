@@ -1,0 +1,31 @@
+name: Monitor de votos em notícias oficiais
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 9 * * 1,4'
+  push:
+    paths:
+      - 'collector/wp_vote_monitor.py'
+      - 'tests/test_wp_vote_monitor.py'
+      - '.github/workflows/wp-vote-monitor.yml'
+permissions:
+  contents: read
+concurrency:
+  group: wp-vote-monitor
+  cancel-in-progress: false
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p 'test_wp_vote_monitor.py'
+      - run: python collector/wp_vote_monitor.py --output audit/wp-vote-monitor.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wp-vote-monitor
+          path: audit/wp-vote-monitor.json
+          if-no-files-found: error

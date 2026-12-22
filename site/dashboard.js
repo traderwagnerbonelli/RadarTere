@@ -14,7 +14,7 @@
     el(out,'p','O Radar Terê apresenta fatos rastreáveis. O cadastro institucional não comprova exercício contínuo. Não produzimos notas, rankings ou juízos de eficiência.');
     for(const [heading,desc] of [
       ['Atuação documentada','A atuação reúne registros documentais de diversas naturezas. A seção por finalidade conta apenas proposições e atos explicitamente identificados, separando numerados e sem número no detalhe. Manifestações e sugestões não entram nessa contagem.'],
-      ['Presença e votação','Somente atas, listas de presença e votações nominais verificadas permitem publicar frequências e votos. Notícias e manifestações não substituem esses registros.'],
+      ['Presença e votação','A frequência exige listas de presença e total de sessões conciliados. Votos individuais explicitamente relatados pela Câmara aparecem como amostra separada, nunca como total nominal.'],
       ['Remuneração','Os valores individuais mensais e acumulados da legislatura ainda aguardam validação de identidade, exercício e natureza contábil. O balanço de 2025 refere-se à Câmara inteira.'],
       ['Histórico','Linha cronológica dos fatos documentados nesta amostra; não representa todas as atividades realizadas.']
     ]){const x=el(out,'section',null,'detail-group');el(x,'h3',heading);el(x,'p',desc)}
@@ -85,7 +85,37 @@
       const b=el(a,'button','Ver todas ↗','purpose-link');b.type='button';b.setAttribute('aria-label','Ver todas: '+cat.label);b.addEventListener('click',()=>categoryDetail(cat));
     }
   }
-  function detail(p,kind){
+  function voteRows(p){return (d?.reported_votes||[]).filter(r=>r.person_id===model.id(p))}
+  function voteDetail(out,p,nonYes){
+    const rows=voteRows(p);
+    el(out,'p','Amostra de votos individuais explicitamente noticiados pela Câmara. Não é a lista nominal completa da legislatura.','notice');
+    const counts=el(out,'div',null,'vote-counts');
+    for(const [choice,label] of [['Sim','Sim identificados'],['Não','Não identificados']]){
+      const n=rows.filter(r=>r.choice===choice).length,box=el(counts,'div');
+      el(box,'strong',n?String(n):'—');el(box,'small',label);
+    }
+    const filters=el(out,'div',null,'topic-bar');filters.setAttribute('role','group');filters.setAttribute('aria-label','Filtrar votos documentados');
+    const status=el(out,'p',null,'results-status');status.setAttribute('role','status');
+    const list=el(out,'div',null,'record-list');
+    let selected=nonYes?'nonYes':'all',buttons=[];
+    function refresh(){
+      buttons.forEach(([key,b])=>b.setAttribute('aria-pressed',String(key===selected)));
+      const records=rows.filter(r=>selected==='all'||(selected==='nonYes'?r.choice!=='Sim':r.choice===selected));
+      status.textContent=records.length?records.length+' registro(s) localizado(s) nesta amostra.':'Nenhum registro localizado neste filtro. Isso não equivale a zero votos.';
+      list.replaceChildren();
+      for(const r of records){
+        const a=el(list,'article',null,'record-item');
+        const meta=el(a,'div',null,'record-meta');el(meta,'span','Votou '+r.choice.toLowerCase(),'vote-choice');el(meta,'span',date(r.date));el(meta,'span',r.proposal_id);
+        el(a,'h3',r.title);el(a,'p','Proposta: '+r.author_type+' · '+r.source_kind);el(a,'p',r.limit);
+        const links=el(a,'div',null,'record-links');official(links,r.source,'Abrir na Câmara ↗');official(links,r.agenda,'Pauta oficial (PDF) ↗');
+      }
+    }
+    for(const [key,label] of [['all','Todos'],['Sim','Sim'],['nonYes','Não votou sim'],['Não','Não'],['Abstenção','Abstenção']]){
+      const b=el(filters,'button',label,'topic-button');b.type='button';buttons.push([key,b]);b.addEventListener('click',()=>{selected=key;refresh()});
+    }
+    refresh();internal(out,'transparencia.html','Consultar cobertura documental');
+  }
+  function detail(p,kind,nonYes=false){
     const wanted=model.id(p),v=model.person(d,wanted);
     const labels={activity:'Atuação documentada',local:'Referências nos bairros',projects:'Projetos de lei numerados',attendance:'Presença em sessões',pay:'Remuneração',vote:'Votos em plenário',election:'Votos recebidos em 2024',history:'Histórico documentado'};
     open(p.name+' · '+labels[kind],out=>{
@@ -97,7 +127,9 @@
         el(out,'p','1º turno · Zonas '+r.zones.join(' e ')+' · Conferência em '+date(e.checked));
         const sources=el(out,'div',null,'source-links');official(sources,e.catalog,'Dados abertos TSE');official(sources,e.source,'Arquivo oficial CSV/ZIP');official(sources,e.run,'Execução de auditoria');
         const dt=el(out,'details');el(dt,'summary','Rastreabilidade do arquivo');el(dt,'p','SHA-256: '+e.sha256,'hash');
-      }else if(kind==='attendance'||kind==='vote'){
+      }else if(kind==='vote'){
+        voteDetail(out,p,nonYes);
+      }else if(kind==='attendance'){
         el(out,'p','Não validado','metric');
         el(out,'p',kind==='attendance'?'Não dispomos de listas de presença e de um total de sessões oficialmente conciliados para calcular a frequência. Um gráfico sem esses dados seria enganoso.':'Não dispomos de votos nominais auditados por proposição. Aprovação em notícia não identifica como cada vereador votou.','notice');
         internal(out,'transparencia.html','Consultar cobertura documental');
@@ -137,7 +169,8 @@
     stat(m,p,'activity','Atuação',v?(records.length?records.length+' registros':'Não localizado'):'Indisponível','Nesta amostra',!v||!records.length);
     stat(m,p,'attendance','Presença','Não validado','Sessões e frequência',true);
     stat(m,p,'pay','Remuneração','Não validado','Mensal e legislatura',true);
-    stat(m,p,'vote','Votos em plenário','Não validado','Votação nominal',true);
+    const votes=voteRows(p);
+    stat(m,p,'vote','Votos em plenário',votes.length?votes.length+' voto noticiado':'Não validado',votes.length?'Amostra · notícia oficial':'Votação nominal',!votes.length);
     const quick=el(a,'div',null,'record-shortcuts');
     const election=d?.election?.records.find(x=>x.id===model.id(p));
     const eb=el(quick,'button',null,'record-shortcut');eb.type='button';el(eb,'span','Votos recebidos em 2024');el(eb,'strong',election?election.votes_received.toLocaleString('pt-BR'):'—');el(eb,'span','↗');eb.addEventListener('click',()=>detail(p,'election'));
@@ -154,6 +187,7 @@
       const b=el(purposes,'button',null,'purpose-row purpose-'+cat.id);b.type='button';b.setAttribute('aria-label',p.name+' — '+cat.label+': '+(d?(count?count+' identificados na amostra':'nenhum identificado na amostra'):'dados indisponíveis'));
       el(b,'span',cat.label);el(b,'strong',count?String(count):'—');el(b,'span','›');b.disabled=!d;b.addEventListener('click',()=>categoryDetail(cat,p));
     }
+    const vb=el(a,'button','Ver quando não votou sim ↗','vote-cta');vb.type='button';vb.setAttribute('aria-label',p.name+' — ver votos não favoráveis documentados');vb.addEventListener('click',()=>detail(p,'vote',true));
     const bottom=el(a,'div',null,'person-bottom'),button=el(bottom,'button','Ver histórico ↗','dash-button');button.type='button';button.addEventListener('click',()=>detail(p,'history'));official(bottom,p.profile_url,'Perfil oficial ↗');
   }
   function render(){

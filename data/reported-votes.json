@@ -1,0 +1,14 @@
+{
+  "scope": "Registros individuais explícitos em notícias institucionais, não uma base nominal completa.",
+  "records": [
+    {
+      "person_id": "rangel",
+      "proposal_id": "PR-001-2025",
+      "date": "2025-01-21",
+      "choice": "Não",
+      "source": "https://camarateresopolis.com.br/camara-de-teresopolis-vota-projetos-e-reconhece-calamidade-financeira/",
+      "agenda": "https://camarateresopolis.com.br/wp-content/uploads/2025/01/DOE_07-assinado.pdf",
+      "source_kind": "Notícia institucional"
+    }
+  ]
+}

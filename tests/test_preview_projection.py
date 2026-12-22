@@ -31,6 +31,14 @@ class PreviewProjectionTest(unittest.TestCase):
             for name in ("propostas.json","bairros.json"):
                 self.assertEqual(json.loads((dest/"data"/name).read_text())["records"],[])
 
+    def test_reported_vote_is_not_full_roll(self):
+        rows=project()["reported_votes"]
+        self.assertEqual(len(rows),1)
+        r=rows[0]
+        self.assertEqual((r["person_id"],r["proposal_id"],r["choice"]),("rangel","PR-001-2025","Não"))
+        self.assertEqual(r["source_kind"],"Notícia institucional")
+        self.assertIn("não localizados",r["limit"])
+
     def test_session_scope(self):
         data=project()
         self.assertEqual(len(data["sessions"]),1)

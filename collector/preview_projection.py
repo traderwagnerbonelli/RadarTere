@@ -214,6 +214,21 @@ def election_projection(root,people):
             "scope":"Votos nominais recebidos na eleição municipal de 2024, somados nas zonas 38 e 195 de Teresópolis. Não são votos em plenário, nem comprovam situação atual do mandato.",
             "records":[{"id":r["id"],"votes_received":r["votes"],"zones":r["zones"]} for r in rows]}
 
+def reported_votes_projection(root, people):
+    """Evidência individual explícita; não deduz votos pelo placar coletivo."""
+    raw=read(root,"data/reported-votes.json")
+    session=read(root,"data/session-evidence-2025-01-21.json")
+    expected={"person_id":"rangel","proposal_id":"PR-001-2025","date":"2025-01-21","choice":"Não",
+              "source":"https://camarateresopolis.com.br/camara-de-teresopolis-vota-projetos-e-reconhece-calamidade-financeira/","agenda":"https://camarateresopolis.com.br/wp-content/uploads/2025/01/DOE_07-assinado.pdf","source_kind":"Notícia institucional"}
+    if raw["records"]!=[expected] or expected["person_id"] not in people:
+        raise ValueError("Voto noticiado fora do escopo revisado")
+    if (session["date"],session["news"],session["agenda_pdf"])!=(expected["date"],expected["source"],expected["agenda"]):
+        raise ValueError("Sessão não conciliada")
+    item=next(i for i in session["items"] if i["id"]==expected["proposal_id"])
+    return [dict(expected,title=item["title"],author_type=item["author_type"],
+                 source=url(expected["source"],CAM),agenda=url(expected["agenda"],CAM),
+                 limit="Voto individual explicitamente relatado pela Câmara. A pauta identifica a matéria, não o voto. Ata e registro nominal integral não localizados.")]
+
 def project(root=ROOT):
     roster=read(root,"site/data/vereadores.json")["records"]
     people={ident(r["profile_url"]):r["name"] for r in roster}
@@ -294,7 +309,7 @@ def project(root=ROOT):
     return {"checked":"2026-12-21","election":election_projection(root,people),"people":[{"id":i,"name":n} for i,n in people.items()],
             "historical_profile":{"id":"vereador-toto-online","name":"Totó Online",
                                   "source":"https://camarateresopolis.com.br/toto-online-assume-mandato-na-camara-de-teresopolis-em-sessao-com-criticas-a-enel-e-fiscalizacao-de-rodovias/"},
-            "mandate_events":events,"dossiers":[dossier],"sessions":[session_projection(root,people)],"news_records":news_projection(root,people),"news_notes":notes_projection(root,people),
+            "mandate_events":events,"dossiers":[dossier],"sessions":[session_projection(root,people)],"reported_votes":reported_votes_projection(root,people),"news_records":news_projection(root,people),"news_notes":notes_projection(root,people),
             "geo":{"labels":labels,"rows":geo["csv"]["rows"],"blank":geo["csv"]["blank_bairro"],
                    "source":url(geo["catalog"],GEO),"resource":url(geo["csv"]["url"],GEO),"sha256":geo["csv"]["sha256"],
                    "cep_inconsistency":geo["csv"]["cep_localidade_inconsistency"],"scope":"Rótulos postais, não limites oficiais nem pedidos."},

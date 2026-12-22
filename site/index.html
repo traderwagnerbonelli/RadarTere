@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Radar Terê | Acompanhe seus vereadores</title>
 <meta name="description" content="Acompanhe a atuação parlamentar e o dinheiro público da Câmara Municipal de Teresópolis, com documentos oficiais.">
-<link rel="stylesheet" href="style.css?v=06"><link rel="stylesheet" href="dashboard.css?v=3">
+<link rel="stylesheet" href="style.css?v=06"><link rel="stylesheet" href="dashboard.css?v=4">
 </head>
 <body class="dashboard">
 <header class="dash-header"><div class="dash-wrap"><a class="dash-brand" href="index.html"><span class="radar-mark" aria-hidden="true">◎</span> Radar<span>Terê</span></a><nav aria-label="Menu principal"><a href="#proposicoes">Proposições</a><a href="#vereadores">Vereadores</a><a href="#bairros">Meu bairro</a><a href="#dinheiro">Dinheiro público</a><a href="transparencia.html">Fontes</a></nav></div></header>
@@ -18,8 +18,16 @@
 <div class="filter-bar"><label for="person-query">Buscar vereador<input id="person-query" type="search" placeholder="Digite um nome"></label><label for="party-filter">Partido<select id="party-filter"><option value="">Todos os partidos</option></select></label></div>
 <div id="person-grid" class="people-grid" aria-live="polite"><p>Consultando as fontes…</p></div>
 <div id="historical" class="historical" hidden></div></section>
+<section class="methodology" id="metodologia" aria-labelledby="method-title"><p class="kicker">Transparência e metodologia</p><h2 id="method-title">De onde vêm os números?</h2><p>Usamos fontes públicas oficiais. Cada registro exibido tem um caminho para conferência. A cobertura ainda é parcial.</p><div class="method-grid">
+<article><h3>Presença</h3><p>Uma frequência exige listas de presença e o número de sessões no período do mandato. Enquanto faltarem esses registros, não mostramos percentuais nem faltas presumidas.</p></article>
+<article><h3>Proposições</h3><p>A classificação em melhorias, fiscalização, homenagens, leis e outros é editorial, baseada no conteúdo oficial. A contagem atual é uma amostra; matérias conjuntas aparecem nos perfis ligados a elas.</p></article>
+<article><h3>Pedido não é obra</h3><p>Uma indicação ou cobrança não comprova execução da melhoria. Consulte o documento e a situação informada pela autoridade responsável.</p></article>
+<article><h3>Remuneração</h3><p>A folha oficial e o exercício do mandato precisam ser conciliados por competência antes de publicar valores individuais. <a href="financeiro.html">Consulte a auditoria financeira.</a></p></article>
+<article><h3>Votos em plenário</h3><p>Mostramos apenas votos individuais explicitamente registrados pela fonte. Aprovado não significa que todos votaram sim; ausência de informação não significa abstenção ou falta.</p></article>
+<article><h3>Confira ou corrija</h3><p>Abra a fonte vinculada a cada registro. Havendo divergência, consulte a Câmara ou informe o projeto pelo <a href="https://github.com/traderwagnerbonelli/RadarTere/issues">repositório de código aberto</a>.</p></article>
+</div><p class="method-source">Fontes: <a href="https://camarateresopolis.com.br/">Câmara Municipal</a> · <a href="https://doe.camarateresopolis.com.br/">Diário Oficial</a> · <a href="https://contabilidadeteresopolis.oppcloud.com.br/transparenciacamara/">Portal da Transparência</a> · <a href="https://dadosabertos.tse.jus.br/">TSE</a>. <a href="transparencia.html">Metodologia completa e cobertura.</a></p></section>
 <section class="evidence-strip"><div><h2>Confira as fontes</h2><p id="checked">Consulta documental em andamento.</p><p>O Radar Terê é uma iniciativa cidadã independente.</p></div><div class="evidence-links"><a href="propostas.html">Proposições e sessões ↗</a><a href="financeiro.html">Auditoria financeira ↗</a><a href="diario.html">Diário Oficial ↗</a><a href="bairros.html">Localidades ↗</a><a href="transparencia.html">Metodologia ↗</a></div></section>
-</main><footer class="dash-footer"><div class="dash-wrap">Radar Terê · <a href="https://github.com/traderwagnerbonelli/RadarTere">Código aberto e documentação</a></div></footer>
+</main><footer class="dash-footer"><div class="dash-wrap">Radar Terê · <a href="https://github.com/traderwagnerbonelli/RadarTere">Código aberto e documentação</a> · Inspirado no <a href="https://radarptlandia.org/">Radar PTlândia</a></div></footer>
 <dialog id="detail-dialog" aria-labelledby="detail-title"><div class="dialog-head"><h2 id="detail-title"></h2><button id="close-dialog" type="button" aria-label="Fechar detalhes">×</button></div><div id="detail-body"></div><div class="dialog-foot"><button id="close-bottom" class="dash-button" type="button">Fechar</button></div></dialog>
-<script src="preview.js?v=18" defer></script><script src="dashboard-model.js?v=4" defer></script><script src="dashboard.js?v=4" defer></script>
+<script src="preview.js?v=19" defer></script><script src="dashboard-model.js?v=4" defer></script><script src="dashboard.js?v=5" defer></script>
 </body></html>

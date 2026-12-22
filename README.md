@@ -3,7 +3,7 @@ Transparência cidadã independente em Teresópolis-RJ, legislatura 2025–2028.
 
 ## Inspiração e diferenças
 Inspirado no [Radar PTlândia](https://radarptlandia.org/), de Gabriel Damasceno, e no seu tutorial de novembro de 2026. O original declara coleta automática do sistema da Câmara de Hortolândia, com busca de bairro, recorrência de pedidos, classificação de proposições, presença, votos e fichas individuais. Radar Terê busca equivalência funcional, não uma cópia da marca.
-Em Teresópolis, ainda não foi confirmado um sistema legislativo estruturado equivalente. A prévia usa cadastro HTML e amostra manual de notícias institucionais, sem pretensão de completude. Diário Oficial, normas, portal contábil e LAI são fontes complementares. O arquivo oficial anual do DOE está identificado; existe coletor de inventário validado em 185 entradas. Nenhuma API legislativa validada. Não há contagens de produtividade, presença ou votos nominais verificadas.
+Em Teresópolis, ainda não foi confirmado um sistema legislativo estruturado equivalente. A prévia usa cadastro HTML e amostra manual de notícias institucionais, sem pretensão de completude. Diário Oficial, normas, portal contábil e LAI são fontes complementares. O arquivo oficial anual do DOE está identificado; existe coletor de inventário validado em 185 entradas. Nenhuma API legislativa validada. Não há contagens completas de produtividade, presença ou votos nominais verificadas. Um voto contrário individual explicitamente noticiado pela Câmara foi vinculado à pauta oficial de 21/01/2025, sem inferir os demais votos. O monitor da API institucional realiza triagem periódica, não publicação automática de votos.
 
 ## Documentação
 - [Fontes](docs/SOURCES.md)
