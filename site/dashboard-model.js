@@ -79,6 +79,7 @@
   "PLC-018-2025": "Gestão e fiscalização"
 };
   for(const suffix of ['erika','adevaldo','andreia'])themes['nota-2025-02-20-congratulacoes-'+suffix]='Parabéns e congratulações';
+  Object.assign(themes,{"nota-2025-05-15-rj130":"Vias e trânsito","nota-2025-05-15-sala-laranja":"Assistência e inclusão","nota-2025-05-15-hipismo":"Esporte e lazer","nota-2025-05-15-feirarte":"Turismo e economia","nota-2025-05-15-maes-solo":"Assistência e inclusão","nota-2025-05-15-farmacia":"Saúde","nota-2025-05-15-instituto-iad":"Assistência e inclusão","nota-2025-05-15-dia-teatro":"Datas comemorativas","nota-2025-05-15-gremio":"Cultura e patrimônio","nota-2025-05-15-vivendas":"Infraestrutura e serviços","nota-2025-05-15-pimentel":"Água e saneamento","nota-2025-08-07-procuradoria":"Organização institucional","nota-2025-08-07-revisao-lei-organica":"Organização institucional"});
   const theme=id=>themes[id]??'Outros assuntos';
   function activityRows(p,wanted){
     if(!p)return [];
@@ -102,7 +103,7 @@
     }
     for(const r of p.notes){
       const people=r.people.filter(x=>!wanted||x.id===wanted);
-      add({key:'note:'+r.id,title:r.title,number:null,date:r.date,kind:'Relato sem número',theme:theme(r.id),localities:r.localities,people:people.map(x=>x.name),detail:people.map(x=>x.name+' — '+x.role).join('; ')+' · '+r.kind,links:[{url:r.source,label:'Abrir notícia na Câmara'}]});
+      add({key:'note:'+r.id,title:r.title,number:null,date:r.date,kind:'Relato sem número',theme:theme(r.id),localities:r.localities,people:people.map(x=>x.name),detail:people.map(x=>x.name+' — '+x.role).join('; ')+' · '+r.kind,links:[{url:r.source,label:'Abrir notícia na Câmara'},...(r.followup_source?[{url:r.followup_source,label:'Abrir notícia da primeira votação'}]:[])]});
     }
     for(const {s,i,mentions} of p.sessions??[]){
       add({key:'session:'+s.date+':'+i.id,title:i.title,number:i.id,date:s.date,kind:'Manifestação em pauta',theme:theme(i.id),localities:[],people:mentions.map(m=>m.name),detail:'Autoria da matéria: '+i.author_type+'. '+mentions.map(m=>m.name+' — '+m.description).join('; ')+'. Não é autoria, frequência ou voto nominal.',links:[{url:s.agenda_pdf+'#page='+s.page,label:'Abrir pauta oficial'},{url:s.news,label:'Abrir notícia na Câmara'}]});
@@ -114,11 +115,11 @@
   // Finalidade editorial, somente atos explicitamente identificados nas fontes revisadas.
   // Menções, sugestões, manifestações e pedidos verbais não entram nesta contagem.
   const categories=[
-    {id:'improvement',label:'Melhorias nos bairros e serviços',description:'Indicações de melhorias e serviços públicos.'},
+    {id:'improvement',label:'Melhorias nos bairros e serviços',description:'Indicações e requerimentos de melhorias e serviços públicos.'},
     {id:'oversight',label:'Fiscalização e cobranças',description:'Requerimentos de informação e fiscalização.'},
     {id:'honor',label:'Homenagens',description:'Congratulações, títulos, nomes e datas honoríficas.'},
     {id:'legislation',label:'Propostas de lei',description:'Projetos de lei e de lei complementar não honoríficos.'},
-    {id:'other',label:'Outras proposições',description:'Apoio, repúdio e demais matérias.'}
+    {id:'other',label:'Outras proposições',description:'Apoio, repúdio, assuntos institucionais e demais matérias.'}
   ];
   const classified={
     'PL-197-2025':'legislation','PL-017-2026':'legislation','PL-018-2026':'legislation',
@@ -131,6 +132,7 @@
     'nota-2025-02-20-congratulacoes-erika':'honor','nota-2025-02-20-congratulacoes-adevaldo':'honor',
     'nota-2025-02-20-congratulacoes-andreia':'honor'
   };
+  Object.assign(classified,{"nota-2025-05-15-rj130":"improvement","nota-2025-05-15-sala-laranja":"legislation","nota-2025-05-15-hipismo":"legislation","nota-2025-05-15-feirarte":"legislation","nota-2025-05-15-maes-solo":"legislation","nota-2025-05-15-farmacia":"legislation","nota-2025-05-15-instituto-iad":"legislation","nota-2025-05-15-dia-teatro":"honor","nota-2025-05-15-gremio":"legislation","nota-2025-08-07-procuradoria":"other","nota-2025-08-07-revisao-lei-organica":"other"});
   function classifiedRows(d,wanted){
     if(!d)return [];
     const subset={

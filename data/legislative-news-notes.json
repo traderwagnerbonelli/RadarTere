@@ -539,6 +539,214 @@
       ],
       "localities": [],
       "source": "https://camarateresopolis.com.br/camara-de-teresopolis-estabelece-comissoes-e-homenageia-personalidades/"
+    },
+    {
+      "id": "nota-2025-05-15-rj130",
+      "date": "2025-05-15",
+      "title": "Retorno viário na RJ-130 junto a Motas e Soledade",
+      "kind": "requerimento conjunto apresentado segundo notícia; número e resultado não informados",
+      "people": [
+        {
+          "id": "rangel",
+          "role": "apresentação"
+        },
+        {
+          "id": "vitinho",
+          "role": "apresentação"
+        }
+      ],
+      "localities": [
+        "Motas",
+        "Soledade"
+      ],
+      "source": "https://camarateresopolis.com.br/sessao-da-camara-destaca-projetos-sociais-infraestrutura-e-combate-a-violencia-infantil/"
+    },
+    {
+      "id": "nota-2025-05-15-sala-laranja",
+      "date": "2025-05-15",
+      "title": "Sala Laranja para acolhimento de crianças vítimas de violência",
+      "kind": "projeto apresentado segundo notícia; número e resultado não informados",
+      "people": [
+        {
+          "id": "cale",
+          "role": "apresentação"
+        },
+        {
+          "id": "marcia-valentim",
+          "role": "apresentação"
+        },
+        {
+          "id": "cacau-reporter",
+          "role": "apresentação"
+        }
+      ],
+      "localities": [],
+      "source": "https://camarateresopolis.com.br/sessao-da-camara-destaca-projetos-sociais-infraestrutura-e-combate-a-violencia-infantil/"
+    },
+    {
+      "id": "nota-2025-05-15-hipismo",
+      "date": "2025-05-15",
+      "title": "Inclusão do campeonato de hipismo de inverno no calendário municipal",
+      "kind": "projeto na pauta noticiada para 20/05; aprovação em primeira votação noticiada em 21/05; número não informado",
+      "people": [
+        {
+          "id": "professora-amanda",
+          "role": "autoria informada na pauta noticiada"
+        }
+      ],
+      "localities": [],
+      "source": "https://camarateresopolis.com.br/sessao-da-camara-destaca-projetos-sociais-infraestrutura-e-combate-a-violencia-infantil/",
+      "followup_source": "https://camarateresopolis.com.br/camara-de-teresopolis-aprova-projetos-nas-areas-de-saude-educacao-e-inclusao-social/"
+    },
+    {
+      "id": "nota-2025-05-15-feirarte",
+      "date": "2025-05-15",
+      "title": "Divulgação turística da Feirarte e da feira do Terminal Turístico",
+      "kind": "projeto na pauta noticiada para 20/05; aprovação em primeira votação noticiada em 21/05; número não informado",
+      "people": [
+        {
+          "id": "cacau-reporter",
+          "role": "autoria informada na pauta noticiada"
+        }
+      ],
+      "localities": [],
+      "source": "https://camarateresopolis.com.br/sessao-da-camara-destaca-projetos-sociais-infraestrutura-e-combate-a-violencia-infantil/",
+      "followup_source": "https://camarateresopolis.com.br/camara-de-teresopolis-aprova-projetos-nas-areas-de-saude-educacao-e-inclusao-social/"
+    },
+    {
+      "id": "nota-2025-05-15-maes-solo",
+      "date": "2025-05-15",
+      "title": "Prioridade para mães solo em políticas públicas municipais",
+      "kind": "projeto na pauta noticiada para 20/05; aprovação em primeira votação noticiada em 21/05; número não informado",
+      "people": [
+        {
+          "id": "cale",
+          "role": "autoria informada na pauta noticiada"
+        }
+      ],
+      "localities": [],
+      "source": "https://camarateresopolis.com.br/sessao-da-camara-destaca-projetos-sociais-infraestrutura-e-combate-a-violencia-infantil/",
+      "followup_source": "https://camarateresopolis.com.br/camara-de-teresopolis-aprova-projetos-nas-areas-de-saude-educacao-e-inclusao-social/"
+    },
+    {
+      "id": "nota-2025-05-15-farmacia",
+      "date": "2025-05-15",
+      "title": "Farmácia municipal e banco de medicamentos provenientes de doações",
+      "kind": "projeto na pauta noticiada para 20/05; aprovação em primeira votação noticiada em 21/05; número não informado",
+      "people": [
+        {
+          "id": "diego-barbosa",
+          "role": "autoria informada na pauta noticiada"
+        }
+      ],
+      "localities": [],
+      "source": "https://camarateresopolis.com.br/sessao-da-camara-destaca-projetos-sociais-infraestrutura-e-combate-a-violencia-infantil/",
+      "followup_source": "https://camarateresopolis.com.br/camara-de-teresopolis-aprova-projetos-nas-areas-de-saude-educacao-e-inclusao-social/"
+    },
+    {
+      "id": "nota-2025-05-15-instituto-iad",
+      "date": "2025-05-15",
+      "title": "Reconhecimento de utilidade pública do Instituto IAD",
+      "kind": "projeto na pauta noticiada para 20/05; aprovação em primeira votação noticiada em 21/05; número não informado",
+      "people": [
+        {
+          "id": "dudu-do-resgate",
+          "role": "autoria informada na pauta noticiada"
+        }
+      ],
+      "localities": [],
+      "source": "https://camarateresopolis.com.br/sessao-da-camara-destaca-projetos-sociais-infraestrutura-e-combate-a-violencia-infantil/",
+      "followup_source": "https://camarateresopolis.com.br/camara-de-teresopolis-aprova-projetos-nas-areas-de-saude-educacao-e-inclusao-social/"
+    },
+    {
+      "id": "nota-2025-05-15-dia-teatro",
+      "date": "2025-05-15",
+      "title": "Criação de uma data municipal dedicada ao teatro",
+      "kind": "projeto na pauta noticiada para 20/05; aprovação em primeira votação noticiada em 21/05; número não informado",
+      "people": [
+        {
+          "id": "erika-marra",
+          "role": "autoria informada na pauta noticiada"
+        }
+      ],
+      "localities": [],
+      "source": "https://camarateresopolis.com.br/sessao-da-camara-destaca-projetos-sociais-infraestrutura-e-combate-a-violencia-infantil/",
+      "followup_source": "https://camarateresopolis.com.br/camara-de-teresopolis-aprova-projetos-nas-areas-de-saude-educacao-e-inclusao-social/"
+    },
+    {
+      "id": "nota-2025-05-15-gremio",
+      "date": "2025-05-15",
+      "title": "Reconhecimento do Grêmio Recreativo como patrimônio cultural",
+      "kind": "projeto na pauta noticiada para 20/05; aprovação em primeira votação noticiada em 21/05; número não informado",
+      "people": [
+        {
+          "id": "dr-raimundo-amorim",
+          "role": "autoria informada na pauta noticiada"
+        }
+      ],
+      "localities": [],
+      "source": "https://camarateresopolis.com.br/sessao-da-camara-destaca-projetos-sociais-infraestrutura-e-combate-a-violencia-infantil/",
+      "followup_source": "https://camarateresopolis.com.br/camara-de-teresopolis-aprova-projetos-nas-areas-de-saude-educacao-e-inclusao-social/"
+    },
+    {
+      "id": "nota-2025-05-15-vivendas",
+      "date": "2025-05-15",
+      "title": "Cobrança por iluminação, limpeza e circulação de ônibus em Vivendas Três Marias",
+      "kind": "manifestação noticiada; protocolo e execução não comprovados",
+      "people": [
+        {
+          "id": "cacau-reporter",
+          "role": "cobrança"
+        }
+      ],
+      "localities": [
+        "Vivendas Três Marias"
+      ],
+      "source": "https://camarateresopolis.com.br/sessao-da-camara-destaca-projetos-sociais-infraestrutura-e-combate-a-violencia-infantil/"
+    },
+    {
+      "id": "nota-2025-05-15-pimentel",
+      "date": "2025-05-15",
+      "title": "Relato de problemas de esgoto no Pimentel",
+      "kind": "manifestação noticiada; protocolo e ocorrência alegada não comprovados",
+      "people": [
+        {
+          "id": "cacau-reporter",
+          "role": "manifestação"
+        }
+      ],
+      "localities": [
+        "Pimentel"
+      ],
+      "source": "https://camarateresopolis.com.br/sessao-da-camara-destaca-projetos-sociais-infraestrutura-e-combate-a-violencia-infantil/"
+    },
+    {
+      "id": "nota-2025-08-07-procuradoria",
+      "date": "2025-08-07",
+      "title": "Requerimento pela permanência da Procuradoria da Mulher na Lei Orgânica",
+      "kind": "requerimento aprovado segundo notícia; número não informado",
+      "people": [
+        {
+          "id": "erika-marra",
+          "role": "apresentação"
+        }
+      ],
+      "localities": [],
+      "source": "https://camarateresopolis.com.br/camara-de-teresopolis-destaca-agosto-lilas-e-avanca-em-projetos-para-mulheres-esporte-e-infraestrutura/"
+    },
+    {
+      "id": "nota-2025-08-07-revisao-lei-organica",
+      "date": "2025-08-07",
+      "title": "Requerimento de comissão especial para atualização da Lei Orgânica",
+      "kind": "requerimento aprovado segundo notícia; número não informado",
+      "people": [
+        {
+          "id": "dr-raimundo-amorim",
+          "role": "autoria informada"
+        }
+      ],
+      "localities": [],
+      "source": "https://camarateresopolis.com.br/camara-de-teresopolis-destaca-agosto-lilas-e-avanca-em-projetos-para-mulheres-esporte-e-infraestrutura/"
     }
   ]
 }

@@ -95,7 +95,7 @@ class PreviewProjectionTest(unittest.TestCase):
 
     def test_news_notes(self):
         notes=project()["news_notes"]
-        self.assertEqual(len(notes),34)
+        self.assertEqual(len(notes),47)
         honors=[r for r in notes if r["id"].startswith("nota-2025-02-20-congratulacoes-")]
         self.assertEqual(len(honors),3)
         self.assertTrue(all(r["people"][0]["id"]=="dr-raimundo-amorim" and "número" in r["kind"] for r in honors))
@@ -166,19 +166,31 @@ const assert=require('node:assert/strict');
 const m=require('./site/dashboard-model.js');
 const d=JSON.parse(require('node:fs').readFileSync(0,'utf8'));
 const all=m.classifiedRows(d);
-assert.equal(all.length,19);
+assert.equal(all.length,30);
 assert.equal(all.filter(r=>r.number).length,9);
 assert.equal(new Set(all.map(r=>r.key)).size,all.length);
-assert.equal(m.categoryRows(all,'honor').length,3);
+assert.equal(m.categoryRows(all,'honor').length,4);
 assert.equal(m.categoryRows(m.classifiedRows(d,'dr-raimundo-amorim'),'honor').length,3);
 assert.equal(m.categoryRows(m.classifiedRows(d,'paulinho-nogueira'),'honor').length,0);
 assert.equal(m.categoryRows(all,'oversight').length,4);
-assert.equal(m.categoryRows(all,'improvement').length,1);
+assert.equal(m.categoryRows(all,'improvement').length,2);
 assert.equal(all.filter(r=>r.number==='PL-022-2026').length,1);
 assert.equal(all.filter(r=>r.number==='PL-197-2025').length,1);
 assert.ok(m.classifiedRows(d,'rangel').some(r=>r.number==='PL-197-2025'));
 assert.ok(m.classifiedRows(d,'erika-marra').some(r=>r.number==='PL-197-2025'));
 assert.ok(!all.some(r=>r.key.startsWith('session:')||r.key.includes('minuto-silencio')||r.number==='PL-010-2026'));
+assert.equal(m.categoryRows(all,'legislation').length,17);
+assert.equal(m.categoryRows(all,'other').length,3);
+const road=all.find(r=>r.key==='note:nota-2025-05-15-rj130');
+assert.deepEqual(road.localities,['Motas','Soledade']);
+assert.equal(road.people.length,2);
+assert.ok(m.classifiedRows(d,'vitinho').some(r=>r.key===road.key));
+assert.ok(m.classifiedRows(d,'rangel').some(r=>r.key===road.key));
+const theater=all.find(r=>r.key==='note:nota-2025-05-15-dia-teatro');
+assert.equal(theater.category,'honor');
+assert.equal(theater.links.length,2);
+assert.equal(all.filter(r=>r.links.some(l=>l.label==='Abrir notícia da primeira votação')).length,7);
+assert.ok(!all.some(r=>r.key.endsWith('-vivendas')||r.key.endsWith('-pimentel')));
 assert.ok(all.every(r=>r.links.length>0&&r.people.length>0));
 """
         subprocess.run([node,"-e",js],cwd=root,input=json.dumps(project()),text=True,check=True)

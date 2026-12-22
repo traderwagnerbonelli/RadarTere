@@ -64,7 +64,7 @@
     const a=el(parent,'article',null,'card');el(a,'span','Notícia institucional · '+date(r.date),'eyebrow');el(a,'h3',r.title);el(a,'p',r.kind);
     for(const person of r.people){const q=el(a,'p',person.role+': ');navPerson(q,person)}
     if(r.localities.length)el(a,'p','Localidade citada: '+r.localities.join(', '));
-    el(a,'p','Referência sem número oficial nesta fonte; não é contabilizada como pedido formal distinto.','muted');link(a,r.source,'Notícia oficial da Câmara');return a;
+    el(a,'p','Referência sem número oficial nesta fonte; não é contabilizada como pedido formal distinto.','muted');link(a,r.source,'Notícia oficial da Câmara');if(r.followup_source){const row=el(a,'p');link(row,r.followup_source,'Notícia oficial da primeira votação')};return a;
   }
   function home(d){
     get('home-doe').textContent=fmt(d.gazette.years.reduce((n,y)=>n+y.entries,0));
