@@ -58,7 +58,11 @@ def session_projection(root, people):
             raise ValueError("Autoria ou vínculos fora do escopo")
         if item["outcome"]!="Aprovação relatada pela Câmara":
             raise ValueError("Resultado fora do escopo")
-        items.append({"id":item["id"],"title":item["title"],"author_type":item["author_type"],"outcome":item["outcome"],
+        followups=item.get("followups",[])
+        approved=[{"date":"2025-02-18","status":"Aplicação do novo horário relatada pela Câmara","source":"https://camarateresopolis.com.br/camara-de-teresopolis-realiza-primeira-sessao-ordinaria-do-ano-e-define-comissoes-permanentes/"}] if item["id"]=="PR-001-2025" else []
+        if followups!=approved:
+            raise ValueError("Referência posterior da pauta fora do escopo")
+        items.append({"id":item["id"],"title":item["title"],"author_type":item["author_type"],"outcome":item["outcome"],"followups":[dict(x,source=url(x["source"],CAM)) for x in followups],
                       "mentions":[{"id":m["id"],"name":people[m["id"]],"description":m["description"]} for m in item["mentions"]]})
     if len(items)!=len(expected) or {r["id"] for r in items}!=set(expected):
         raise ValueError("Proposições ausentes ou duplicadas")

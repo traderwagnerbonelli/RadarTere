@@ -19,7 +19,7 @@ TYPES={
 }
 # Avoid matching "Lei 123/2025", protocol numbers or unnumbered statements.
 TYPE_PATTERN="|".join(re.escape(k) for k in sorted(TYPES,key=len,reverse=True))
-REF=re.compile(r"\b(?P<kind>"+TYPE_PATTERN+r")\b\s*(?:n\s*[º°o.]*\s*|n[úu]mero\s*)?(?P<num>\d{1,6})\s*/\s*(?P<year>20\d{2}|\d{2})(?!\d)")
+REF=re.compile(r"\b(?P<kind>"+TYPE_PATTERN+r")\b\s*[-–]?\s*(?:n\s*[º°o.]*\s*|n[úu]mero\s*)?(?P<num>\d{1,6})\s*/\s*(?P<year>20\d{2}|\d{2})(?!\d)")
 def identifiers(html):
     value=normalize(html)
     result=set()
@@ -47,6 +47,8 @@ def reviewed_pairs(root=ROOT):
     for item in s["items"]:
         pairs.add((item["id"],s["news"]))
         pairs.add((item["id"],s["convocation_news"]))
+        for event in item.get("followups",[]):
+            pairs.add((item["id"],event["source"]))
     if not all(source_ok(src) for _,src in pairs):
         raise ValueError("Fonte revisada não permitida")
     return pairs

@@ -90,7 +90,7 @@
     const rows=voteRows(p);
     el(out,'p','Amostra de votos individuais explicitamente noticiados pela Câmara. Não é a lista nominal completa da legislatura.','notice');
     const counts=el(out,'div',null,'vote-counts');
-    for(const [choice,label] of [['Sim','Sim identificados'],['Não','Não identificados']]){
+    for(const [choice,label] of [['Sim','Votos “sim” localizados'],['Não','Votos “não” localizados']]){
       const n=rows.filter(r=>r.choice===choice).length,box=el(counts,'div');
       el(box,'strong',n?String(n):'—');el(box,'small',label);
     }
@@ -108,6 +108,8 @@
         const meta=el(a,'div',null,'record-meta');el(meta,'span','Votou '+r.choice.toLowerCase(),'vote-choice');el(meta,'span',date(r.date));el(meta,'span',r.proposal_id);
         el(a,'h3',r.title);el(a,'p','Proposta: '+r.author_type+' · '+r.source_kind);el(a,'p',r.limit);
         const links=el(a,'div',null,'record-links');official(links,r.source,'Abrir na Câmara ↗');official(links,r.agenda,'Pauta oficial (PDF) ↗');
+        const followups=(d?.sessions||[]).flatMap(s=>s.items||[]).find(i=>i.id===r.proposal_id)?.followups||[];
+        for(const event of followups){const line=el(a,'p',date(event.date)+' · '+event.status+' · ');official(line,event.source,'Consultar notícia posterior ↗')}
       }
     }
     for(const [key,label] of [['all','Todos'],['Sim','Sim'],['nonYes','Não votou sim'],['Não','Não'],['Abstenção','Abstenção']]){

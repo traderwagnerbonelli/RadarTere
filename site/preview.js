@@ -12,7 +12,7 @@
     const a=el(parent,'a',label);a.href=u.href;return a;
   }
   function navPerson(parent,p){return link(parent,'ficha.html?id='+encodeURIComponent(p.id),p.name,true)}
-  const data=()=>fetch('data/preview-evidence.json?v=19',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Dados indisponíveis');return r.json()});
+  const data=()=>fetch('data/preview-evidence.json?v=20',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Dados indisponíveis');return r.json()});
   function dossier(parent,d){
     const a=el(parent,'article',null,'card');
     el(a,'span',d.type,'eyebrow');el(a,'h2',d.id+' — '+d.title);
@@ -35,6 +35,7 @@
       el(box,'h3',item.id+' — '+item.title);
       el(box,'p','Autoria institucional: '+item.author_type);
       el(box,'p',item.outcome);
+      for(const e of item.followups||[]){const line=el(box,'p',date(e.date)+' · '+e.status+' · ');link(line,e.source,'Notícia oficial da Câmara')}
       for(const m of item.mentions){
         const p=el(box,'p','Manifestação noticiada: ');navPerson(p,m);p.append(document.createTextNode(' — '+m.description));
       }

@@ -50,6 +50,9 @@ class PreviewProjectionTest(unittest.TestCase):
         self.assertEqual({m["id"] for i in s["items"] for m in i["mentions"]},{"rangel","professora-amanda","fidel-faria"})
         self.assertTrue(all("vote" not in i and "attendance" not in i and "authors" not in i for i in s["items"]))
         self.assertIn("não são autoria",s["limit"])
+        pr=next(i for i in s["items"] if i["id"]=="PR-001-2025")
+        self.assertEqual([e["date"] for e in pr["followups"]],["2025-02-18"])
+        self.assertTrue(all(not i["followups"] for i in s["items"] if i["id"]!="PR-001-2025"))
 
     def test_identity_2025_report(self):
         from collector.audit_payroll_2025 import verify
