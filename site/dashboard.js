@@ -85,6 +85,7 @@
       const b=el(a,'button','Ver todas ↗','purpose-link');b.type='button';b.setAttribute('aria-label','Ver todas: '+cat.label);b.addEventListener('click',()=>categoryDetail(cat));
     }
   }
+  function attendanceRows(p){return (d?.reported_attendance||[]).filter(r=>r.person_id===model.id(p))}
   function voteRows(p){return (d?.reported_votes||[]).filter(r=>r.person_id===model.id(p))}
   function voteDetail(out,p,nonYes){
     const rows=voteRows(p);
@@ -132,8 +133,19 @@
       }else if(kind==='vote'){
         voteDetail(out,p,nonYes);
       }else if(kind==='attendance'){
-        el(out,'p','Não validado','metric');
-        el(out,'p',kind==='attendance'?'Não dispomos de listas de presença e de um total de sessões oficialmente conciliados para calcular a frequência. Um gráfico sem esses dados seria enganoso.':'Não dispomos de votos nominais auditados por proposição. Aprovação em notícia não identifica como cada vereador votou.','notice');
+        const rows=attendanceRows(p);
+        el(out,'p','Frequência não calculada','metric');
+        el(out,'p','Não dispomos de listas de presença e do total de sessões oficialmente conciliados. Registros noticiados são evidências pontuais; ausência de informação não é ausência em plenário.','notice');
+        if(rows.length){
+          const list=el(out,'div',null,'record-list');
+          for(const r of rows){
+            const a=el(list,'article',null,'record-item');
+            el(a,'p',date(r.date)+' · '+r.session_kind,'record-meta');
+            el(a,'h3',r.status);el(a,'p',r.reference);
+            el(a,'p',r.limit);
+            official(a,r.source,'Abrir na Câmara ↗');
+          }
+        }else el(out,'p','Nenhum registro individual localizado nesta amostra. Isso não significa frequência integral.');
         internal(out,'transparencia.html','Consultar cobertura documental');
       }else if(kind==='pay'){
         el(out,'p','Não validado','metric');
@@ -169,7 +181,8 @@
     const m=el(a,'div',null,'stats'),v=model.person(d,model.id(p));
     const records=model.activityRows(v,model.id(p));
     stat(m,p,'activity','Atuação',v?(records.length?records.length+' registros':'Não localizado'):'Indisponível','Nesta amostra',!v||!records.length);
-    stat(m,p,'attendance','Presença','Não validado','Sessões e frequência',true);
+    const attendance=attendanceRows(p);
+    stat(m,p,'attendance','Presença',attendance.length?attendance.length+' registro noticiado':'Não validado','Frequência não calculada',true);
     stat(m,p,'pay','Remuneração','Não validado','Mensal e legislatura',true);
     const votes=voteRows(p);
     stat(m,p,'vote','Votos em plenário',votes.length?votes.length+' voto noticiado':'Não validado',votes.length?'Amostra · notícia oficial':'Votação nominal',!votes.length);
