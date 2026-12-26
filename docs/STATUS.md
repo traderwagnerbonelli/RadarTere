@@ -73,3 +73,8 @@ O ciclo do dia 20 passa a cruzar o diagnóstico anual SIP recém-coletado com a 
 - Produção permanece bloqueada: acervo estruturado de proposições, atas/presença, votação nominal completa, conciliação de exercício dos mandatos e remuneração individual ainda não confirmados. A prévia revisada não é uma versão de produção. A minuta de solicitação de registros públicos continua não enviada.
 
 Resultados da atualização: [inventário 51947928843](https://github.com/traderwagnerbonelli/RadarTere/actions/runs/51947928843) concluiu 41 publicações/26 sinais/8 fontes sem referência revisada, sem publicar novos indicadores. [Prévia 51947928837](https://github.com/traderwagnerbonelli/RadarTere/actions/runs/51947928837) concluída com 134 testes. [TCE 51947928831](https://github.com/traderwagnerbonelli/RadarTere/actions/runs/51947928831) aprovou 12 testes, mas voltou a falhar em timeout TLS após uma tentativa adicional; nenhuma atualização financeira. [Minuta consolidada de protocolo](PEDIDO_LAI_PROTOCOLO.md) pronta, não enviada.
+
+
+## 26/12/2026 — envio do pedido e preparação da entrada legislativa
+- Solicitação LAI encaminhada por e-mail institucional; confirmação de recebimento e protocolo formal ainda pendentes. [Registro](PEDIDO_LAI_PROTOCOLO.md).
+- Criado validador estrutural de pacote normalizado, com 14 testes sintéticos locais, para proposições, sessões, presença e voto nominal explícito, com referência documental e SHA-256. Não prova autenticidade ou cobertura, não publica dados e ainda depende do formato oficial real. [Procedimento](ENTRADA_LEGISLATIVA.md).
