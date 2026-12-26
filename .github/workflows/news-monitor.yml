@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'collector/news_monitor.py'
+      - 'collector/wp_proposition_monitor.py'
+      - 'collector/wp_vote_monitor.py'
       - '.github/workflows/news-monitor.yml'
       - 'tests/test_news_monitor.py'
   schedule:

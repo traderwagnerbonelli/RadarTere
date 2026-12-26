@@ -74,3 +74,31 @@ class TcePayrollTest(unittest.TestCase):
             p=Path(t)/"report.json"
             main(p)
             self.assertFalse(json.loads(p.read_text())["validated_for_publication"])
+
+    def test_transient_timeout_single_retry(self):
+        from urllib.error import URLError
+        from unittest.mock import patch
+        from collector.tce_payroll import fetch
+        for failure in (TimeoutError("read"),URLError(TimeoutError("handshake"))):
+            with patch("collector.tce_payroll.fetch_once",side_effect=[failure,b"ok"]) as call, patch("collector.tce_payroll.time.sleep") as pause:
+                self.assertEqual(fetch(2025),b"ok")
+                self.assertEqual(call.call_count,2)
+                pause.assert_called_once_with(15)
+
+    def test_timeout_twice_fails_without_third_attempt(self):
+        from urllib.error import URLError
+        from unittest.mock import patch
+        from collector.tce_payroll import fetch
+        with patch("collector.tce_payroll.fetch_once",side_effect=URLError(TimeoutError("handshake"))) as call, patch("collector.tce_payroll.time.sleep"):
+            with self.assertRaises(URLError):fetch(2025)
+            self.assertEqual(call.call_count,2)
+
+    def test_no_retry_http_or_invalid_data(self):
+        from urllib.error import HTTPError, URLError
+        from unittest.mock import patch
+        from collector.tce_payroll import fetch
+        for failure in (HTTPError("https://example.org",403,"forbidden",None,None),URLError("dns"),ValueError("unexpected response")):
+            with patch("collector.tce_payroll.fetch_once",side_effect=failure) as call, patch("collector.tce_payroll.time.sleep") as pause:
+                with self.assertRaises(type(failure)):fetch(2025)
+                call.assert_called_once_with(2025)
+                pause.assert_not_called()

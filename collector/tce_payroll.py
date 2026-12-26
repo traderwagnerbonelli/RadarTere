@@ -10,6 +10,7 @@ from zoneinfo import ZoneInfo
 from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request, build_opener, HTTPRedirectHandler
+from urllib.error import URLError, HTTPError
 
 BASE="https://dados.tcerj.tc.br/api/v1/situacao_funcional"
 DOCS="https://dados.tcerj.tc.br/api/v1/docs"
@@ -26,13 +27,24 @@ def query(year):
     if type(year) is not int or not 2025<=year<=2028:raise ValueError("Exercício fora da legislatura")
     return BASE+"?"+urlencode({"ano":year,"municipio":"Teresópolis","inicio":0,"limite":LIMIT})
 
-def fetch(year):
+def fetch_once(year):
     with build_opener(NoRedirect()).open(Request(query(year),headers={"User-Agent":"RadarTere/0.11 (auditoria agregada publica)","Accept":"application/json"}),timeout=60) as r:
         if r.geturl()!=query(year) or r.status!=200 or r.headers.get_content_type()!="application/json":
             raise ValueError("Resposta não reconhecida")
         raw=r.read(5_000_001)
     if len(raw)>5_000_000:raise ValueError("Limite de resposta excedido")
     return raw
+
+def fetch(year):
+    """Retry once only for a transient timeout on the same public query."""
+    try:
+        return fetch_once(year)
+    except (TimeoutError, URLError) as exc:
+        if isinstance(exc, HTTPError) or not (isinstance(exc, TimeoutError) or isinstance(getattr(exc,"reason",None),TimeoutError)):
+            raise
+        print(f"TCE {year}: timeout de conexão/leitura; uma nova tentativa em 15 s.",flush=True)
+        time.sleep(15)
+        return fetch_once(year)
 
 def cents(value):
     if isinstance(value,bool) or not isinstance(value,(int,Decimal)):
