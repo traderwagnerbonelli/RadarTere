@@ -20,7 +20,7 @@
 - Licença de código e direitos de arquivos de terceiros antes de distribuição formal como software livre.
 
 ## Operação
-A prévia é construída e publicada por GitHub Actions após testes. A execução de monitoramento gera artefatos; a rotina incremental publica apenas novas entradas do catálogo DOE após validação técnica. Fatos legislativos e valores da folha exigem revisão. Em falha, preservar a versão anterior. O README contém referências e instruções para replicação. O pedido LAI está preparado e não foi submetido.
+A prévia é construída e publicada por GitHub Actions após testes. A execução de monitoramento gera artefatos; a rotina incremental publica apenas novas entradas do catálogo DOE após validação técnica. Fatos legislativos e valores da folha exigem revisão. Em falha, preservar a versão anterior. O README contém referências e instruções para replicação. O pedido foi encaminhado por e-mail institucional em 26/12/2026; confirmação de recebimento e protocolo formal ainda pendentes. Ver [registro](PEDIDO_LAI_PROTOCOLO.md).
 
 ## Monitoramento mensal do TCE-RJ — 17/12/2026
 Conferência programada para dia 23 às 04h de Brasília (7h UTC), após a coleta SIP do dia 20. O monitor consulta exercícios iniciados da legislatura 2025–2028 (em janeiro, até o último exercício encerrado), compara cada agregado com a última referência revisada e classifica competências novas, não retornadas, alteradas e inalteradas. Mudança de hash sem alteração nos agregados é registrada separadamente; não implica mudança financeira. Compara somente com o CSV revisado disponível no repositório, não com o último artefato automático não revisado. Exercícios sem CSV revisado são marcados como tais. Artefato agregado, sem dados nominais; permissão somente leitura, sem publicar ou alterar a base. A primeira execução em horário agendado ainda precisa ser observada.
@@ -45,3 +45,7 @@ Revisadas 13 referências adicionais, 11 atos classificados e duas manifestaçõ
 ## 21/12/2026 — metodologia e votos individuais noticiados
 
 A notícia institucional de 21/01/2025 identifica Marcos Rangel como o voto contrário ao PR 001/2025 (alteração do art. 151 do Regimento Interno). O placar coletivo não identifica nominalmente os votos favoráveis. A pauta do DOE 07, p. 1, identifica a matéria; não é ata nominal. Registro em data/reported-votes.json, projetado separadamente e limitado ao fato explicitamente informado. Testar card Rangel → Ver quando não votou sim → fonte oficial; filtros Sim e Abstenção não devem sugerir zero. Rodapé apresenta critérios e fontes. Novo monitor de sinais textuais da API institucional duas vezes por semana, sem publicar automaticamente candidatos, com hashes e teste de presença do trecho explícito. Ainda é necessária base de atas e votação nominal por matéria.
+
+
+## Entrada de dados — 26/12/2026
+[Validador de quarentena](ENTRADA_LEGISLATIVA.md): 14 testes locais sintéticos aprovados. Não equivale a validação de uma base oficial real. Projeção pública ainda bloqueada.
