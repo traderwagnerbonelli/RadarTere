@@ -233,6 +233,18 @@ def reported_votes_projection(root, people):
                  source=url(expected["source"],CAM),agenda=url(expected["agenda"],CAM),
                  limit="Voto individual explicitamente relatado pela Câmara. A pauta identifica a matéria, não o voto. Ata e registro nominal integral não localizados.")]
 
+def reported_attendance_projection(root, people):
+    """Apenas ausência individual explícita; não é lista nem frequência."""
+    raw=read(root,"data/reported-attendance.json")
+    expected={"person_id":"marcia-valentim","date":"2025-12-11","status":"Ausência noticiada",
+              "justification":None,"session_kind":"Sessão ordinária",
+              "reference":"Processo administrativo nº 667/2025 — apreciação das contas municipais de 2023",
+              "source":"https://camarateresopolis.com.br/plenario-da-camara-reprova-as-contas-do-governo-municipal-de-2023-seguindo-parecer-do-tribunal-de-contas-do-estado/","source_kind":"Notícia institucional"}
+    if raw["records"]!=[expected] or expected["person_id"] not in people:
+        raise ValueError("Frequência noticiada fora do escopo revisado")
+    return [dict(expected,source=url(expected["source"],CAM),
+                 limit="A Câmara identifica uma ausência na votação. A notícia não informa justificativa. Não equivale a falta injustificada nem permite calcular frequência.")]
+
 def project(root=ROOT):
     roster=read(root,"site/data/vereadores.json")["records"]
     people={ident(r["profile_url"]):r["name"] for r in roster}
@@ -313,7 +325,7 @@ def project(root=ROOT):
     return {"checked":"2026-12-21","election":election_projection(root,people),"people":[{"id":i,"name":n} for i,n in people.items()],
             "historical_profile":{"id":"vereador-toto-online","name":"Totó Online",
                                   "source":"https://camarateresopolis.com.br/toto-online-assume-mandato-na-camara-de-teresopolis-em-sessao-com-criticas-a-enel-e-fiscalizacao-de-rodovias/"},
-            "mandate_events":events,"dossiers":[dossier],"sessions":[session_projection(root,people)],"reported_votes":reported_votes_projection(root,people),"news_records":news_projection(root,people),"news_notes":notes_projection(root,people),
+            "mandate_events":events,"dossiers":[dossier],"sessions":[session_projection(root,people)],"reported_votes":reported_votes_projection(root,people),"reported_attendance":reported_attendance_projection(root,people),"news_records":news_projection(root,people),"news_notes":notes_projection(root,people),
             "geo":{"labels":labels,"rows":geo["csv"]["rows"],"blank":geo["csv"]["blank_bairro"],
                    "source":url(geo["catalog"],GEO),"resource":url(geo["csv"]["url"],GEO),"sha256":geo["csv"]["sha256"],
                    "cep_inconsistency":geo["csv"]["cep_localidade_inconsistency"],"scope":"Rótulos postais, não limites oficiais nem pedidos."},
