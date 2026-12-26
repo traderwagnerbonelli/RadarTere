@@ -21,4 +21,4 @@ O pedido restringe-se à informação funcional e legislativa pública, excluind
 Atenciosamente.
 
 ---
-**Controle do projeto:** minuta não enviada. Canal indicado pela [Câmara](https://camarateresopolis.com.br/transparencia/): [Fala.BR](https://falabr.cgu.gov.br/). Após autorização e protocolo, registrar somente número, data, prazo informado e situação, sem publicar dados pessoais do solicitante. Resposta e anexos devem ser conferidos antes de alimentar o Radar Terê.
+**Controle do projeto:** solicitação enviada por e-mail institucional em 26/12/2026, com pedido de confirmação de recebimento e número de protocolo. Aguardando resposta; protocolo formal ainda não confirmado. Canal indicado pela [Câmara](https://camarateresopolis.com.br/transparencia/): [Fala.BR](https://falabr.cgu.gov.br/). Após autorização e protocolo, registrar somente número, data, prazo informado e situação, sem publicar dados pessoais do solicitante. Resposta e anexos devem ser conferidos antes de alimentar o Radar Terê.
