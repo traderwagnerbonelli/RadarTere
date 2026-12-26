@@ -142,3 +142,5 @@ O ciclo do dia 20 passa a cruzar o diagnóstico anual SIP recém-coletado com a 
 
 ## 26/12/2026 — primeira execução mensal agendada TCE
 [Execução de 23/12](https://github.com/traderwagnerbonelli/RadarTere/actions/runs/51280968060): testes passaram, mas consulta falhou por timeout no handshake TLS. Não houve atualização de valores ou alteração da referência anterior. A rotina foi ajustada para uma única nova tentativa, após 15 segundos, somente em caso de timeout de conexão/leitura. Erros HTTP, DNS não reconhecido, conteúdo inválido e demais falhas permanecem sem repetição; segunda falha interrompe a coleta. Teste real ainda necessário. Nenhum valor individual liberado.
+
+[Reexecução 51947928831](https://github.com/traderwagnerbonelli/RadarTere/actions/runs/51947928831): 12 testes do coletor aprovados, mas a tentativa original e a única repetição da consulta 2025 falharam novamente por timeout TLS. A execução interrompeu-se conforme projetado; não há novo agregado nem evidência de alteração. Não insistir com novas tentativas imediatas. A fonte revisada anterior permanece inalterada.
