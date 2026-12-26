@@ -17,7 +17,8 @@ Em Teresópolis, ainda não foi confirmado um sistema legislativo estruturado eq
 - [Resultados da investigação financeira](docs/FINANCE_API_RESULTADO.md)
 - [Auditoria e correções](docs/AUDITORIA.md)
 - [Replicação em outras cidades](docs/REPLICACAO.md)
-- [Minuta LAI](docs/PEDIDO_LAI.md)
+- [Pedido LAI enviado — protocolo pendente](docs/PEDIDO_LAI_PROTOCOLO.md)
+- [Entrada de arquivos legislativos em quarentena](docs/ENTRADA_LEGISLATIVA.md)
 - [Estado](docs/STATUS.md)
 - [Roteiro de homologação](docs/HOMOLOGACAO.md)
 
