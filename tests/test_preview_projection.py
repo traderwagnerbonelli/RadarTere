@@ -39,6 +39,16 @@ class PreviewProjectionTest(unittest.TestCase):
         self.assertEqual(r["source_kind"],"Notícia institucional")
         self.assertIn("não localizados",r["limit"])
 
+    def test_reported_attendance_is_not_frequency(self):
+        data=project()
+        self.assertEqual(len(data["reported_attendance"]),1)
+        r=data["reported_attendance"][0]
+        self.assertEqual((r["person_id"],r["date"],r["status"]),("marcia-valentim","2025-12-11","Ausência noticiada"))
+        self.assertIsNone(r["justification"])
+        self.assertNotIn("attendance_rate",r)
+        self.assertIn("não permite calcular frequência",r["limit"])
+        self.assertIn("não equivale",r["limit"].lower())
+
     def test_session_scope(self):
         data=project()
         self.assertEqual(len(data["sessions"]),1)
