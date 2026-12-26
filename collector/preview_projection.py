@@ -8,6 +8,11 @@ try:
 except ImportError:
     from doe_update import validate as validate_gazette
 
+try:
+    from .citizen_followup import parliamentary_base, project_followup
+except ImportError:
+    from citizen_followup import parliamentary_base, project_followup
+
 ROOT=Path(__file__).resolve().parents[1]
 CAM="camarateresopolis.com.br"
 GEO="dados.teresopolis.rj.gov.br"
@@ -322,10 +327,11 @@ def project(root=ROOT):
         raise ValueError("Cobertura difere da conciliação registrada")
     if years[1]["sha256"]!=audit26["csv_sha256"] or years[1]["evidence"]!=audit26["run"]:
         raise ValueError("Cobertura e auditoria 2026 divergentes")
-    return {"checked":"2026-12-21","election":election_projection(root,people),"people":[{"id":i,"name":n} for i,n in people.items()],
+    notes=notes_projection(root,people)
+    return {"parliamentary_base":parliamentary_base(read(root,"data/payroll-aggregate-review.json"),p),"citizen_followup":project_followup(notes,people),"checked":"2026-12-21","election":election_projection(root,people),"people":[{"id":i,"name":n} for i,n in people.items()],
             "historical_profile":{"id":"vereador-toto-online","name":"Totó Online",
                                   "source":"https://camarateresopolis.com.br/toto-online-assume-mandato-na-camara-de-teresopolis-em-sessao-com-criticas-a-enel-e-fiscalizacao-de-rodovias/"},
-            "mandate_events":events,"dossiers":[dossier],"sessions":[session_projection(root,people)],"reported_votes":reported_votes_projection(root,people),"reported_attendance":reported_attendance_projection(root,people),"news_records":news_projection(root,people),"news_notes":notes_projection(root,people),
+            "mandate_events":events,"dossiers":[dossier],"sessions":[session_projection(root,people)],"reported_votes":reported_votes_projection(root,people),"reported_attendance":reported_attendance_projection(root,people),"news_records":news_projection(root,people),"news_notes":notes,
             "geo":{"labels":labels,"rows":geo["csv"]["rows"],"blank":geo["csv"]["blank_bairro"],
                    "source":url(geo["catalog"],GEO),"resource":url(geo["csv"]["url"],GEO),"sha256":geo["csv"]["sha256"],
                    "cep_inconsistency":geo["csv"]["cep_localidade_inconsistency"],"scope":"Rótulos postais, não limites oficiais nem pedidos."},
