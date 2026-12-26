@@ -1,0 +1,15 @@
+{
+  "scope": "Registro individual explícito em notícia institucional; não substitui lista de presença e não estabelece justificativa ou frequência.",
+  "records": [
+    {
+      "person_id": "marcia-valentim",
+      "date": "2025-12-11",
+      "status": "Ausência noticiada",
+      "justification": null,
+      "session_kind": "Sessão ordinária",
+      "reference": "Processo administrativo nº 667/2025 — apreciação das contas municipais de 2023",
+      "source": "https://camarateresopolis.com.br/plenario-da-camara-reprova-as-contas-do-governo-municipal-de-2023-seguindo-parecer-do-tribunal-de-contas-do-estado/",
+      "source_kind": "Notícia institucional"
+    }
+  ]
+}
