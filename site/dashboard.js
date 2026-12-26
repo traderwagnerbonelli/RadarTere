@@ -222,13 +222,67 @@
       internal(out,'bairros.html','Consultar cadastro de localidades e fontes');
     });
   });
-  get('budget-button').addEventListener('click',()=>{if(!d)return;const b=d.annual_budget;open('Dinheiro público · balanço de '+b.year,out=>{
-    for(const [label,value] of [['Despesas pagas',b.paid_cents],['Despesas empenhadas',b.committed_cents],['Pessoal e encargos pagos',b.personnel_and_charges_paid_cents]]){const x=el(out,'section',null,'detail-group');el(x,'h3',label);el(x,'strong',money(value),'metric')}
-    el(out,'p',b.scope,'notice');for(const s of b.sources){const row=el(out,'p');official(row,s.url+'#page='+s.page,s.title+' · pág. '+s.page)}internal(out,'financeiro.html','Consultar balanço e auditoria financeira');
+  function followDetail(records,label){
+    const contacts=d.citizen_followup.contacts;
+    const ids=[...new Set(records.flatMap(r=>r.people.map(p=>p.id)))];
+    open(label,out=>{
+      el(out,'p','Documentos da Câmara permitem cobrar informações, mas não comprovam que o serviço esteja pendente ou tenha sido executado.','notice');
+      const panel=el(out,'section',null,'follow-contact');
+      el(panel,'h3','Peça informações ao gabinete');
+      const lab=el(panel,'label','Gabinete');lab.htmlFor='follow-recipient';
+      const select=el(panel,'select');select.id='follow-recipient';
+      ids.forEach(id=>{const opt=el(select,'option',contacts[id]?.name||records.flatMap(r=>r.people).find(p=>p.id===id)?.name||id);opt.value=id});
+      const ml=el(panel,'label','Mensagem editável');ml.htmlFor='follow-message';
+      const message=el(panel,'textarea');message.id='follow-message';message.rows=7;
+      const actions=el(panel,'div',null,'follow-actions');
+      const email=el(actions,'a','Abrir e-mail','dash-button');
+      const share=el(actions,'a','Compartilhar no WhatsApp','dash-button');share.target='_blank';share.rel='noopener noreferrer';
+      const copy=el(actions,'button','Copiar mensagem','dash-button');copy.type='button';
+      const status=el(panel,'p',null,'results-status');status.setAttribute('role','status');
+      const details=el(panel,'div',null,'contact-detail');
+      function updateLinks(){
+        const c=contacts[select.value];
+        if(c?.email){email.hidden=false;email.href='mailto:'+c.email+'?subject='+encodeURIComponent('Acompanhamento de solicitação — '+label)+'&body='+encodeURIComponent(message.value)}
+        else {email.hidden=true;email.removeAttribute('href')}
+        share.href='https://wa.me/?text='+encodeURIComponent(message.value);
+      }
+      function selectContact(){
+        const c=contacts[select.value],name=c?.name||select.selectedOptions[0]?.textContent||'gabinete';
+        const linked=records.filter(r=>r.people.some(p=>p.id===select.value));
+        message.value='Olá, '+name+'. Gostaria de acompanhar '+(linked.length===1?'a solicitação':'as solicitações')+' abaixo, divulgada(s) pela Câmara Municipal de Teresópolis.\n\n'+linked.map(r=>date(r.date)+' — '+r.title+'\n'+r.source).join('\n\n')+'\n\nHouve resposta do órgão responsável? Qual é a situação atual e existe previsão de atendimento? Agradeço a informação.\n\nRadar Terê: https://traderwagnerbonelli.github.io/RadarTere/';
+        details.replaceChildren();
+        if(c){el(details,'p',c.email?'E-mail divulgado: '+c.email:'E-mail não localizado na ficha oficial.');el(details,'p','Telefone do gabinete: '+c.phone);official(details,c.source,'Conferir contato oficial ↗')}
+        else el(details,'p','Contato de gabinete ainda não validado.');
+        updateLinks();
+      }
+      select.addEventListener('change',selectContact);message.addEventListener('input',updateLinks);
+      copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(message.value);status.textContent='Mensagem copiada.'}catch{message.focus();message.select();status.textContent='Texto selecionado; copie pelo teclado.'}});
+      selectContact();
+      el(out,'h3','Registros que fundamentam a consulta');
+      const list=el(out,'div',null,'record-list');
+      for(const r of records){const row=el(list,'article',null,'record-item');el(row,'p',date(r.date)+' · '+r.topic,'record-meta');el(row,'h3',r.title);el(row,'p',r.kind);el(row,'p',r.people.map(p=>p.name+' — '+p.role).join('; '));official(row,r.source,'Abrir na Câmara ↗')}
+    });
+  }
+  function showFollowups(){
+    const data=d?.citizen_followup;if(!data)return;
+    const recurring=get('recurrence-grid'),cases=get('follow-grid');
+    recurring.replaceChildren();cases.replaceChildren();
+    get('recurrence-status').textContent=data.recurrences.length?'Agrupamento de matérias distintas por via, localidade e tema. Não comprova falta de atendimento.':'Ainda não há pedidos formais distintos confirmados para a mesma via, localidade e assunto na amostra. Isso não significa que não existam.';
+    function followCard(parent,records,label,topic,badge,detail){
+      const card=el(parent,'article',null,'follow-card');el(card,'p',badge,'follow-eyebrow');el(card,'h3',label);el(card,'p',topic,'follow-topic');el(card,'p',detail);
+      const btn=el(card,'button','Consultar e cobrar resposta ↗','dash-button');btn.type='button';btn.addEventListener('click',()=>followDetail(records,label));
+    }
+    for(const group of data.recurrences)followCard(recurring,group.records,group.street+' · '+group.locality,group.topic,group.count+' pedidos distintos', 'De '+date(group.records.at(-1).date)+' a '+date(group.records[0].date));
+    for(const r of data.cases)followCard(cases,[r],r.locality,r.topic,'Registro pontual · '+date(r.date),r.title);
+  }
+  get('budget-button').addEventListener('click',()=>{if(!d)return;const b=d.parliamentary_base;open('Salário-base registrado · vereadores',out=>{
+    el(out,'p',money(b.total_cents),'metric');el(out,'p',b.scope,'notice');
+    for(const y of b.years){const x=el(out,'section',null,'detail-group');el(x,'h3',y.year+' · '+y.months+' competências');el(x,'strong',money(y.total_cents),'metric');official(x,y.source_run,'Conferir coleta oficial ↗');el(x,'p','SHA-256: '+y.sha256,'hash')}
+    official(out,b.source,'Consultar folha da Câmara ↗');el(out,'p','O pagamento efetivo depende de confirmação documental adicional. Não há extrapolação de valores nem projeção diária.');internal(out,'financeiro.html','Consultar auditoria e despesas institucionais');
   })});
   const [rr,dd]=await Promise.allSettled([fetch('data/vereadores.json?v=06',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json()}),api.data()]);
   if(dd.status==='fulfilled'){
-    d=dd.value;purposeSummary();get('budget-value').textContent=money(d.annual_budget.paid_cents);get('budget-button').disabled=false;get('district-button').disabled=false;get('checked').textContent='Evidências verificadas em '+date(d.checked)+'.';
+    d=dd.value;purposeSummary();showFollowups();get('budget-value').textContent=money(d.parliamentary_base.total_cents);get('budget-scope').textContent=d.parliamentary_base.competences+' competências documentadas · salário-base, não pagamento efetivo.';get('budget-button').disabled=false;get('district-button').disabled=false;get('checked').textContent='Evidências verificadas em '+date(d.checked)+'.';
     const historical=get('historical');historical.hidden=false;el(historical,'span','Ocorrência histórica fora do cadastro consultado: ');internal(historical,'ficha.html?id='+encodeURIComponent(d.historical_profile.id),d.historical_profile.name+' · ver documentos');
   }else{get('purpose-coverage').textContent='Evidências indisponíveis nesta consulta.';get('checked').textContent='Evidências temporariamente indisponíveis. Consulte os documentos oficiais.'}
   if(rr.status==='fulfilled'){roster=rr.value;for(const p of [...new Set(roster.records.map(x=>x.party))].sort((a,b)=>a.localeCompare(b,'pt-BR'))){const opt=el(get('party-filter'),'option',p);opt.value=p}render()}
