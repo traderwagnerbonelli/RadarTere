@@ -78,3 +78,8 @@ Resultados da atualização: [inventário 51947928843](https://github.com/trader
 ## 26/12/2026 — envio do pedido e preparação da entrada legislativa
 - Solicitação LAI encaminhada por e-mail institucional; confirmação de recebimento e protocolo formal ainda pendentes. [Registro](PEDIDO_LAI_PROTOCOLO.md).
 - Criado validador estrutural de pacote normalizado, com 14 testes sintéticos locais, para proposições, sessões, presença e voto nominal explícito, com referência documental e SHA-256. Não prova autenticidade ou cobertura, não publica dados e ainda depende do formato oficial real. [Procedimento](ENTRADA_LEGISLATIVA.md).
+
+## 26/12/2026 — triagem das oito fontes restantes do monitor
+- [Validação CI 51954396970](https://github.com/traderwagnerbonelli/RadarTere/actions/runs/51954396970) concluiu com sucesso após a entrada legislativa em quarentena.
+- [Inventário oficial monitorado](https://github.com/traderwagnerbonelli/RadarTere/actions/runs/51947928843): oito notícias sem vínculo reconhecido. Revisadas as evidências relevantes, não a íntegra de atas ou vídeos. [Triagem](TRIAGEM_NOTICIAS_2026-12-26.md).
+- [Notícia de 13/12/2025](https://camarateresopolis.com.br/plenario-da-camara-reprova-as-contas-do-governo-municipal-de-2023-seguindo-parecer-do-tribunal-de-contas-do-estado/) informa ausência de Márcia Valentim na votação de 11/12/2025. Justificativa não informada; não foi atribuída falta injustificada ou voto aos demais. Registro individual separado e popup no card, sem calcular frequência. Validação remota da nova projeção em andamento.
