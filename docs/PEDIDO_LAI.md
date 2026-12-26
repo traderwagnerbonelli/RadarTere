@@ -11,3 +11,6 @@ Solicito também esclarecimento da natureza do campo Remuneracao na situação f
 
 ## Prioridade revisada — 21/12/2026
 Para evitar dependência exclusiva de notícias e transcrições, solicitar a disponibilização pública periódica dos registros já existentes de proposições, atas, presença e resultados nominais de votações legislativas divulgáveis, em CSV, XLSX ou JSON, com identificadores estáveis, datas, autoria, ementa e referência ao documento oficial. Perguntar a periodicidade de atualização, abrangência histórica, significado dos campos, tratamento de retificações e endereço da publicação regular, se existente. Se não houver formato estruturado, solicitar a localização do acervo documental integral e a forma oficial de obtenção de cópias. Solicitação exclusivamente de dados públicos, sem credenciais, sistemas reservados ou informações técnicas internas. A minuta permanece não enviada.
+
+## 26/12/2026 — versão consolidada
+[Minuta única pronta para copiar e protocolar](PEDIDO_LAI_PROTOCOLO.md), com seis conjuntos de informações e pedido de localização das fontes públicas. Ainda não enviada; aguarda autorização do responsável.
