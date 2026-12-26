@@ -12,6 +12,12 @@ class CitizenFollowupTest(unittest.TestCase):
         self.assertNotIn("paid_cents",b)
         self.assertIn("Não comprova pagamento efetivo",b["scope"])
 
+    def test_monthly_reference_is_a_mean_not_nominal_pay(self):
+        ref=project()["parliamentary_base"]["monthly_reference"]
+        self.assertEqual((ref["competence"],ref["records"],ref["total_cents"],ref["mean_cents"]),("2026-12",21,18939900,901900))
+        self.assertIn("não é valor individual",ref["scope"])
+        self.assertNotIn("person_id",ref)
+
     def test_real_cases_are_not_recurrences(self):
         f=project()["citizen_followup"]
         self.assertEqual(len(f["cases"]),3)

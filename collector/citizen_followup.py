@@ -67,6 +67,7 @@ def parliamentary_base(raw, coverage):
     if raw["source"] != coverage["source"] or len(raw["years"]) != 2 or len(coverage["years"]) != 2:
         raise ValueError("Fonte ou cobertura divergente")
     result=[]
+    latest=None
     for y, cov, year in zip(raw["years"], coverage["years"], (2025,2026)):
         if (y["year"],cov["year"],y["sha256"],y["run"]) != (str(year),year,cov["sha256"],cov["evidence"]):
             raise ValueError("Proveniência financeira divergente")
@@ -77,12 +78,17 @@ def parliamentary_base(raw, coverage):
             raise ValueError("Cobertura divergente")
         if any(type(r["base_total_cents"]) is not int or r["records"]!=21 or r["base_total_cents"]<=0 for r in rows):
             raise ValueError("Valor inválido")
+        latest=max(rows,key=lambda r:r["competence"])
         total=sum(r["base_total_cents"] for r in rows)
         if total!=y["partial_base_total_cents"] or total!={2025:208128457,2026:227278800}[year]:
             raise ValueError("Soma fora do escopo revisado")
         result.append({"year":year,"months":len(rows),"total_cents":total,"source_run":y["run"],"sha256":y["sha256"]})
     total=sum(r["total_cents"] for r in result)
     if total!=raw["partial_base_total_cents"]:raise ValueError("Total divergente")
-    return {"total_cents":total,"competences":sum(r["months"] for r in result),"years":result,
+    # A média do cargo não autoriza atribuição de salário nominal.
+    avg, remainder=divmod(latest["base_total_cents"],latest["records"])
+    if remainder: avg += int(2*remainder>=latest["records"])
+    reference={"competence":latest["competence"],"records":latest["records"],"total_cents":latest["base_total_cents"],"mean_cents":avg,"source_run":result[-1]["source_run"],"scope":"Média de salário-base por vínculo registrado no cargo VEREADOR; não é valor individual ou pagamento efetivo."}
+    return {"monthly_reference":reference,"total_cents":total,"competences":sum(r["months"] for r in result),"years":result,
             "source":raw["source"],"scope":"Soma parcial de salário-base registrado na folha mensal, cargo exato VEREADOR. Não comprova pagamento efetivo, não inclui janeiro/2025, nem significa remuneração líquida ou total da legislatura.",
             "missing":["2025-01"],"independent_audit":False}

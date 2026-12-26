@@ -15,7 +15,7 @@
     for(const [heading,desc] of [
       ['Atuação documentada','A atuação reúne registros documentais de diversas naturezas. A seção por finalidade conta apenas proposições e atos explicitamente identificados, separando numerados e sem número no detalhe. Manifestações e sugestões não entram nessa contagem.'],
       ['Presença e votação','A frequência exige listas de presença e total de sessões conciliados. Votos individuais explicitamente relatados pela Câmara aparecem como amostra separada, nunca como total nominal.'],
-      ['Remuneração','Os valores individuais mensais e acumulados da legislatura ainda aguardam validação de identidade, exercício e natureza contábil. O balanço de 2025 refere-se à Câmara inteira.'],
+      ['Remuneração','O card mostra a média mensal do salário-base do cargo, a partir da última competência documentada. Não é valor nominal nem pagamento efetivo. Os valores individuais e acumulados ainda aguardam conciliação.'],
       ['Histórico','Linha cronológica dos fatos documentados nesta amostra; não representa todas as atividades realizadas.']
     ]){const x=el(out,'section',null,'detail-group');el(x,'h3',heading);el(x,'p',desc)}
     internal(out,'transparencia.html','Consultar fontes, limites e cobertura');
@@ -148,8 +148,10 @@
         }else el(out,'p','Nenhum registro individual localizado nesta amostra. Isso não significa frequência integral.');
         internal(out,'transparencia.html','Consultar cobertura documental');
       }else if(kind==='pay'){
-        el(out,'p','Não validado','metric');
-        el(out,'p','O salário mensal e o acumulado individual ainda não foram liberados: é necessário validar o exercício do mandato, o vínculo de cada pessoa e a natureza dos valores. Não significa que não houve pagamento.','notice');
+        const ref=d?.parliamentary_base?.monthly_reference;
+        el(out,'p',ref?money(ref.mean_cents):'Não validado','metric');
+        if(ref){el(out,'p','Média mensal do salário-base do cargo · '+ref.competence.split('-').reverse().join('/'));el(out,'p',money(ref.total_cents)+' ÷ '+ref.records+' vínculos registrados na folha.');el(out,'p',ref.scope,'notice');official(out,ref.source_run,'Execução de auditoria da competência');}
+        el(out,'p','O valor mensal individual e o acumulado do parlamentar ainda não foram liberados: é necessário validar o exercício do mandato, o vínculo e a natureza dos valores. Não significa que não houve pagamento.','notice');
         if(d){const names=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];el(out,'h3','Cobertura da folha da Câmara (não individual)');
           for(const y of d.payroll.years){const box=el(out,'section',null,'calendar-year');el(box,'h3',y.year+' · '+y.months.length+' de 12 competências');const cal=el(box,'div',null,'months');names.forEach((n,i)=>{const yes=y.months.includes(i+1);const m=el(cal,'span',n+(yes?' ✓':''),'month'+(yes?' found':''));m.setAttribute('aria-label',n+': '+(yes?'referência localizada':'não localizada'))});official(box,y.evidence,'Execução de auditoria')}
         }
@@ -183,7 +185,8 @@
     stat(m,p,'activity','Atuação',v?(records.length?records.length+' registros':'Não localizado'):'Indisponível','Nesta amostra',!v||!records.length);
     const attendance=attendanceRows(p);
     stat(m,p,'attendance','Presença',attendance.length?attendance.length+' registro noticiado':'Não validado','Frequência não calculada',true);
-    stat(m,p,'pay','Remuneração','Não validado','Mensal e legislatura',true);
+    const pay=d?.parliamentary_base?.monthly_reference;
+    stat(m,p,'pay','Salário-base médio',pay?money(pay.mean_cents):'Não validado',pay?'Média do cargo · '+pay.competence.split('-').reverse().join('/'):'Referência mensal',!pay);
     const votes=voteRows(p);
     stat(m,p,'vote','Votos em plenário',votes.length?votes.length+' voto noticiado':'Não validado',votes.length?'Amostra · notícia oficial':'Votação nominal',!votes.length);
     const quick=el(a,'div',null,'record-shortcuts');
