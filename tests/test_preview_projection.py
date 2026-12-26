@@ -46,7 +46,7 @@ class PreviewProjectionTest(unittest.TestCase):
         self.assertEqual((r["person_id"],r["date"],r["status"]),("marcia-valentim","2025-12-11","Ausência noticiada"))
         self.assertIsNone(r["justification"])
         self.assertNotIn("attendance_rate",r)
-        self.assertIn("não permite calcular frequência",r["limit"])
+        self.assertIn("nem permite calcular frequência",r["limit"])
         self.assertIn("não equivale",r["limit"].lower())
 
     def test_session_scope(self):
